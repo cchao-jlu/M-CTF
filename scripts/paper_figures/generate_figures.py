@@ -90,21 +90,21 @@ def make_fig2_cfg_mechanism() -> None:
     mu2 = np.array([dit[c]["decomp_all_48"]["mu_drift_sq_per_dim"] for c in cfgs_d_keys])
     e_tot = np.array([dit[c]["decomp_all_48"]["E_tot_per_dim"] for c in cfgs_d_keys])
 
-    ax.plot(xd, e_real, "--", color="#334155", linewidth=1.05, label=r"Real $E_0$ (1.0)")
-    ax.plot(xd, e_tot, "-o", color=C_OURS, markersize=3.5, linewidth=1.45, label=r"Total $E_{\mathrm{tot}}$")
-    ax.plot(xd, sig2, "-s", color=C_H1, markersize=3.2, linewidth=1.25, label=r"Var. $\sigma_{\mathrm{cond}}^2$")
-    ax.plot(xd, mu2, "-^", color=C_H2, markersize=3.4, linewidth=1.25, label=r"Drift $\|\mu\|^2/d$")
+    ax.plot(xd, e_real, "--", color="#334155", linewidth=1.05, label="Authentic")
+    ax.plot(xd, e_tot, "-o", color=C_OURS, markersize=3.5, linewidth=1.45, label="Total Energy")
+    ax.plot(xd, sig2, "-s", color=C_H1, markersize=3.2, linewidth=1.25, label="Variance")
+    ax.plot(xd, mu2, "-^", color=C_H2, markersize=3.4, linewidth=1.25, label="Mean Drift")
 
     ax.set_xticks(xd)
     ax.set_xticklabels(cfgs_d)
     ax.set_xlabel(r"Guidance Scale $w$ (Ditto)")
     ax.set_ylabel(r"Residual Energy ($d = 48$)")
-    ax.set_ylim(0.14, 1.44)
+    ax.set_ylim(0.14, 1.40)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
     ax.grid(linestyle=":", alpha=0.45)
-    ax.legend(loc="upper left", ncol=2, fontsize=6.1, frameon=True, framealpha=0.94,
-              edgecolor="#CBD5E1", columnspacing=0.6, handlelength=1.4, handletextpad=0.35, borderpad=0.25)
+    ax.legend(loc="upper left", ncol=2, fontsize=6.0, frameon=True, framealpha=0.94,
+              edgecolor="#CBD5E1", columnspacing=0.65, handlelength=1.4, handletextpad=0.35, borderpad=0.25, labelspacing=0.26)
     ax.set_title("(a) Energy Decomposition", fontweight="bold", pad=4)
 
     # --- Panel (b): Ditto Multi-Seed Detection AUROC ---
