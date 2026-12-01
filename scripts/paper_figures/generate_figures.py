@@ -90,28 +90,20 @@ def make_fig2_cfg_mechanism() -> None:
     mu2 = np.array([dit[c]["decomp_all_48"]["mu_drift_sq_per_dim"] for c in cfgs_d_keys])
     e_tot = np.array([dit[c]["decomp_all_48"]["E_tot_per_dim"] for c in cfgs_d_keys])
 
-    ax.fill_between(xd, e_tot, e_real, where=(e_tot <= e_real), color="#DBEAFE", alpha=0.65)
-    ax.plot(xd, e_real, "--", color="#334155", linewidth=1.0, label=r"Real $E_0$ (1.0)")
-    ax.plot(xd, e_tot, "-o", color=C_OURS, markersize=3.5, label=r"Total $E_{\mathrm{tot}}$")
-    ax.plot(xd, sig2, "-s", color=C_H1, markersize=3.2, label=r"Var. $\sigma_{\mathrm{cond}}^2$")
-    ax.plot(xd, mu2, "-^", color=C_H2, markersize=3.4, label=r"Drift $\|\mu\|^2/d$")
-
-    ax.annotate(
-        f"ΔE = {e_tot[0]-e_real[0]:.2f}",
-        xy=(0, e_tot[0]), xytext=(0.6, 0.72),
-        fontsize=6.8, fontweight="bold", color=C_OURS,
-        arrowprops=dict(arrowstyle="->", color=C_OURS, lw=0.75),
-    )
+    ax.plot(xd, e_real, "--", color="#334155", linewidth=1.05, label=r"Real $E_0$ (1.0)")
+    ax.plot(xd, e_tot, "-o", color=C_OURS, markersize=3.5, linewidth=1.45, label=r"Total $E_{\mathrm{tot}}$")
+    ax.plot(xd, sig2, "-s", color=C_H1, markersize=3.2, linewidth=1.25, label=r"Var. $\sigma_{\mathrm{cond}}^2$")
+    ax.plot(xd, mu2, "-^", color=C_H2, markersize=3.4, linewidth=1.25, label=r"Drift $\|\mu\|^2/d$")
 
     ax.set_xticks(xd)
     ax.set_xticklabels(cfgs_d)
-    ax.set_xlabel("Guidance Scale w (Ditto)")
-    ax.set_ylabel("Residual Energy (d = 48)")
-    ax.set_ylim(0.14, 1.48)
+    ax.set_xlabel(r"Guidance Scale $w$ (Ditto)")
+    ax.set_ylabel(r"Residual Energy ($d = 48$)")
+    ax.set_ylim(0.14, 1.44)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
     ax.grid(linestyle=":", alpha=0.45)
-    ax.legend(loc="upper left", ncol=2, fontsize=6.1, frameon=True, framealpha=0.92,
+    ax.legend(loc="upper left", ncol=2, fontsize=6.1, frameon=True, framealpha=0.94,
               edgecolor="#CBD5E1", columnspacing=0.6, handlelength=1.4, handletextpad=0.35, borderpad=0.25)
     ax.set_title("(a) Energy Decomposition", fontweight="bold", pad=4)
 
@@ -121,33 +113,23 @@ def make_fig2_cfg_mechanism() -> None:
     h2_d = np.array([dit[c]["cluster_pooled_auroc"]["head2_schur_only"]["auroc"] for c in cfgs_d_keys])
     h1_d = np.array([dit[c]["cluster_pooled_auroc"]["head1_causal_only"]["auroc"] for c in cfgs_d_keys])
     fu_d = np.array([dit[c]["cluster_pooled_auroc"]["unified_mctf_v2"]["auroc"] for c in cfgs_d_keys])
-    fu_lo = np.array([dit[c]["cluster_pooled_auroc"]["unified_mctf_v2"]["speaker_cluster_ci95"][0] for c in cfgs_d_keys])
-    fu_hi = np.array([dit[c]["cluster_pooled_auroc"]["unified_mctf_v2"]["speaker_cluster_ci95"][1] for c in cfgs_d_keys])
 
-    ax.axhline(50.0, color="#64748B", linestyle=":", linewidth=0.8)
-    ax.fill_between(xd, fu_lo, fu_hi, color=C_OURS, alpha=0.14)
+    ax.axhline(50.0, color="#64748B", linestyle=":", linewidth=0.85)
     ax.plot(xd, fu_d, "-o", color=C_OURS, markersize=3.6, linewidth=1.5, label="M-CTF")
-    ax.plot(xd, h1_d, "-s", color=C_H1, markersize=3.2, linewidth=1.2, label="Head 1")
-    ax.plot(xd, h2_d, "-^", color=C_H2, markersize=3.4, linewidth=1.2, label="Head 2")
-    ax.plot(xd, nll_d, "--v", color=C_NLL, markersize=3.2, linewidth=1.1, label="1-Sided NLL")
-
-    ax.annotate(
-        "+36.7 pp",
-        xy=(0, fu_d[0]), xytext=(0.95, 67.0),
-        fontsize=6.8, fontweight="bold", color=C_OURS,
-        arrowprops=dict(arrowstyle="->", color=C_OURS, lw=0.75),
-    )
+    ax.plot(xd, h1_d, "-s", color=C_H1, markersize=3.2, linewidth=1.25, label="Head 1")
+    ax.plot(xd, h2_d, "-^", color=C_H2, markersize=3.4, linewidth=1.25, label="Head 2")
+    ax.plot(xd, nll_d, "--v", color=C_NLL, markersize=3.2, linewidth=1.15, label="1-Sided NLL")
 
     ax.set_xticks(xd)
     ax.set_xticklabels(cfgs_d)
-    ax.set_xlabel("Guidance Scale w (Ditto)")
+    ax.set_xlabel(r"Guidance Scale $w$ (Ditto)")
     ax.set_ylabel("Detection AUROC (%)")
-    ax.set_ylim(0, 106)
+    ax.set_ylim(0, 105)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
     ax.grid(linestyle=":", alpha=0.45)
-    ax.legend(loc="center left", bbox_to_anchor=(0.02, 0.31), ncol=2, fontsize=5.7, frameon=True, framealpha=0.94,
-              edgecolor="#CBD5E1", columnspacing=0.5, handlelength=1.25, handletextpad=0.3, borderpad=0.22, labelspacing=0.20)
+    ax.legend(loc="center left", bbox_to_anchor=(0.03, 0.32), ncol=2, fontsize=5.9, frameon=True, framealpha=0.94,
+              edgecolor="#CBD5E1", columnspacing=0.55, handlelength=1.3, handletextpad=0.3, borderpad=0.24, labelspacing=0.22)
     ax.set_title("(b) Ditto Guidance Sweep", fontweight="bold", pad=4)
 
     # --- Panel (c): Wan 2.2 (5B DiT) Multi-Seed CFG Sweep ---
@@ -158,32 +140,22 @@ def make_fig2_cfg_mechanism() -> None:
     h2_w = np.array([wan[c]["cluster_pooled_auroc"]["head2_schur_only"]["auroc"] for c in cfgs_w_keys])
     h1_w = np.array([wan[c]["cluster_pooled_auroc"]["head1_causal_only"]["auroc"] for c in cfgs_w_keys])
     fu_w = np.array([wan[c]["cluster_pooled_auroc"]["unified_mctf_v2"]["auroc"] for c in cfgs_w_keys])
-    h2_w_lo = np.array([wan[c]["cluster_pooled_auroc"]["head2_schur_only"]["speaker_cluster_ci95"][0] for c in cfgs_w_keys])
-    h2_w_hi = np.array([wan[c]["cluster_pooled_auroc"]["head2_schur_only"]["speaker_cluster_ci95"][1] for c in cfgs_w_keys])
 
-    ax.axhline(50.0, color="#64748B", linestyle=":", linewidth=0.8)
-    ax.fill_between(xw, h2_w_lo, h2_w_hi, color=C_H2, alpha=0.13)
-    ax.plot(xw, h1_w, "-s", color=C_H1, markersize=3.3, linewidth=1.3, label="Head 1 (Causal)")
+    ax.axhline(50.0, color="#64748B", linestyle=":", linewidth=0.85)
     ax.plot(xw, fu_w, "-o", color=C_OURS, markersize=3.6, linewidth=1.5, label="M-CTF (Ours)")
-    ax.plot(xw, h2_w, "-^", color=C_H2, markersize=3.4, linewidth=1.2, label="Head 2 (Schur)")
-
-    ax.annotate(
-        "+37.5 pp",
-        xy=(2, fu_w[2]), xytext=(0.55, 61.0),
-        fontsize=6.8, fontweight="bold", color=C_OURS,
-        arrowprops=dict(arrowstyle="->", color=C_OURS, lw=0.75),
-    )
+    ax.plot(xw, h1_w, "-s", color=C_H1, markersize=3.3, linewidth=1.3, label="Head 1 (Causal)")
+    ax.plot(xw, h2_w, "-^", color=C_H2, markersize=3.4, linewidth=1.25, label="Head 2 (Schur)")
 
     ax.set_xticks(xw)
     ax.set_xticklabels(cfgs_w)
-    ax.set_xlabel("Guidance Scale w (Wan 2.2)")
+    ax.set_xlabel(r"Guidance Scale $w$ (Wan 2.2)")
     ax.set_ylabel("Detection AUROC (%)")
-    ax.set_ylim(18, 105)
+    ax.set_ylim(16, 105)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
     ax.grid(linestyle=":", alpha=0.45)
-    ax.legend(loc="lower left", fontsize=6.1, frameon=True, framealpha=0.92,
-              edgecolor="#CBD5E1", handlelength=1.5, handletextpad=0.35, borderpad=0.25, labelspacing=0.22)
+    ax.legend(loc="lower left", fontsize=6.1, frameon=True, framealpha=0.94,
+              edgecolor="#CBD5E1", handlelength=1.45, handletextpad=0.35, borderpad=0.25, labelspacing=0.22)
     ax.set_title("(c) Wan 2.2 (5B DiT) Sweep", fontweight="bold", pad=4)
 
     save_both(fig, "fig2_cfg_mechanism")
