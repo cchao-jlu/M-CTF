@@ -1,0 +1,38 @@
+# Datasets, features & heavy foundation-model weights
+data/
+cache/
+features/
+models/
+checkpoints/
+external/
+
+# Generated figure PDFs & temporary outputs
+results/figures/
+results/*.npz
+results/*.log
+results/unified_mctf_p1/*.html
+results/unified_mctf_p1/*.svg
+
+# LaTeX & archive artifacts
+/paper*/
+*.pdf
+*.zip
+*.whl
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.xdv
+*.synctex.gz
+
+# Python & OS files
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env

@@ -1,0 +1,13 @@
+{
+  "manifest_path": "/root/autodl-tmp/causal_av_jepa/results/unified_mctf_p1/unified_mctf_v2_gate2_prelock_manifest.json",
+  "manifest_sha256": "e96b6ee442be893b29e58fca5856b534fd012d13439f67d470b4cf57bc7658dd",
+  "rfc3161_receipt": {
+    "tsa_authority": "FreeTSA",
+    "tsq_path": "/root/autodl-tmp/causal_av_jepa/results/unified_mctf_p1/unified_mctf_v2_gate2_prelock_manifest.tsq",
+    "tsr_path": "/root/autodl-tmp/causal_av_jepa/results/unified_mctf_p1/unified_mctf_v2_gate2_prelock_manifest.tsr",
+    "tsr_size_bytes": 4633,
+    "tsr_sha256": "c221e082295ae02f08e56b45ba56ae6a67456709a783711fa8417cc737f92119",
+    "timestamp_line": "Time stamp: Nov 29 19:33:29 2026 GMT",
+    "serial_line": "Serial number: 0x0AD3CCC7"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "dependencies_sha256": {
+    "causal_av_jepa/ego_stabilizer.py": "57eeda8d9ce573f7e8fe58a96059054d8c31c6c3f4c44d9e6d0e61f11e3e419b",
+    "causal_av_jepa/m_ctf.py": "25c39f14faa6f6dde8f771ae3e6b61dbdd87d3946a24b1bbb132d0428970b855",
+    "causal_av_jepa/m_ctf_final.py": "fd847d8b01fc629d48f3f26a694b9bee147853d61201a6972f94710795013225",
+    "causal_av_jepa/m_ctf_v3.py": "b95aca7875a15c5011c464a5708ed3643822c188b3b75c5ab88df67bbd711a40",
+    "causal_av_jepa/rq_spline_ctf.py": "01dfc3c673d5243b9144446aad17f5c8bced8fe981ef1d5b80a4e103feab19fb",
+    "checkpoints/unified_mctf_p1/unified_mctf_p2_streaming_calibrator_v2_excess.pt": "49d13267216e192fc9a253fb48970311e994a94a484a1f7f9b11aec0e1af66cd",
+    "data/mctf_stage1_real_pool/real_pool_manifest.json": "6b014f700a11593c11d6a3450a8b005e0df2d0b9f09dfb08f882fd342387e0ec",
+    "models/dinov2-base/config.json": "07d62c4d7ccd147003e27a1e73f4505199b192119670d7108728c38490852585",
+    "models/face_detection_yunet_2023mar.onnx": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+    "models/larger_clap_general/config.json": "6268f76a067e3104bf9001e97d7dcc0fcfb16f3086cfb478ee72d95900d7fc1d",
+    "models/wavlm-base-plus/config.json": "fea6df1c2700a3954fc07e70588aecc9055eeb28db2ff57151a2db0d19180ed4",
+    "results/unified_mctf_p1/phase2_stepA_postlock_diagnostics_report.json": "992a8b9983ac9938f4c4a75cb45c4b30c68d5a788b1d540d8b9794de5dd91ce9",
+    "results/unified_mctf_p1/unified_mctf_v2_gate2_prelock_manifest.json": "e96b6ee442be893b29e58fca5856b534fd012d13439f67d470b4cf57bc7658dd",
+    "results/unified_mctf_p1/unified_mctf_v2_gate2_prelock_manifest.tsr": "c221e082295ae02f08e56b45ba56ae6a67456709a783711fa8417cc737f92119",
+    "scripts/phase2_stepA_postlock_diagnostics_and_5k.py": "3897bf74dac4ad2a44bc8f7e1dab18e50bc0114754bb8ec8b46d4b3086a719c4"
+  },
+  "locked_evaluation_operating_points": {
+    "offline_primary_alpha05_threshold": 0.0,
+    "offline_secondary_alpha10_threshold": -0.294819,
+    "streaming_4s_const_orderstat_alpha05": 0.18653,
+    "streaming_4s_excess_orderstat_alpha05": 0.23772,
+    "streaming_4s_inner_tau_base": {
+      "q_in_face": -0.16129,
+      "q_in_open": 0.14003
+    }
+  },
+  "locked_utc": "2026-11-30T06:24:41Z",
+  "parent_gate2_manifest_sha256": "e96b6ee442be893b29e58fca5856b534fd012d13439f67d470b4cf57bc7658dd",
+  "preregistered_blind_suites": {
+    "P3_T1A_Hallo3_SameID_Blind_100": {
+      "codec_standardization": "Both real and fake symmetrically normalized to 512x512, 25fps, 4.0s, H.264 CRF=23 yuv420p, 16kHz mono AAC 96k.",
+      "generator_repo": "fudan-generative-ai/hallo3 (CogVideoX-5B-I2V Video DiT)",
+      "n_speakers": 50,
+      "n_total_clips": 100,
+      "pairing_design": "50 brand-new CelebV-HQ speakers (seed=20270301, 0 YouTube-ID overlap with Fit/Val/Std/Conf, SameID-300, THB-600, and CFG-Sweep); each speaker paired 1:1 with Hallo3 driven by exact speaker Frame-0 PNG + exact speaker 16kHz speech WAV.",
+      "primary_hypotheses": [
+        "H1: Speaker-paired AUROC difference (Unified_MCTF_v2 - Head2_SchurOnly) via 10,000 speaker-cluster bootstrap.",
+        "H2: Overall AUROC & frozen-threshold FPR/TPR vs real-only external baselines (ReStraV, AVH-Align, SpeechForensics, AVAD, D3) and supervised references (DeMamba, Open-AVFF)."
+      ]
+    },
+    "P3_T1B_LTX2_JointAV_Blind_120": {
+      "codec_standardization": "All 120 clips symmetrically encoded to 512x512, 25fps, 4.0s, H.264 CRF=23 yuv420p, 16kHz mono AAC 96k.",
+      "composition": "30 native joint AV human-speech/talking prompts (seed=20270400+i) + 30 native joint AV open-scene physical/acoustic prompts (seed=20270500+i), paired 1:1 against 30 unseen CelebV-HQ talking reals + 30 unseen VGGSound/HarmonySet open-scene reals (0 overlap with Fit/Val/Std/Conf/Dev).",
+      "generator_repo": "diffusers/LTX-2.3-Diffusers (LTX2Pipeline native joint audio-video DiT)",
+      "n_fakes": 60,
+      "n_reals": 60,
+      "n_total_clips": 120
+    },
+    "P3_T2_Lineage_Tagged_Prior_Locked_Blinds": [
+      {
+        "lineage_note": "Prior-locked Stage 4 suite; report real-source lineage explicitly.",
+        "n": 600,
+        "suite": "Open-T2AV-Blind-600"
+      },
+      {
+        "lineage_note": "Prior-locked Stage 4 avatar suite; report real-source lineage explicitly.",
+        "n": 600,
+        "suite": "Homol-Avatar-Blind-600"
+      },
+      {
+        "lineage_note": "Prior-locked v3 2026 T2AV suite.",
+        "n": 300,
+        "suite": "Unseen-T2AV-2026-Blind-300"
+      },
+      {
+        "lineage_note": "Prior-locked wild face-swap/synthesis suite.",
+        "n": 600,
+        "suite": "DFDC-Blind-600"
+      }
+    ]
+  },
+  "quarantine_audit_including_data": {
+    "hits": 0,
+    "quarantine_intact": true,
+    "scanned_paths": 47016
+  },
+  "runtime_environment_snapshot": {
+    "cuda_device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "numpy": "2.4.6",
+    "python": "3.12.3",
+    "torch": "2.12.1+cu130",
+    "transformers": "4.57.1"
+  },
+  "version": "unified_mctf_v2_phase3_preblind_addendum_v1"
+}

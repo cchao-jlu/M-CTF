@@ -1,0 +1,12 @@
+{
+  "addendum_sha256": "f4d22c2ab83fba38d1eaa37fd47e2abf867487e606efdacccd0588690ef5d1a9",
+  "rfc3161_receipt": {
+    "tsa_authority": "FreeTSA",
+    "tsq_path": "/root/autodl-tmp/causal_av_jepa/results/unified_mctf_p1/unified_mctf_v2_phase3_preblind_addendum.tsq",
+    "tsr_path": "/root/autodl-tmp/causal_av_jepa/results/unified_mctf_p1/unified_mctf_v2_phase3_preblind_addendum.tsr",
+    "tsr_size_bytes": 4634,
+    "tsr_sha256": "6a176e922ef07da8247b7a9ac8356d54fb1b3b94643f8bbd981192b5df510161",
+    "timestamp_line": "Time stamp: Nov 30 06:24:42 2026 GMT",
+    "serial_line": "Serial number: 0x0ADAB3D7"
+  }
+}

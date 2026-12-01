@@ -1,0 +1,78 @@
+{
+  "files_sha256": {
+    "causal_av_jepa/unified_mctf_causal.py": "4d466513e371f4dd18eb6d4a1fb600f5d4c27d8e7dd6567f8f42ec5864ed9c91",
+    "checkpoints/unified_mctf_p1/unified_mctf_p15_final_model.pt": "28f7815c4bdb79eb63455fe0e9486f2538189bbc13b834224e9deb783eba0984",
+    "checkpoints/unified_mctf_p1/unified_mctf_p2_streaming_calibrator.pt": "e9d6e5a2f6d15b084fe548d2d142e87920a60f9dee48d0bdf2d718e5b1f782d2",
+    "results/unified_mctf_p1/phase1_5_final_gate1_report.json": "5a833678630bedfbd001dbd9e99502dfe770ff532d0d684af63d011f37f7d7a8",
+    "results/unified_mctf_p1/phase2_t21_cfg_multiseed_report.json": "def9a3a5331519a2de43f57fef51bcd1f13e2d1165c27c6778a4df4ec8b7fb31",
+    "results/unified_mctf_p1/phase2_t22_streaming_report.json": "30b3e7f392edb6c129e3de30252346aac26a5e39644db77fb9dac2506a411193",
+    "results/unified_mctf_p1/phase2_t23_calibration_and_sympan_report.json": "c9bc2fea181813303b59a2df43d3ee5d41bd48827fee60bd4767c3be6a4baf7f",
+    "scripts/phase1_5_final_lock_and_verify.py": "c7c5613d9401cfe6f470700b0eeacc9296d684cd3160775aef6258eb654d95e0",
+    "scripts/phase1_5_patch_and_relock.py": "96d7dbea27db2608860e66b7df01f09b7176dda20d13aeb75dcfbcd4d1cf37e8",
+    "scripts/phase1_5b_schur_kinematics_and_tailcal.py": "d7e55f9f56c07c550faba9dd37a506b7ef8cdc507ff39dd37ad35c61d277e6e6",
+    "scripts/phase2_t21_cfg_multiseed_eval.py": "a1c8f574dc9fc4b621a0e298acbd29efa211c883eb8e3dd89ff29252d2568aae",
+    "scripts/phase2_t21_cfg_multiseed_gen.py": "2648088f47871ad752e279d4307975d3e207dea65384ce7e12c02ba72f6ff259",
+    "scripts/phase2_t22_prefix_max_streaming.py": "35e877430d67edf310b1e7d17607d0400b83d0ba1b568c1113d092794ec3abc1",
+    "scripts/phase2_t23_calibration_and_highrecall_pan.py": "69ea4346abfd08b0054e79801c7bcdff01b04620ed9aaee5483efdc06a5e6edb",
+    "tests/test_prefix_consistency.py": "85c772ce23ca239150c3479ee9dbafa68c48d307b5c3183c09249290e3c8806d"
+  },
+  "gate2_summary_snapshot": {
+    "dev_avg9_spv2": 76.59,
+    "dev_max_7domain_fpr_pct": 5.0,
+    "dev_worst_5stratum_fpr_pct": 3.5,
+    "t21_generators_mean_auroc": {
+      "Ditto": 85.61,
+      "Sonic": 56.11,
+      "Wan22_MF": 78.33,
+      "Wan22_VO": 78.33
+    },
+    "t22_streaming_4s_prefix_max_fpr": {
+      "Ditto_Real_24": 0.0,
+      "MAVOS_Real_300": 1.0,
+      "MVAD_Real_UGC_500": 2.4,
+      "TalkVid_300": 0.33,
+      "VGGSound_400": 3.75
+    },
+    "t22_streaming_8s_lavdf_prefix_max_fpr": {
+      "LAVDF_HoldReal_80": 3.75
+    }
+  },
+  "locked_operating_thresholds": {
+    "offline_4s_score_threshold": 0.0,
+    "streaming_4s_prefix_max_q_face_alpha05": 0.14253,
+    "streaming_4s_prefix_max_q_global_orderstat_alpha05": 0.18653,
+    "streaming_4s_prefix_max_q_open_alpha05": 0.32082,
+    "streaming_8s_lavdf_prefix_max_q_orderstat_alpha05": -0.12977
+  },
+  "locked_utc": "2026-11-29T19:33:28Z",
+  "preregistered_phase3_blind_protocol": {
+    "external_official_baselines": [
+      "SpeechForensics (NeurIPS 2024, real-only HuBERT+Auto-AVSR)",
+      "AVH-Align (CVPR 2025, real-only 45k AV-Deepfake1M)",
+      "MisMatch-Quest / SyncNet / Zero-Shot Multimodal VLM"
+    ],
+    "single_pass_rule": "Zero hyperparameter, architecture, subspace, or threshold modification permitted after this RFC-3161 receipt.",
+    "tier1_strictly_untouched_postlock_blind": [
+      "Hallo3 (CVPR 2025 DiT portrait animation, matched real vs fake)",
+      "LTX-2 (Joint Audio-Video DiT open-scene/talking generation, matched real vs fake)"
+    ],
+    "tier2_lineage_tagged_blind_suites": [
+      "Open-T2AV-Blind-600",
+      "Homol-Avatar-Blind-600",
+      "Unseen-T2AV-2026-Blind-300",
+      "DFDC-Blind-600"
+    ]
+  },
+  "quarantine_audit": {
+    "n_paths_scanned": 612,
+    "prior_contact_files_found": 0,
+    "quarantine_intact": true,
+    "quarantined_generators": [
+      "Hallo3",
+      "LTX-2"
+    ]
+  },
+  "strict_prefix_consistency_verified": true,
+  "version": "unified_mctf_v2_icml2027_gate2_prelock",
+  "zero_synthetic_training_clips": true
+}

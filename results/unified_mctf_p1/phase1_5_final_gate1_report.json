@@ -1,0 +1,1375 @@
+{
+  "version": "unified_mctf_p15_final_causal_v2_zeroleak",
+  "published_lookahead_sec": {
+    "visual": 0.0,
+    "wavlm": 0.4,
+    "clap": 0.8,
+    "flow": 0.0
+  },
+  "checkpoint_path": "/root/autodl-tmp/causal_av_jepa/checkpoints/unified_mctf_p1/unified_mctf_p15_final_model.pt",
+  "checkpoint_sha256": "28f7815c4bdb79eb63455fe0e9486f2538189bbc13b834224e9deb783eba0984",
+  "streaming_cache_path": "/root/autodl-tmp/causal_av_jepa/checkpoints/unified_mctf_p1/unified_mctf_p15_final_streaming_cache.pt",
+  "missing_face_patch_info": {
+    "total_packs": 54,
+    "clips_cleaned": 9208
+  },
+  "ao_step0_zero_leak_audit": {
+    "max_future_key_sec": 0.0,
+    "step0_ar_du": 0.0,
+    "step0_ar_dll": 0.0,
+    "step0_cross_du": 0.0,
+    "step0_cross_dll": 0.0,
+    "step1_causal_du_sanity": 1.03575
+  },
+  "ao_retrain_log": {
+    "best_epoch": 32,
+    "best_val_nll": 0.4444,
+    "n_train": 10211
+  },
+  "scale_full": {
+    "tag": "Full_22.7k_v2",
+    "prop_n_wild": 1855,
+    "prop_n_port": 10655,
+    "sameid_flow_gain_bootstrap": {
+      "overall": [
+        9.56,
+        5.9,
+        12.81,
+        0.0
+      ],
+      "ditto75": [
+        22.1,
+        17.6,
+        26.67,
+        0.0
+      ],
+      "sonic75": [
+        -2.65,
+        -6.74,
+        1.31,
+        0.9045
+      ]
+    },
+    "velocity_spoof_g_drift": 0.0,
+    "velocity_spoof_uctx_drift": 0.0,
+    "variants": {
+      "Unified_MCTF_Final": {
+        "dev": {
+          "MVAD_All": 71.8,
+          "MVAD_F-F": 79.42,
+          "MVAD_R-F": 66.9,
+          "MVAD_F-R": 62.78,
+          "CRF23_All": 66.56,
+          "Homol_TV_FR": 73.46,
+          "FakeAV_All": 74.68,
+          "FakeAV_Wav2Lip": 65.14,
+          "FakeAV_FaceSwap": 47.48,
+          "FakeAV_Joint": 79.61,
+          "FakeAV_SV2TTS": 88.14,
+          "MAVOS_All": 78.12,
+          "MAVOS_EchoMimic": 95.34,
+          "MAVOS_MEMO": 94.29,
+          "MAVOS_LivePort": 68.31,
+          "MAVOS_FreeVC": 73.31,
+          "MAVOS_InSwapper": 59.35,
+          "Unseen26_Humo": 71.79,
+          "Unseen26_UgVu": 85.92,
+          "Unseen26_VgVu": 80.68,
+          "Unseen_ViduQ2": 66.98,
+          "Unseen_Jimeng35": 89.69,
+          "Unseen_Seedance15": 74.85,
+          "LipSyncA_All": 93.07,
+          "LAVDF_Hold560": 57.14,
+          "Avg9_SPv2": 76.59,
+          "Avg9_Humo": 73.5,
+          "FPRs": {
+            "U(UGC)": 1.6,
+            "T(TV300)": 0.67,
+            "H(Humo)": 3.5,
+            "L(LAV80)": 1.25,
+            "F(FavR)": 0.0,
+            "M(MavR)": 0.67,
+            "V(VGG400)": 5.0
+          },
+          "MeanFPR": 1.81,
+          "MaxFPR": 5.0,
+          "Ditto_CFG": {
+            "0.5": 96.35,
+            "1.0": 92.19,
+            "2.0": 82.81,
+            "4.0": 79.34,
+            "7.0": 76.74,
+            "12.0": 79.69
+          },
+          "Ditto_Mean": 84.52,
+          "Sonic_CFG": {
+            "1.0": 59.72,
+            "2.0": 45.14,
+            "4.0": 47.92,
+            "7.5": 54.86,
+            "12.0": 56.94
+          },
+          "Sonic_Mean": 52.92
+        },
+        "wan22": {
+          "CFG": {
+            "1.0": 79.17,
+            "2.0": 76.39,
+            "4.0": 77.78,
+            "7.5": 70.83,
+            "12.0": 62.5
+          },
+          "Mean": 73.33
+        },
+        "sameid300": {
+          "overall": 62.91,
+          "ci": [
+            58.46,
+            67.31
+          ],
+          "ditto75": 80.14,
+          "sonic75": 46.49,
+          "fpr": 1.3,
+          "tpr": 3.3
+        },
+        "t23": {
+          "stab": {
+            "tv300_vs_ka80_clean": 64.48,
+            "tv300_vs_ka80_pan2d": 63.37,
+            "tv300_vs_ka80_dibr3d": 64.96,
+            "matched_real100_vs_ka80_pan2d": {
+              "auc_clean": 54.29,
+              "auc_pert": 56.61,
+              "drop_mean": -2.32,
+              "drop_ci95": [
+                -6.49,
+                1.57
+              ],
+              "real_fpr_clean": "1/100",
+              "fake_tpr_clean": "0/80",
+              "real_fpr_pert": "1/100",
+              "fake_tpr_pert": "0/80"
+            },
+            "matched_real100_vs_ka80_dibr3d": {
+              "auc_clean": 54.29,
+              "auc_pert": 55.5,
+              "drop_mean": -1.21,
+              "drop_ci95": [
+                -5.4,
+                2.83
+              ],
+              "real_fpr_clean": "1/100",
+              "fake_tpr_clean": "0/80",
+              "real_fpr_pert": "1/100",
+              "fake_tpr_pert": "0/80"
+            },
+            "tv300_vs_tv50_280px": 57.23
+          },
+          "raw": {
+            "tv300_vs_ka80_clean": 66.22,
+            "tv300_vs_ka80_pan2d": 68.08,
+            "tv300_vs_ka80_dibr3d": 69.12,
+            "matched_real100_vs_ka80_pan2d": {
+              "auc_clean": 53.73,
+              "auc_pert": 55.81,
+              "drop_mean": -2.08,
+              "drop_ci95": [
+                -6.15,
+                1.81
+              ],
+              "real_fpr_clean": "2/100",
+              "fake_tpr_clean": "1/80",
+              "real_fpr_pert": "1/100",
+              "fake_tpr_pert": "1/80"
+            },
+            "matched_real100_vs_ka80_dibr3d": {
+              "auc_clean": 53.73,
+              "auc_pert": 56.83,
+              "drop_mean": -3.1,
+              "drop_ci95": [
+                -7.4,
+                1.06
+              ],
+              "real_fpr_clean": "2/100",
+              "fake_tpr_clean": "1/80",
+              "real_fpr_pert": "1/100",
+              "fake_tpr_pert": "1/80"
+            },
+            "tv300_vs_tv50_280px": 59.54
+          }
+        },
+        "t23_stab_max_drop": 1.11
+      },
+      "Abl_1D_Loc_MatchedW30": {
+        "dev": {
+          "MVAD_All": 66.41,
+          "MVAD_F-F": 77.55,
+          "MVAD_R-F": 66.02,
+          "MVAD_F-R": 43.07,
+          "CRF23_All": 60.78,
+          "Homol_TV_FR": 77.24,
+          "FakeAV_All": 74.15,
+          "FakeAV_Wav2Lip": 64.39,
+          "FakeAV_FaceSwap": 47.26,
+          "FakeAV_Joint": 78.21,
+          "FakeAV_SV2TTS": 88.43,
+          "MAVOS_All": 74.4,
+          "MAVOS_EchoMimic": 92.45,
+          "MAVOS_MEMO": 92.15,
+          "MAVOS_LivePort": 64.73,
+          "MAVOS_FreeVC": 70.68,
+          "MAVOS_InSwapper": 52.0,
+          "Unseen26_Humo": 87.46,
+          "Unseen26_UgVu": 85.68,
+          "Unseen26_VgVu": 82.37,
+          "Unseen_ViduQ2": 83.04,
+          "Unseen_Jimeng35": 97.06,
+          "Unseen_Seedance15": 91.67,
+          "LipSyncA_All": 96.71,
+          "LAVDF_Hold560": 59.31,
+          "Avg9_SPv2": 72.95,
+          "Avg9_Humo": 73.22,
+          "FPRs": {
+            "U(UGC)": 3.6,
+            "T(TV300)": 0.0,
+            "H(Humo)": 0.5,
+            "L(LAV80)": 2.5,
+            "F(FavR)": 0.0,
+            "M(MavR)": 0.67,
+            "V(VGG400)": 6.0
+          },
+          "MeanFPR": 1.9,
+          "MaxFPR": 6.0,
+          "Ditto_CFG": {
+            "0.5": 95.66,
+            "1.0": 91.67,
+            "2.0": 81.94,
+            "4.0": 77.43,
+            "7.0": 77.26,
+            "12.0": 81.94
+          },
+          "Ditto_Mean": 84.32,
+          "Sonic_CFG": {
+            "1.0": 56.25,
+            "2.0": 50.69,
+            "4.0": 51.39,
+            "7.5": 59.72,
+            "12.0": 60.42
+          },
+          "Sonic_Mean": 55.69
+        },
+        "wan22": {
+          "CFG": {
+            "1.0": 72.22,
+            "2.0": 75.69,
+            "4.0": 73.61,
+            "7.5": 68.06,
+            "12.0": 62.5
+          },
+          "Mean": 70.42
+        },
+        "sameid300": {
+          "overall": 66.4,
+          "ci": [
+            61.97,
+            70.9
+          ],
+          "ditto75": 81.1,
+          "sonic75": 50.45,
+          "fpr": 0.0,
+          "tpr": 0.7
+        },
+        "t23": {
+          "stab": {
+            "tv300_vs_ka80_clean": 62.52,
+            "tv300_vs_ka80_pan2d": 60.94,
+            "tv300_vs_ka80_dibr3d": 62.22,
+            "matched_real100_vs_ka80_pan2d": {
+              "auc_clean": 42.01,
+              "auc_pert": 43.16,
+              "drop_mean": -1.15,
+              "drop_ci95": [
+                -4.19,
+                1.86
+              ],
+              "real_fpr_clean": "3/100",
+              "fake_tpr_clean": "1/80",
+              "real_fpr_pert": "2/100",
+              "fake_tpr_pert": "1/80"
+            },
+            "matched_real100_vs_ka80_dibr3d": {
+              "auc_clean": 42.01,
+              "auc_pert": 43.3,
+              "drop_mean": -1.29,
+              "drop_ci95": [
+                -5.21,
+                2.48
+              ],
+              "real_fpr_clean": "3/100",
+              "fake_tpr_clean": "1/80",
+              "real_fpr_pert": "2/100",
+              "fake_tpr_pert": "1/80"
+            },
+            "tv300_vs_tv50_280px": 57.51
+          },
+          "raw": {
+            "tv300_vs_ka80_clean": 66.84,
+            "tv300_vs_ka80_pan2d": 65.97,
+            "tv300_vs_ka80_dibr3d": 67.93,
+            "matched_real100_vs_ka80_pan2d": {
+              "auc_clean": 42.6,
+              "auc_pert": 41.89,
+              "drop_mean": 0.71,
+              "drop_ci95": [
+                -3.26,
+                4.76
+              ],
+              "real_fpr_clean": "1/100",
+              "fake_tpr_clean": "1/80",
+              "real_fpr_pert": "1/100",
+              "fake_tpr_pert": "1/80"
+            },
+            "matched_real100_vs_ka80_dibr3d": {
+              "auc_clean": 42.6,
+              "auc_pert": 43.06,
+              "drop_mean": -0.46,
+              "drop_ci95": [
+                -4.27,
+                3.31
+              ],
+              "real_fpr_clean": "1/100",
+              "fake_tpr_clean": "1/80",
+              "real_fpr_pert": "1/100",
+              "fake_tpr_pert": "1/80"
+            },
+            "tv300_vs_tv50_280px": 61.54
+          }
+        },
+        "t23_stab_max_drop": 1.58
+      },
+      "Abl_1D_Loc_W20": {
+        "dev": {
+          "MVAD_All": 66.1,
+          "MVAD_F-F": 76.33,
+          "MVAD_R-F": 64.18,
+          "MVAD_F-R": 47.0,
+          "CRF23_All": 60.4,
+          "Homol_TV_FR": 77.55,
+          "FakeAV_All": 74.07,
+          "FakeAV_Wav2Lip": 64.47,
+          "FakeAV_FaceSwap": 46.95,
+          "FakeAV_Joint": 78.24,
+          "FakeAV_SV2TTS": 88.26,
+          "MAVOS_All": 73.55,
+          "MAVOS_EchoMimic": 92.42,
+          "MAVOS_MEMO": 92.12,
+          "MAVOS_LivePort": 63.27,
+          "MAVOS_FreeVC": 67.73,
+          "MAVOS_InSwapper": 52.2,
+          "Unseen26_Humo": 82.2,
+          "Unseen26_UgVu": 84.15,
+          "Unseen26_VgVu": 82.39,
+          "Unseen_ViduQ2": 77.93,
+          "Unseen_Jimeng35": 94.47,
+          "Unseen_Seedance15": 86.94,
+          "LipSyncA_All": 96.5,
+          "LAVDF_Hold560": 59.35,
+          "Avg9_SPv2": 73.07,
+          "Avg9_Humo": 72.36,
+          "FPRs": {
+            "U(UGC)": 4.2,
+            "T(TV300)": 0.0,
+            "H(Humo)": 1.5,
+            "L(LAV80)": 2.5,
+            "F(FavR)": 0.42,
+            "M(MavR)": 0.67,
+            "V(VGG400)": 6.25
+          },
+          "MeanFPR": 2.22,
+          "MaxFPR": 6.25,
+          "Ditto_CFG": {
+            "0.5": 96.01,
+            "1.0": 90.45,
+            "2.0": 80.03,
+            "4.0": 74.65,
+            "7.0": 76.04,
+            "12.0": 79.86
+          },
+          "Ditto_Mean": 82.84,
+          "Sonic_CFG": {
+            "1.0": 56.94,
+            "2.0": 50.0,
+            "4.0": 50.69,
+            "7.5": 60.42,
+            "12.0": 61.81
+          },
+          "Sonic_Mean": 55.97
+        },
+        "wan22": {
+          "CFG": {
+            "1.0": 72.92,
+            "2.0": 75.0,
+            "4.0": 72.92,
+            "7.5": 66.67,
+            "12.0": 62.5
+          },
+          "Mean": 70.0
+        },
+        "sameid300": {
+          "overall": 67.08,
+          "ci": [
+            62.63,
+            71.57
+          ],
+          "ditto75": 82.17,
+          "sonic75": 50.2,
+          "fpr": 0.0,
+          "tpr": 0.7
+        },
+        "t23": {
+          "stab": {
+            "tv300_vs_ka80_clean": 63.3,
+            "tv300_vs_ka80_pan2d": 62.23,
+            "tv300_vs_ka80_dibr3d": 63.78,
+            "matched_real100_vs_ka80_pan2d": {
+              "auc_clean": 43.92,
+              "auc_pert": 45.77,
+              "drop_mean": -1.85,
+              "drop_ci95": [
+                -4.84,
+                1.03
+              ],
+              "real_fpr_clean": "3/100",
+              "fake_tpr_clean": "1/80",
+              "real_fpr_pert": "2/100",
+              "fake_tpr_pert": "1/80"
+            },
+            "matched_real100_vs_ka80_dibr3d": {
+              "auc_clean": 43.92,
+              "auc_pert": 45.38,
+              "drop_mean": -1.46,
+              "drop_ci95": [
+                -5.31,
+                2.32
+              ],
+              "real_fpr_clean": "3/100",
+              "fake_tpr_clean": "1/80",
+              "real_fpr_pert": "2/100",
+              "fake_tpr_pert": "1/80"
+            },
+            "tv300_vs_tv50_280px": 58.33
+          },
+          "raw": {
+            "tv300_vs_ka80_clean": 67.45,
+            "tv300_vs_ka80_pan2d": 67.51,
+            "tv300_vs_ka80_dibr3d": 69.4,
+            "matched_real100_vs_ka80_pan2d": {
+              "auc_clean": 45.02,
+              "auc_pert": 44.89,
+              "drop_mean": 0.13,
+              "drop_ci95": [
+                -3.9,
+                4.19
+              ],
+              "real_fpr_clean": "2/100",
+              "fake_tpr_clean": "1/80",
+              "real_fpr_pert": "2/100",
+              "fake_tpr_pert": "1/80"
+            },
+            "matched_real100_vs_ka80_dibr3d": {
+              "auc_clean": 45.02,
+              "auc_pert": 45.9,
+              "drop_mean": -0.88,
+              "drop_ci95": [
+                -4.73,
+                3.01
+              ],
+              "real_fpr_clean": "2/100",
+              "fake_tpr_clean": "1/80",
+              "real_fpr_pert": "2/100",
+              "fake_tpr_pert": "1/80"
+            },
+            "tv300_vs_tv50_280px": 62.57
+          }
+        },
+        "t23_stab_max_drop": 1.07
+      },
+      "Abl_Head2_SchurOnly": {
+        "dev": {
+          "MVAD_All": 72.46,
+          "MVAD_F-F": 79.13,
+          "MVAD_R-F": 67.06,
+          "MVAD_F-R": 66.21,
+          "CRF23_All": 66.21,
+          "Homol_TV_FR": 76.26,
+          "FakeAV_All": 73.46,
+          "FakeAV_Wav2Lip": 73.07,
+          "FakeAV_FaceSwap": 48.22,
+          "FakeAV_Joint": 85.05,
+          "FakeAV_SV2TTS": 74.69,
+          "MAVOS_All": 77.4,
+          "MAVOS_EchoMimic": 94.78,
+          "MAVOS_MEMO": 95.61,
+          "MAVOS_LivePort": 64.62,
+          "MAVOS_FreeVC": 71.0,
+          "MAVOS_InSwapper": 61.0,
+          "Unseen26_Humo": 77.09,
+          "Unseen26_UgVu": 84.24,
+          "Unseen26_VgVu": 80.1,
+          "Unseen_ViduQ2": 71.3,
+          "Unseen_Jimeng35": 91.77,
+          "Unseen_Seedance15": 80.33,
+          "LipSyncA_All": 89.44,
+          "LAVDF_Hold560": 51.63,
+          "Avg9_SPv2": 76.79,
+          "Avg9_Humo": 75.02,
+          "FPRs": {
+            "U(UGC)": 3.4,
+            "T(TV300)": 0.33,
+            "H(Humo)": 1.0,
+            "L(LAV80)": 0.0,
+            "F(FavR)": 0.0,
+            "M(MavR)": 0.67,
+            "V(VGG400)": 5.25
+          },
+          "MeanFPR": 1.52,
+          "MaxFPR": 5.25,
+          "Ditto_CFG": {
+            "0.5": 62.33,
+            "1.0": 61.98,
+            "2.0": 56.08,
+            "4.0": 58.51,
+            "7.0": 56.42,
+            "12.0": 53.12
+          },
+          "Ditto_Mean": 58.07,
+          "Sonic_CFG": {
+            "1.0": 50.0,
+            "2.0": 45.83,
+            "4.0": 45.83,
+            "7.5": 54.86,
+            "12.0": 51.39
+          },
+          "Sonic_Mean": 49.58
+        },
+        "wan22": {
+          "CFG": {
+            "1.0": 50.69,
+            "2.0": 46.53,
+            "4.0": 47.22,
+            "7.5": 38.89,
+            "12.0": 38.89
+          },
+          "Mean": 44.44
+        },
+        "sameid300": {
+          "overall": 53.35,
+          "ci": [
+            50.41,
+            56.47
+          ],
+          "ditto75": 58.04,
+          "sonic75": 49.14,
+          "fpr": 2.7,
+          "tpr": 2.0
+        },
+        "t23": {
+          "stab": {
+            "tv300_vs_ka80_clean": 70.48,
+            "tv300_vs_ka80_pan2d": 71.61,
+            "tv300_vs_ka80_dibr3d": 69.06,
+            "matched_real100_vs_ka80_pan2d": {
+              "auc_clean": 61.14,
+              "auc_pert": 61.89,
+              "drop_mean": -0.75,
+              "drop_ci95": [
+                -3.86,
+                2.22
+              ],
+              "real_fpr_clean": "2/100",
+              "fake_tpr_clean": "0/80",
+              "real_fpr_pert": "1/100",
+              "fake_tpr_pert": "3/80"
+            },
+            "matched_real100_vs_ka80_dibr3d": {
+              "auc_clean": 61.14,
+              "auc_pert": 60.98,
+              "drop_mean": 0.16,
+              "drop_ci95": [
+                -3.11,
+                3.46
+              ],
+              "real_fpr_clean": "2/100",
+              "fake_tpr_clean": "0/80",
+              "real_fpr_pert": "1/100",
+              "fake_tpr_pert": "1/80"
+            },
+            "tv300_vs_tv50_280px": 54.1
+          },
+          "raw": {
+            "tv300_vs_ka80_clean": 71.78,
+            "tv300_vs_ka80_pan2d": 69.81,
+            "tv300_vs_ka80_dibr3d": 69.46,
+            "matched_real100_vs_ka80_pan2d": {
+              "auc_clean": 60.85,
+              "auc_pert": 59.26,
+              "drop_mean": 1.59,
+              "drop_ci95": [
+                -0.98,
+                4.28
+              ],
+              "real_fpr_clean": "1/100",
+              "fake_tpr_clean": "2/80",
+              "real_fpr_pert": "1/100",
+              "fake_tpr_pert": "2/80"
+            },
+            "matched_real100_vs_ka80_dibr3d": {
+              "auc_clean": 60.85,
+              "auc_pert": 58.27,
+              "drop_mean": 2.58,
+              "drop_ci95": [
+                -0.46,
+                5.74
+              ],
+              "real_fpr_clean": "1/100",
+              "fake_tpr_clean": "2/80",
+              "real_fpr_pert": "1/100",
+              "fake_tpr_pert": "2/80"
+            },
+            "tv300_vs_tv50_280px": 57.93
+          }
+        },
+        "t23_stab_max_drop": 1.42
+      },
+      "Abl_Head1_CausalOnly": {
+        "dev": {
+          "MVAD_All": 48.61,
+          "MVAD_F-F": 53.64,
+          "MVAD_R-F": 45.8,
+          "MVAD_F-R": 42.0,
+          "CRF23_All": 53.56,
+          "Homol_TV_FR": 51.09,
+          "FakeAV_All": 61.74,
+          "FakeAV_Wav2Lip": 43.18,
+          "FakeAV_FaceSwap": 53.7,
+          "FakeAV_Joint": 47.21,
+          "FakeAV_SV2TTS": 89.56,
+          "MAVOS_All": 56.52,
+          "MAVOS_EchoMimic": 61.07,
+          "MAVOS_MEMO": 52.58,
+          "MAVOS_LivePort": 56.6,
+          "MAVOS_FreeVC": 57.8,
+          "MAVOS_InSwapper": 54.57,
+          "Unseen26_Humo": 57.86,
+          "Unseen26_UgVu": 62.92,
+          "Unseen26_VgVu": 62.93,
+          "Unseen_ViduQ2": 57.15,
+          "Unseen_Jimeng35": 70.84,
+          "Unseen_Seedance15": 61.82,
+          "LipSyncA_All": 81.94,
+          "LAVDF_Hold560": 57.34,
+          "Avg9_SPv2": 55.6,
+          "Avg9_Humo": 54.4,
+          "FPRs": {
+            "U(UGC)": 10.4,
+            "T(TV300)": 2.0,
+            "H(Humo)": 3.0,
+            "L(LAV80)": 2.5,
+            "F(FavR)": 0.42,
+            "M(MavR)": 0.33,
+            "V(VGG400)": 5.5
+          },
+          "MeanFPR": 3.45,
+          "MaxFPR": 10.4,
+          "Ditto_CFG": {
+            "0.5": 97.57,
+            "1.0": 93.58,
+            "2.0": 86.81,
+            "4.0": 76.39,
+            "7.0": 79.34,
+            "12.0": 88.72
+          },
+          "Ditto_Mean": 87.07,
+          "Sonic_CFG": {
+            "1.0": 67.36,
+            "2.0": 54.86,
+            "4.0": 49.31,
+            "7.5": 58.33,
+            "12.0": 63.19
+          },
+          "Sonic_Mean": 58.61
+        },
+        "wan22": {
+          "CFG": {
+            "1.0": 91.67,
+            "2.0": 86.81,
+            "4.0": 81.25,
+            "7.5": 80.56,
+            "12.0": 79.17
+          },
+          "Mean": 83.89
+        },
+        "sameid300": {
+          "overall": 66.0,
+          "ci": [
+            60.68,
+            71.16
+          ],
+          "ditto75": 83.82,
+          "sonic75": 47.45,
+          "fpr": 1.3,
+          "tpr": 4.7
+        },
+        "t23": {
+          "stab": {
+            "tv300_vs_ka80_clean": 38.5,
+            "tv300_vs_ka80_pan2d": 34.45,
+            "tv300_vs_ka80_dibr3d": 41.62,
+            "matched_real100_vs_ka80_pan2d": {
+              "auc_clean": 37.59,
+              "auc_pert": 36.41,
+              "drop_mean": 1.18,
+              "drop_ci95": [
+                -3.76,
+                6.35
+              ],
+              "real_fpr_clean": "0/100",
+              "fake_tpr_clean": "1/80",
+              "real_fpr_pert": "2/100",
+              "fake_tpr_pert": "0/80"
+            },
+            "matched_real100_vs_ka80_dibr3d": {
+              "auc_clean": 37.59,
+              "auc_pert": 38.95,
+              "drop_mean": -1.36,
+              "drop_ci95": [
+                -7.42,
+                4.47
+              ],
+              "real_fpr_clean": "0/100",
+              "fake_tpr_clean": "1/80",
+              "real_fpr_pert": "2/100",
+              "fake_tpr_pert": "0/80"
+            },
+            "tv300_vs_tv50_280px": 48.9
+          },
+          "raw": {
+            "tv300_vs_ka80_clean": 40.35,
+            "tv300_vs_ka80_pan2d": 46.32,
+            "tv300_vs_ka80_dibr3d": 50.52,
+            "matched_real100_vs_ka80_pan2d": {
+              "auc_clean": 38.88,
+              "auc_pert": 43.91,
+              "drop_mean": -5.03,
+              "drop_ci95": [
+                -11.62,
+                1.81
+              ],
+              "real_fpr_clean": "2/100",
+              "fake_tpr_clean": "0/80",
+              "real_fpr_pert": "1/100",
+              "fake_tpr_pert": "0/80"
+            },
+            "matched_real100_vs_ka80_dibr3d": {
+              "auc_clean": 38.88,
+              "auc_pert": 44.81,
+              "drop_mean": -5.93,
+              "drop_ci95": [
+                -12.5,
+                0.64
+              ],
+              "real_fpr_clean": "2/100",
+              "fake_tpr_clean": "0/80",
+              "real_fpr_pert": "2/100",
+              "fake_tpr_pert": "1/80"
+            },
+            "tv300_vs_tv50_280px": 48.77
+          }
+        },
+        "t23_stab_max_drop": 4.05
+      },
+      "Abl_NLLOnly_MF": {
+        "dev": {
+          "MVAD_All": 39.05,
+          "MVAD_F-F": 40.89,
+          "MVAD_R-F": 41.76,
+          "MVAD_F-R": 31.04,
+          "CRF23_All": 31.88,
+          "Homol_TV_FR": 52.83,
+          "FakeAV_All": 58.62,
+          "FakeAV_Wav2Lip": 57.76,
+          "FakeAV_FaceSwap": 69.48,
+          "FakeAV_Joint": 64.84,
+          "FakeAV_SV2TTS": 47.4,
+          "MAVOS_All": 36.7,
+          "MAVOS_EchoMimic": 12.81,
+          "MAVOS_MEMO": 17.25,
+          "MAVOS_LivePort": 47.84,
+          "MAVOS_FreeVC": 49.06,
+          "MAVOS_InSwapper": 56.54,
+          "Unseen26_Humo": 51.68,
+          "Unseen26_UgVu": 32.98,
+          "Unseen26_VgVu": 49.95,
+          "Unseen_ViduQ2": 54.1,
+          "Unseen_Jimeng35": 21.55,
+          "Unseen_Seedance15": 58.71,
+          "LipSyncA_All": 21.02,
+          "LAVDF_Hold560": 51.75,
+          "Avg9_SPv2": 38.43,
+          "Avg9_Humo": 40.97,
+          "FPRs": {
+            "U(UGC)": 83.6,
+            "T(TV300)": 99.33,
+            "H(Humo)": 89.0,
+            "L(LAV80)": 100.0,
+            "F(FavR)": 100.0,
+            "M(MavR)": 97.67,
+            "V(VGG400)": 61.5
+          },
+          "MeanFPR": 90.16,
+          "MaxFPR": 100.0,
+          "Ditto_CFG": {
+            "0.5": 4.51,
+            "1.0": 5.56,
+            "2.0": 12.5,
+            "4.0": 21.35,
+            "7.0": 35.76,
+            "12.0": 69.1
+          },
+          "Ditto_Mean": 24.8,
+          "Sonic_CFG": {
+            "1.0": 40.28,
+            "2.0": 37.5,
+            "4.0": 50.0,
+            "7.5": 58.33,
+            "12.0": 64.58
+          },
+          "Sonic_Mean": 50.14
+        },
+        "wan22": {
+          "1.0": 58.33,
+          "2.0": 50.69,
+          "4.0": 43.75,
+          "7.5": 62.5,
+          "12.0": 91.67
+        }
+      }
+    }
+  },
+  "scale_5k_prev": {
+    "tag": "5k_EqualBudget",
+    "prop_n_wild": 418,
+    "prop_n_port": 2341,
+    "sameid_flow_gain_bootstrap": {
+      "overall": [
+        10.42,
+        7.37,
+        13.83,
+        0.0
+      ],
+      "ditto75": [
+        18.99,
+        14.48,
+        23.98,
+        0.0
+      ],
+      "sonic75": [
+        1.9,
+        -1.97,
+        6.13,
+        0.1725
+      ]
+    },
+    "velocity_spoof_g_drift": 0.0,
+    "velocity_spoof_uctx_drift": 0.0,
+    "variants": {
+      "Unified_MCTF_Final": {
+        "dev": {
+          "MVAD_All": 68.78,
+          "MVAD_F-F": 77.46,
+          "MVAD_R-F": 64.14,
+          "MVAD_F-R": 57.09,
+          "CRF23_All": 65.76,
+          "Homol_TV_FR": 70.22,
+          "FakeAV_All": 69.19,
+          "FakeAV_Wav2Lip": 60.78,
+          "FakeAV_FaceSwap": 47.43,
+          "FakeAV_Joint": 74.39,
+          "FakeAV_SV2TTS": 79.06,
+          "MAVOS_All": 72.7,
+          "MAVOS_EchoMimic": 94.89,
+          "MAVOS_MEMO": 93.17,
+          "MAVOS_LivePort": 58.8,
+          "MAVOS_FreeVC": 62.32,
+          "MAVOS_InSwapper": 54.34,
+          "Unseen26_Humo": 73.8,
+          "Unseen26_UgVu": 84.41,
+          "Unseen26_VgVu": 77.8,
+          "Unseen_ViduQ2": 68.1,
+          "Unseen_Jimeng35": 91.13,
+          "Unseen_Seedance15": 79.53,
+          "LipSyncA_All": 87.42,
+          "LAVDF_Hold560": 57.53,
+          "Avg9_SPv2": 73.43,
+          "Avg9_Humo": 71.17,
+          "FPRs": {
+            "U(UGC)": 1.0,
+            "T(TV300)": 0.33,
+            "H(Humo)": 1.0,
+            "L(LAV80)": 0.0,
+            "F(FavR)": 0.0,
+            "M(MavR)": 0.67,
+            "V(VGG400)": 5.0
+          },
+          "MeanFPR": 1.14,
+          "MaxFPR": 5.0,
+          "Ditto_CFG": {
+            "0.5": 89.93,
+            "1.0": 85.07,
+            "2.0": 74.65,
+            "4.0": 68.06,
+            "7.0": 66.49,
+            "12.0": 63.02
+          },
+          "Ditto_Mean": 74.54,
+          "Sonic_CFG": {
+            "1.0": 49.31,
+            "2.0": 40.28,
+            "4.0": 38.89,
+            "7.5": 55.56,
+            "12.0": 54.86
+          },
+          "Sonic_Mean": 47.78
+        },
+        "wan22": {
+          "CFG": {
+            "1.0": 49.31,
+            "2.0": 46.53,
+            "4.0": 49.31,
+            "7.5": 43.75,
+            "12.0": 40.28
+          },
+          "Mean": 45.84
+        },
+        "sameid300": {
+          "overall": 61.19,
+          "ci": [
+            57.08,
+            65.43
+          ],
+          "ditto75": 74.4,
+          "sonic75": 48.09,
+          "fpr": 3.3,
+          "tpr": 3.3
+        },
+        "t23": {
+          "stab": {
+            "tv300_vs_ka80_clean": 60.61,
+            "tv300_vs_ka80_pan2d": 57.96,
+            "tv300_vs_ka80_dibr3d": 60.5,
+            "tv50_vs_ka80_clean": 53.02,
+            "tv50_vs_ka80_pan2d": 57.73,
+            "tv50_vs_ka80_dibr3d": 56.12,
+            "tv300_vs_tv50_280px": 57.83,
+            "real100_clean_fpr": 0.0,
+            "real100_pan2d_fpr": 0.0
+          },
+          "raw": {
+            "tv300_vs_ka80_clean": 63.52,
+            "tv300_vs_ka80_pan2d": 65.68,
+            "tv300_vs_ka80_dibr3d": 66.17,
+            "tv50_vs_ka80_clean": 52.15,
+            "tv50_vs_ka80_pan2d": 55.85,
+            "tv50_vs_ka80_dibr3d": 54.33,
+            "tv300_vs_tv50_280px": 60.49,
+            "real100_clean_fpr": 0.0,
+            "real100_pan2d_fpr": 0.0
+          }
+        },
+        "t23_stab_max_drop": 2.65
+      },
+      "Abl_1D_Loc_Only": {
+        "dev": {
+          "MVAD_All": 63.8,
+          "MVAD_F-F": 74.68,
+          "MVAD_R-F": 62.08,
+          "MVAD_F-R": 42.98,
+          "CRF23_All": 60.2,
+          "Homol_TV_FR": 75.13,
+          "FakeAV_All": 68.22,
+          "FakeAV_Wav2Lip": 59.87,
+          "FakeAV_FaceSwap": 47.08,
+          "FakeAV_Joint": 72.58,
+          "FakeAV_SV2TTS": 78.62,
+          "MAVOS_All": 67.29,
+          "MAVOS_EchoMimic": 86.7,
+          "MAVOS_MEMO": 89.58,
+          "MAVOS_LivePort": 54.81,
+          "MAVOS_FreeVC": 57.46,
+          "MAVOS_InSwapper": 47.89,
+          "Unseen26_Humo": 81.7,
+          "Unseen26_UgVu": 83.13,
+          "Unseen26_VgVu": 79.79,
+          "Unseen_ViduQ2": 78.23,
+          "Unseen_Jimeng35": 94.34,
+          "Unseen_Seedance15": 86.95,
+          "LipSyncA_All": 95.39,
+          "LAVDF_Hold560": 59.58,
+          "Avg9_SPv2": 69.69,
+          "Avg9_Humo": 69.36,
+          "FPRs": {
+            "U(UGC)": 4.4,
+            "T(TV300)": 0.0,
+            "H(Humo)": 0.5,
+            "L(LAV80)": 0.0,
+            "F(FavR)": 0.0,
+            "M(MavR)": 0.67,
+            "V(VGG400)": 6.0
+          },
+          "MeanFPR": 1.65,
+          "MaxFPR": 6.0,
+          "Ditto_CFG": {
+            "0.5": 92.01,
+            "1.0": 86.98,
+            "2.0": 75.69,
+            "4.0": 70.14,
+            "7.0": 69.27,
+            "12.0": 71.7
+          },
+          "Ditto_Mean": 77.63,
+          "Sonic_CFG": {
+            "1.0": 59.03,
+            "2.0": 47.92,
+            "4.0": 52.08,
+            "7.5": 60.42,
+            "12.0": 64.58
+          },
+          "Sonic_Mean": 56.81
+        },
+        "wan22": {
+          "CFG": {
+            "1.0": 59.03,
+            "2.0": 53.47,
+            "4.0": 55.56,
+            "7.5": 54.17,
+            "12.0": 55.56
+          },
+          "Mean": 55.56
+        },
+        "sameid300": {
+          "overall": 65.66,
+          "ci": [
+            61.7,
+            69.77
+          ],
+          "ditto75": 77.51,
+          "sonic75": 53.26,
+          "fpr": 0.7,
+          "tpr": 0.7
+        },
+        "t23": {
+          "stab": {
+            "tv300_vs_ka80_clean": 59.25,
+            "tv300_vs_ka80_pan2d": 58.83,
+            "tv300_vs_ka80_dibr3d": 60.68,
+            "tv50_vs_ka80_clean": 48.98,
+            "tv50_vs_ka80_pan2d": 54.23,
+            "tv50_vs_ka80_dibr3d": 52.65,
+            "tv300_vs_tv50_280px": 58.81,
+            "real100_clean_fpr": 3.0,
+            "real100_pan2d_fpr": 1.0
+          },
+          "raw": {
+            "tv300_vs_ka80_clean": 63.66,
+            "tv300_vs_ka80_pan2d": 65.25,
+            "tv300_vs_ka80_dibr3d": 67.42,
+            "tv50_vs_ka80_clean": 49.2,
+            "tv50_vs_ka80_pan2d": 52.33,
+            "tv50_vs_ka80_dibr3d": 51.95,
+            "tv300_vs_tv50_280px": 62.82,
+            "real100_clean_fpr": 2.0,
+            "real100_pan2d_fpr": 1.0
+          }
+        },
+        "t23_stab_max_drop": 0.42
+      },
+      "Abl_Head2_SchurOnly": {
+        "dev": {
+          "MVAD_All": 70.01,
+          "MVAD_F-F": 77.38,
+          "MVAD_R-F": 65.46,
+          "MVAD_F-R": 60.98,
+          "CRF23_All": 65.78,
+          "Homol_TV_FR": 73.13,
+          "FakeAV_All": 70.79,
+          "FakeAV_Wav2Lip": 70.8,
+          "FakeAV_FaceSwap": 48.59,
+          "FakeAV_Joint": 82.33,
+          "FakeAV_SV2TTS": 70.35,
+          "MAVOS_All": 72.15,
+          "MAVOS_EchoMimic": 92.89,
+          "MAVOS_MEMO": 92.57,
+          "MAVOS_LivePort": 55.92,
+          "MAVOS_FreeVC": 60.54,
+          "MAVOS_InSwapper": 58.83,
+          "Unseen26_Humo": 78.19,
+          "Unseen26_UgVu": 82.7,
+          "Unseen26_VgVu": 76.74,
+          "Unseen_ViduQ2": 72.78,
+          "Unseen_Jimeng35": 92.59,
+          "Unseen_Seedance15": 81.87,
+          "LipSyncA_All": 83.57,
+          "LAVDF_Hold560": 53.91,
+          "Avg9_SPv2": 73.91,
+          "Avg9_Humo": 72.97,
+          "FPRs": {
+            "U(UGC)": 2.8,
+            "T(TV300)": 0.0,
+            "H(Humo)": 1.0,
+            "L(LAV80)": 0.0,
+            "F(FavR)": 0.0,
+            "M(MavR)": 1.0,
+            "V(VGG400)": 5.75
+          },
+          "MeanFPR": 1.51,
+          "MaxFPR": 5.75,
+          "Ditto_CFG": {
+            "0.5": 61.98,
+            "1.0": 60.42,
+            "2.0": 59.03,
+            "4.0": 61.28,
+            "7.0": 55.56,
+            "12.0": 52.78
+          },
+          "Ditto_Mean": 58.51,
+          "Sonic_CFG": {
+            "1.0": 48.61,
+            "2.0": 45.14,
+            "4.0": 46.53,
+            "7.5": 57.64,
+            "12.0": 56.25
+          },
+          "Sonic_Mean": 50.83
+        },
+        "wan22": {
+          "CFG": {
+            "1.0": 51.39,
+            "2.0": 46.53,
+            "4.0": 47.22,
+            "7.5": 38.19,
+            "12.0": 41.67
+          },
+          "Mean": 45.0
+        },
+        "sameid300": {
+          "overall": 50.77,
+          "ci": [
+            47.93,
+            53.64
+          ],
+          "ditto75": 55.41,
+          "sonic75": 46.19,
+          "fpr": 2.7,
+          "tpr": 2.7
+        },
+        "t23": {
+          "stab": {
+            "tv300_vs_ka80_clean": 67.86,
+            "tv300_vs_ka80_pan2d": 68.9,
+            "tv300_vs_ka80_dibr3d": 66.85,
+            "tv50_vs_ka80_clean": 62.72,
+            "tv50_vs_ka80_pan2d": 63.78,
+            "tv50_vs_ka80_dibr3d": 63.15,
+            "tv300_vs_tv50_280px": 54.97,
+            "real100_clean_fpr": 0.0,
+            "real100_pan2d_fpr": 0.0
+          },
+          "raw": {
+            "tv300_vs_ka80_clean": 69.69,
+            "tv300_vs_ka80_pan2d": 66.48,
+            "tv300_vs_ka80_dibr3d": 66.17,
+            "tv50_vs_ka80_clean": 62.75,
+            "tv50_vs_ka80_pan2d": 60.52,
+            "tv50_vs_ka80_dibr3d": 58.83,
+            "tv300_vs_tv50_280px": 57.72,
+            "real100_clean_fpr": 0.0,
+            "real100_pan2d_fpr": 0.0
+          }
+        },
+        "t23_stab_max_drop": 1.01
+      },
+      "Abl_Head1_CausalOnly": {
+        "dev": {
+          "MVAD_All": 45.24,
+          "MVAD_F-F": 50.26,
+          "MVAD_R-F": 41.59,
+          "MVAD_F-R": 39.92,
+          "CRF23_All": 50.76,
+          "Homol_TV_FR": 53.3,
+          "FakeAV_All": 56.91,
+          "FakeAV_Wav2Lip": 43.21,
+          "FakeAV_FaceSwap": 54.02,
+          "FakeAV_Joint": 46.24,
+          "FakeAV_SV2TTS": 75.89,
+          "MAVOS_All": 56.48,
+          "MAVOS_EchoMimic": 67.58,
+          "MAVOS_MEMO": 63.37,
+          "MAVOS_LivePort": 53.28,
+          "MAVOS_FreeVC": 50.83,
+          "MAVOS_InSwapper": 47.36,
+          "Unseen26_Humo": 55.71,
+          "Unseen26_UgVu": 56.51,
+          "Unseen26_VgVu": 59.3,
+          "Unseen_ViduQ2": 55.03,
+          "Unseen_Jimeng35": 63.72,
+          "Unseen_Seedance15": 64.01,
+          "LipSyncA_All": 81.27,
+          "LAVDF_Hold560": 54.32,
+          "Avg9_SPv2": 54.0,
+          "Avg9_Humo": 53.44,
+          "FPRs": {
+            "U(UGC)": 10.6,
+            "T(TV300)": 1.0,
+            "H(Humo)": 2.5,
+            "L(LAV80)": 5.0,
+            "F(FavR)": 0.0,
+            "M(MavR)": 1.0,
+            "V(VGG400)": 9.25
+          },
+          "MeanFPR": 4.19,
+          "MaxFPR": 10.6,
+          "Ditto_CFG": {
+            "0.5": 94.79,
+            "1.0": 90.28,
+            "2.0": 77.6,
+            "4.0": 68.06,
+            "7.0": 71.18,
+            "12.0": 71.53
+          },
+          "Ditto_Mean": 78.91,
+          "Sonic_CFG": {
+            "1.0": 47.22,
+            "2.0": 46.53,
+            "4.0": 44.44,
+            "7.5": 43.75,
+            "12.0": 48.61
+          },
+          "Sonic_Mean": 46.11
+        },
+        "wan22": {
+          "CFG": {
+            "1.0": 60.42,
+            "2.0": 55.56,
+            "4.0": 53.47,
+            "7.5": 55.56,
+            "12.0": 50.0
+          },
+          "Mean": 55.0
+        },
+        "sameid300": {
+          "overall": 67.4,
+          "ci": [
+            62.1,
+            72.48
+          ],
+          "ditto75": 83.47,
+          "sonic75": 50.33,
+          "fpr": 1.3,
+          "tpr": 4.7
+        },
+        "t23": {
+          "stab": {
+            "tv300_vs_ka80_clean": 39.39,
+            "tv300_vs_ka80_pan2d": 35.69,
+            "tv300_vs_ka80_dibr3d": 44.13,
+            "tv50_vs_ka80_clean": 40.62,
+            "tv50_vs_ka80_pan2d": 42.4,
+            "tv50_vs_ka80_dibr3d": 41.23,
+            "tv300_vs_tv50_280px": 50.01,
+            "real100_clean_fpr": 1.0,
+            "real100_pan2d_fpr": 2.0
+          },
+          "raw": {
+            "tv300_vs_ka80_clean": 42.29,
+            "tv300_vs_ka80_pan2d": 50.85,
+            "tv300_vs_ka80_dibr3d": 53.91,
+            "tv50_vs_ka80_clean": 38.3,
+            "tv50_vs_ka80_pan2d": 46.4,
+            "tv50_vs_ka80_dibr3d": 43.97,
+            "tv300_vs_tv50_280px": 53.95,
+            "real100_clean_fpr": 2.0,
+            "real100_pan2d_fpr": 2.0
+          }
+        },
+        "t23_stab_max_drop": 3.7
+      },
+      "Abl_NLLOnly_MF": {
+        "dev": {
+          "MVAD_All": 35.25,
+          "MVAD_F-F": 34.85,
+          "MVAD_R-F": 33.23,
+          "MVAD_F-R": 39.14,
+          "CRF23_All": 28.35,
+          "Homol_TV_FR": 49.79,
+          "FakeAV_All": 58.64,
+          "FakeAV_Wav2Lip": 58.4,
+          "FakeAV_FaceSwap": 68.51,
+          "FakeAV_Joint": 65.1,
+          "FakeAV_SV2TTS": 47.38,
+          "MAVOS_All": 37.67,
+          "MAVOS_EchoMimic": 14.27,
+          "MAVOS_MEMO": 18.88,
+          "MAVOS_LivePort": 48.64,
+          "MAVOS_FreeVC": 49.51,
+          "MAVOS_InSwapper": 57.06,
+          "Unseen26_Humo": 34.03,
+          "Unseen26_UgVu": 29.0,
+          "Unseen26_VgVu": 50.06,
+          "Unseen_ViduQ2": 37.15,
+          "Unseen_Jimeng35": 10.79,
+          "Unseen_Seedance15": 41.95,
+          "LipSyncA_All": 20.94,
+          "LAVDF_Hold560": 51.8,
+          "Avg9_SPv2": 38.02,
+          "Avg9_Humo": 37.14,
+          "FPRs": {
+            "U(UGC)": 76.6,
+            "T(TV300)": 99.67,
+            "H(Humo)": 94.5,
+            "L(LAV80)": 100.0,
+            "F(FavR)": 100.0,
+            "M(MavR)": 96.33,
+            "V(VGG400)": 46.25
+          },
+          "MeanFPR": 87.62,
+          "MaxFPR": 100.0,
+          "Ditto_CFG": {
+            "0.5": 5.03,
+            "1.0": 6.08,
+            "2.0": 13.02,
+            "4.0": 21.01,
+            "7.0": 37.67,
+            "12.0": 67.19
+          },
+          "Ditto_Mean": 25.0,
+          "Sonic_CFG": {
+            "1.0": 39.58,
+            "2.0": 39.58,
+            "4.0": 46.53,
+            "7.5": 54.86,
+            "12.0": 65.28
+          },
+          "Sonic_Mean": 49.17
+        },
+        "wan22": {
+          "1.0": 58.33,
+          "2.0": 48.61,
+          "4.0": 42.36,
+          "7.5": 64.58,
+          "12.0": 91.67
+        }
+      }
+    }
+  },
+  "total_elapsed_sec": 1000.0
+}
