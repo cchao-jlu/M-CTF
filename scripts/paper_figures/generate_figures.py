@@ -178,27 +178,24 @@ def make_fig3_streaming_and_scaling() -> None:
     c_dit = [curves["Ditto_AllCFG"][k] for k in t_steps]
     c_mav = [curves["MAVOS_1000"][k] for k in t_steps]
 
-    ax.plot(xt, c_echo, "-o", color=C_OURS, markersize=3.6, linewidth=1.5, label="EchoMimic (+11.1)")
-    ax.plot(xt, c_dit, "-s", color=C_H1, markersize=3.3, linewidth=1.3, label="Ditto (+13.0)")
-    ax.plot(xt, c_mav, "-^", color=C_H2, markersize=3.4, linewidth=1.2, label="MAVOS-DD (+3.7)")
-
-    ax.text(0.82, c_echo[0] - 4.5, f"{c_echo[0]:.1f}", ha="center", fontsize=6.6, fontweight="bold", color=C_OURS)
-    ax.text(3.92, c_echo[-1] + 2.0, f"{c_echo[-1]:.1f}", ha="center", fontsize=6.6, fontweight="bold", color=C_OURS)
+    ax.plot(xt, c_echo, "-o", color=C_OURS, markersize=3.6, linewidth=1.5, label="EchoMimic")
+    ax.plot(xt, c_dit, "-s", color=C_H1, markersize=3.3, linewidth=1.3, label="Ditto")
+    ax.plot(xt, c_mav, "-^", color=C_H2, markersize=3.4, linewidth=1.2, label="MAVOS-DD")
 
     ax.set_xticks(xt)
     ax.set_xticklabels([f"{v:.1f}" for v in xt])
-    ax.set_xlabel("Horizon t in Seconds (t = 0)")
+    ax.set_xlabel(r"Horizon $t$ in Seconds ($t = 0$)")
     ax.set_ylabel("Trajectory AUROC (%)")
-    ax.set_ylim(61, 99.5)
-    ax.set_xlim(0.55, 4.28)
+    ax.set_ylim(62, 96)
+    ax.set_xlim(0.55, 4.25)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
     ax.grid(linestyle=":", alpha=0.45)
-    ax.legend(loc="lower right", fontsize=6.1, frameon=True, framealpha=0.92,
-              edgecolor="#CBD5E1", handlelength=1.4, handletextpad=0.35, borderpad=0.25, labelspacing=0.22)
+    ax.legend(loc="lower right", fontsize=6.2, frameon=True, framealpha=0.94,
+              edgecolor="#CBD5E1", handlelength=1.45, handletextpad=0.35, borderpad=0.25, labelspacing=0.24)
     ax.set_title("(a) Sequential AUROC", fontweight="bold", pad=4)
 
-    # --- Panel (b): Anytime Real FPR Control Across 5 Cohorts ---
+    # --- Panel (b): Anytime Authentic FPR Control Across 5 Cohorts ---
     ax = axes[1]
     rules = sa["stepA2_t22_theorem2_excess_and_lavdf_changepoint"]["streaming_4s_exact_rules"]
     ltx_str = p3["tier1_streaming_evaluation"]["LTX2_JointAV_Blind_120"]
@@ -212,30 +209,25 @@ def make_fig3_streaming_and_scaling() -> None:
 
     xc = np.arange(len(cohorts))
     bw = 0.25
-    ax.bar(xc[:4] - bw, r1_vals[:4], bw, color=C_NLL, alpha=0.85, label="Naive Repeat")
+    ax.bar(xc[:4] - bw, r1_vals[:4], bw, color=C_NLL, alpha=0.85, label="Naive Repeated")
     ax.bar(xc, r2_vals, bw, color=C_H2, alpha=0.85, label="Global Order")
-    b_r3 = ax.bar(xc + bw, r3_vals, bw, color=C_OURS, edgecolor="#0F172A", linewidth=0.45, label="Excess (Ours)")
+    ax.bar(xc + bw, r3_vals, bw, color=C_OURS, edgecolor="#0F172A", linewidth=0.45, label="Excess Order")
 
-    ax.axhline(5.0, color="#DC2626", linestyle="--", linewidth=0.9, label="α = 5.0%")
-    ax.text(2 - bw, 10.55, "10.3", ha="center", va="bottom", fontsize=6.4, fontweight="bold", color=C_NLL)
-    for idx_b, bar in enumerate(b_r3):
-        h = bar.get_height()
-        yv = 5.35 if idx_b == 2 else h + 0.28
-        ax.text(bar.get_x() + bar.get_width() / 2 + (0.04 if idx_b == 2 else 0.0), yv, f"{h:.1f}", ha="center", va="bottom", fontsize=6.1, fontweight="bold", color=C_OURS)
+    ax.axhline(5.0, color="#DC2626", linestyle="--", linewidth=0.9, label=r"$\alpha = 5.0\%$")
 
     ax.set_xticks(xc)
     ax.set_xticklabels(cohorts)
     ax.set_xlabel("Authentic Stream Cohort")
-    ax.set_ylabel("Anytime FPR (%) [↓]")
-    ax.set_ylim(0, 16.5)
+    ax.set_ylabel("Anytime FPR (%)")
+    ax.set_ylim(0, 14.8)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
     ax.grid(axis="y", linestyle=":", alpha=0.45)
-    ax.legend(loc="upper left", ncol=2, fontsize=5.9, frameon=True, framealpha=0.92,
-              edgecolor="#CBD5E1", columnspacing=0.55, handlelength=1.1, handletextpad=0.3, borderpad=0.22)
+    ax.legend(loc="upper left", ncol=2, fontsize=5.8, frameon=True, framealpha=0.94,
+              edgecolor="#CBD5E1", columnspacing=0.55, handlelength=1.1, handletextpad=0.3, borderpad=0.24, labelspacing=0.22)
     ax.set_title("(b) Family-Wise Stream FPR", fontweight="bold", pad=4)
 
-    # --- Panel (c): Unlabeled Real Scaling (5k -> 22.5k) ---
+    # --- Panel (c): Unlabeled Authentic Scaling (5k -> 22.5k) ---
     ax = axes[2]
     uf_22 = g1["scale_full"]["variants"]["Unified_MCTF_Final"]
     uf_5k = sa["stepA4_clean_5k_equal_budget_v2"]["variants"]["Unified_MCTF_Final"]
@@ -259,20 +251,16 @@ def make_fig3_streaming_and_scaling() -> None:
     ax.bar(xs - ws / 2, v_5k, ws, color="#93C5FD", edgecolor="#2563EB", linewidth=0.5, label=r"$N_{\mathrm{fit}}=5\mathrm{k}$")
     ax.bar(xs + ws / 2, v_22k, ws, color=C_OURS, edgecolor="#0F172A", linewidth=0.5, label=r"$N_{\mathrm{fit}}=22.5\mathrm{k}$")
 
-    for i in range(len(xs)):
-        diff = v_22k[i] - v_5k[i]
-        ax.text(xs[i], max(v_22k[i], v_5k[i]) + 2.0, f"+{diff:.1f}", ha="center", fontsize=6.5, fontweight="bold", color="#047857")
-
     ax.set_xticks(xs)
     ax.set_xticklabels(metrics_s, fontsize=6.8)
     ax.set_xlabel("Evaluation Benchmark")
     ax.set_ylabel("AUROC (%)")
-    ax.set_ylim(38, 108)
+    ax.set_ylim(40, 98)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
     ax.grid(axis="y", linestyle=":", alpha=0.45)
-    ax.legend(loc="upper left", ncol=2, fontsize=6.1, frameon=True, framealpha=0.92,
-              edgecolor="#CBD5E1", columnspacing=0.6, handlelength=1.1, handletextpad=0.3, borderpad=0.22)
+    ax.legend(loc="upper right", ncol=2, fontsize=6.0, frameon=True, framealpha=0.94,
+              edgecolor="#CBD5E1", columnspacing=0.6, handlelength=1.1, handletextpad=0.3, borderpad=0.24)
     ax.set_title("(c) Authentic Data Scaling", fontweight="bold", pad=4)
 
     save_both(fig, "fig3_streaming_and_scaling")
@@ -282,7 +270,7 @@ def make_fig3_streaming_and_scaling() -> None:
 # FIGURE 4: Scope & Six-Suite FPR Audit (Exact 3.25 in ICML \columnwidth)
 # =============================================================================
 def make_fig4_boundary_audit() -> None:
-    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(3.25, 2.86), gridspec_kw={"height_ratios": [1.0, 1.05], "hspace": 0.64})
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(3.25, 2.74), gridspec_kw={"height_ratios": [1.0, 1.05], "hspace": 0.60})
 
     hom_sub = p3["suites"]["Homol_Avatar_Blind_600"]["subgroup_breakdown"]
     h3_det = p3["suites"]["Hallo3_SameID_Blind_100"]["detectors"]
@@ -295,28 +283,22 @@ def make_fig4_boundary_audit() -> None:
 
     xb = np.arange(len(stages))
     wb = 0.25
-    b_o = ax1.bar(xb - wb, ours_b, wb, color=C_OURS, edgecolor="#0F172A", lw=0.45, label="M-CTF")
+    ax1.bar(xb - wb, ours_b, wb, color=C_OURS, edgecolor="#0F172A", lw=0.45, label="M-CTF")
     ax1.bar(xb, res_b, wb, color=C_BASE1, alpha=0.88, label="ReStraV")
     ax1.bar(xb + wb, dem_b, wb, color=C_BASE2, alpha=0.82, label="DeMamba*")
 
-    ax1.axhline(50.0, color="#475569", linestyle="--", linewidth=0.75)
-    ax1.axvspan(1.55, 3.55, color="#F1F5F9", alpha=0.85, zorder=0)
-    ax1.text(2.50, 89.0, "0.8s Granularity Scope", ha="center", va="top", fontsize=6.5, fontweight="bold", color="#334155")
-
-    for bar in b_o:
-        h = bar.get_height()
-        ax1.text(bar.get_x() + bar.get_width() / 2, h + 1.8, f"{h:.1f}", ha="center", fontsize=6.4, fontweight="bold", color=C_OURS)
+    ax1.axhline(50.0, color="#64748B", linestyle=":", linewidth=0.85)
 
     ax1.set_xticks(xb)
     ax1.set_xticklabels(stages, fontsize=6.9)
     ax1.set_ylabel("AUROC (%)", fontsize=7.6)
-    ax1.set_ylim(25, 118)
+    ax1.set_ylim(25, 111)
     ax1.set_xlim(-0.5, 3.52)
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
     ax1.grid(axis="y", linestyle=":", alpha=0.45)
-    ax1.legend(loc="upper center", fontsize=6.2, frameon=True, framealpha=0.92,
-               edgecolor="#CBD5E1", ncol=3, columnspacing=0.7, handlelength=1.1, handletextpad=0.3, borderpad=0.22)
+    ax1.legend(loc="upper right", fontsize=6.1, frameon=True, framealpha=0.94,
+               edgecolor="#CBD5E1", ncol=3, columnspacing=0.65, handlelength=1.1, handletextpad=0.3, borderpad=0.24)
     ax1.set_title("(a) Portrait Schedules and Face Swaps", fontweight="bold", fontsize=8.1, pad=3.5)
 
     suite_order = [
@@ -337,23 +319,19 @@ def make_fig4_boundary_audit() -> None:
     ax2.bar(xs6 - 1.5 * w6, fpr_dem, w6, color=C_BASE2, alpha=0.82, label="DeMamba*")
     ax2.bar(xs6 - 0.5 * w6, fpr_avad, w6, color=C_BASE3, alpha=0.85, label="AVAD")
     ax2.bar(xs6 + 0.5 * w6, fpr_spv2, w6, color=C_H2, alpha=0.85, label="Non-Causal 6-Enc.")
-    b6_o = ax2.bar(xs6 + 1.5 * w6, fpr_ours, w6, color=C_OURS, edgecolor="#0F172A", lw=0.45, label="M-CTF (≤3.3%)")
+    ax2.bar(xs6 + 1.5 * w6, fpr_ours, w6, color=C_OURS, edgecolor="#0F172A", lw=0.45, label="M-CTF")
 
     ax2.axhline(5.0, color="#DC2626", linestyle="--", linewidth=0.85)
-    for bar in b6_o:
-        h = bar.get_height()
-        yv = 5.8 if h > 0 else 0.8
-        ax2.text(bar.get_x() + bar.get_width() / 2 + 0.04, yv, f"{h:.1f}", ha="center", fontsize=6.0, fontweight="bold", color=C_OURS)
 
     ax2.set_xticks(xs6)
     ax2.set_xticklabels([lbl for _, lbl in suite_order], fontsize=5.8)
-    ax2.set_ylabel("Authentic FPR (%) [↓]", fontsize=7.5)
-    ax2.set_ylim(0, 55)
+    ax2.set_ylabel("Authentic FPR (%)", fontsize=7.5)
+    ax2.set_ylim(0, 52)
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
     ax2.grid(axis="y", linestyle=":", alpha=0.45)
-    ax2.legend(loc="upper right", fontsize=5.7, frameon=True, framealpha=0.92,
-               edgecolor="#CBD5E1", ncol=2, columnspacing=0.55, handlelength=1.05, handletextpad=0.28, borderpad=0.22)
+    ax2.legend(loc="upper right", fontsize=5.8, frameon=True, framealpha=0.94,
+               edgecolor="#CBD5E1", ncol=2, columnspacing=0.6, handlelength=1.1, handletextpad=0.3, borderpad=0.24)
     ax2.set_title("(b) Authentic FPR Across Six Held-Out Suites", fontweight="bold", fontsize=8.1, pad=3.5)
 
     save_both(fig, "fig4_boundary_audit")
