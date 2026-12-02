@@ -373,12 +373,12 @@ def build_mctf_svg(sa: dict, t22: dict, p3: dict) -> tuple[str, int, int]:
     s.append('<rect x="980" y="119" width="156" height="22" rx="5.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.0"/>')
     s.append('<rect x="982.5" y="121.5" width="38" height="17" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="0.9"/>')
     s.append(f'<text x="1001.5" y="133.8" text-anchor="middle" font-family="{SANS}" font-size="9.6" font-weight="700" fill="#1E40AF">Face</text>')
-    s.append(f'<text x="1130" y="133.8" text-anchor="end" font-family="{SANS}" font-size="9.5" font-weight="700" fill="#334155">2D Kernel <tspan font-family="{SERIF}" font-style="italic">K</tspan><tspan baseline-shift="sub" font-size="7.2">h</tspan>(<tspan font-family="{SERIF}" font-style="italic">c</tspan><tspan baseline-shift="sub" font-size="7.2">loc</tspan><tspan dx="0.8">)</tspan></text>')
+    s.append(f'<text x="1130" y="133.8" text-anchor="end" font-family="{SANS}" font-size="9.5" font-weight="700" fill="#334155">2-D Kernel <tspan font-family="{SERIF}" font-style="italic">K</tspan><tspan baseline-shift="sub" font-size="7.2">h</tspan>(<tspan font-family="{SERIF}" font-style="italic">c</tspan><tspan baseline-shift="sub" font-size="7.2">loc</tspan><tspan dx="0.8">)</tspan></text>')
 
     # Pure-White Calibration Curve Box (ZERO shaded regions)
     s.append('<rect x="980" y="150" width="156" height="122" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>')
     s.append('<line x1="990" y1="164" x2="1005" y2="164" stroke="#2563EB" stroke-width="2.3" stroke-linecap="round"/>')
-    s.append(f'<text x="1009" y="167.2" font-family="{SANS}" font-size="8.5" font-weight="700" fill="#1E40AF">2D Kernel</text>')
+    s.append(f'<text x="1009" y="167.2" font-family="{SANS}" font-size="8.5" font-weight="700" fill="#1E40AF">2-D Kernel</text>')
     s.append('<line x1="990" y1="177" x2="1005" y2="177" stroke="#0D9488" stroke-width="1.6" stroke-dasharray="3,2" stroke-linecap="round"/>')
     s.append(f'<text x="1009" y="180.2" font-family="{SANS}" font-size="8.5" font-weight="700" fill="#0F766E">Global Pool</text>')
 
@@ -425,9 +425,9 @@ def build_mctf_svg(sa: dict, t22: dict, p3: dict) -> tuple[str, int, int]:
     ]:
         s.append(f'<text x="1274" y="{ry}" font-family="{SANS}" font-size="11.0" font-weight="700" fill="#334155"><tspan fill="{col}">{val}</tspan> {lbl}</text>')
 
-    # Card 2: 2D Framing Calibration (clean 4-quadrant 2D context space + FPR control)
+    # Card 2: 2-D Framing Calibration (clean 4-quadrant 2-D context space + FPR control)
     s.append('<rect x="1184" y="196" width="212" height="132" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#softShadow)"/>')
-    s.append(f'<text x="1290" y="218" text-anchor="middle" font-family="{SANS}" font-size="12.2" font-weight="700" fill="#0F172A">2. 2D Framing Calibration</text>')
+    s.append(f'<text x="1290" y="218" text-anchor="middle" font-family="{SANS}" font-size="12.2" font-weight="700" fill="#0F172A">2. 2-D Framing Calibration</text>')
     s.append('<rect x="1198" y="232" width="66" height="80" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>')
     s.append('<line x1="1231" y1="236" x2="1231" y2="308" stroke="#DC2626" stroke-width="1.1" stroke-dasharray="2.5,2"/>')
     s.append('<line x1="1202" y1="272" x2="1260" y2="272" stroke="#DC2626" stroke-width="1.1" stroke-dasharray="2.5,2"/>')
