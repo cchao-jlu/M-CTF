@@ -218,7 +218,7 @@ def build_mctf_svg(sa: dict, t22: dict, p3: dict) -> tuple[str, int, int]:
     s.append(f'<text x="115" y="405" text-anchor="middle" font-family="{SERIF}" font-size="13.0" fill="#0F172A"><tspan font-style="italic" font-weight="700">c</tspan><tspan baseline-shift="sub" font-size="8.2">loc</tspan> = (log FAR, <tspan font-style="italic">u</tspan><tspan baseline-shift="sub" font-size="8.2">ctx</tspan><tspan dx="0.8">)</tspan> ∈ ℝ<tspan baseline-shift="super" font-size="8.8">2</tspan></text>')
     s.append(f'<text x="115" y="428" text-anchor="middle" font-family="{SERIF}" font-size="12.8" fill="#0F172A">Face Gate <tspan font-style="italic" font-weight="700">g</tspan><tspan baseline-shift="sub" font-size="8.2">face</tspan>(<tspan font-style="italic">x</tspan>) ∈ [0, 1]</text>')
     s.append('<rect x="32" y="440" width="166" height="22" rx="11" fill="#FEF08A" stroke="#CA8A04" stroke-width="1.0"/>')
-    s.append(f'<text x="115" y="454.5" text-anchor="middle" font-family="{SANS}" font-size="10.4" font-weight="700" fill="#92400E">Pan-Invariant: <tspan font-family="{SERIF}" font-style="italic">v</tspan> ∉ <tspan font-family="{SERIF}" font-style="italic">c</tspan><tspan baseline-shift="sub" font-size="7.5">loc</tspan></text>')
+    s.append(f'<text x="115" y="454.5" text-anchor="middle" font-family="{SANS}" font-size="10.2" font-weight="700" fill="#92400E">Motion-Invariant (No Flow)</text>')
 
     # =========================================================================
     # 2. TRACK 1 (TOP, y = 12..202): Head 1 — Causal Autoregressive Cholesky-RQS
@@ -245,7 +245,7 @@ def build_mctf_svg(sa: dict, t22: dict, p3: dict) -> tuple[str, int, int]:
     # Learnable Head 1 Flow Card
     s.append('<rect x="550" y="44" width="232" height="140" rx="10" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.6" filter="url(#softShadow)"/>')
     s.append(svg_flame(568, 63, 0.82))
-    s.append(f'<text x="675" y="67" text-anchor="middle" font-family="{SANS}" font-size="11.8" font-weight="700" fill="#991B1B">Cholesky-RQS <tspan font-family="{SERIF}" font-style="italic">L</tspan><tspan baseline-shift="sub" font-size="8.0">θ</tspan>(<tspan font-family="{SERIF}" font-style="italic">H</tspan><tspan baseline-shift="sub" font-size="8.0">&lt;m</tspan>, <tspan font-family="{SERIF}" font-style="italic">C</tspan><tspan baseline-shift="sub" font-size="8.0">≤m</tspan><tspan dx="0.8">)</tspan></text>')
+    s.append(f'<text x="675" y="67" text-anchor="middle" font-family="{SANS}" font-size="11.8" font-weight="700" fill="#991B1B">Causal Cholesky-RQS Spline Flow</text>')
 
     s.append('<ellipse cx="604" cy="119" rx="30" ry="19" transform="rotate(-16 604 119)" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="3,2"/>')
     s.append('<ellipse cx="604" cy="119" rx="17" ry="10.5" transform="rotate(20 604 119)" fill="#DBEAFE" fill-opacity="0.80" stroke="#2563EB" stroke-width="1.2"/>')
@@ -313,7 +313,7 @@ def build_mctf_svg(sa: dict, t22: dict, p3: dict) -> tuple[str, int, int]:
 
     s.append('<rect x="550" y="382" width="232" height="88" rx="9" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.5" filter="url(#softShadow)"/>')
     s.append(svg_flame(568, 401, 0.80))
-    s.append(f'<text x="675" y="404" text-anchor="middle" font-family="{SANS}" font-size="11.4" font-weight="700" fill="#4C1D95">Monotone RQS + Shell <tspan font-family="{SERIF}" font-style="italic">E</tspan><tspan baseline-shift="sub" font-size="8.0">1</tspan>(<tspan font-family="{SERIF}" font-style="italic">u</tspan>)</text>')
+    s.append(f'<text x="675" y="404" text-anchor="middle" font-family="{SANS}" font-size="11.4" font-weight="700" fill="#4C1D95">Monotone RQS + Shell <tspan font-family="{SERIF}" font-style="italic">φ</tspan><tspan baseline-shift="sub" font-size="8.0" font-style="italic">κ</tspan>(<tspan font-family="{SERIF}" font-style="italic">u</tspan>)</text>')
 
     s.append('<rect x="613" y="418" width="32" height="32" rx="2" fill="#DCFCE7" opacity="0.95"/>')
     s.append('<line x1="566" y1="450" x2="696" y2="450" stroke="#94A3B8" stroke-width="1.1"/>')
@@ -329,7 +329,7 @@ def build_mctf_svg(sa: dict, t22: dict, p3: dict) -> tuple[str, int, int]:
 
     s.append('<line x1="782" y1="424" x2="808" y2="424" stroke="#7C3AED" stroke-width="1.8" marker-end="url(#arrPurple)"/>')
     s.append(svg_token_strip(815, 417, 2, ["#8B5CF6", "#EC4899"], 15, 4.5, False))
-    s.append(f'<text x="836" y="451" text-anchor="middle" font-family="{SANS}" font-size="9.8" font-weight="700" fill="#334155">Shells <tspan font-family="{SERIF}" font-style="italic">E</tspan><tspan baseline-shift="sub" font-size="7.4">1</tspan>(<tspan font-family="{SERIF}" font-style="italic">u</tspan>)</text>')
+    s.append(f'<text x="836" y="451" text-anchor="middle" font-family="{SANS}" font-size="9.8" font-weight="700" fill="#334155">Shell <tspan font-family="{SERIF}" font-style="italic">φ</tspan><tspan baseline-shift="sub" font-size="7.6" font-style="italic">κ</tspan>(<tspan font-family="{SERIF}" font-style="italic">u</tspan>)</text>')
     s.append(svg_op_circle(894, 424, 11.5, "times", "#854D0E", "#FEFCE8"))
     s.append('<line x1="858" y1="424" x2="882" y2="424" stroke="#7C3AED" stroke-width="1.6"/>')
 
@@ -393,8 +393,8 @@ def build_mctf_svg(sa: dict, t22: dict, p3: dict) -> tuple[str, int, int]:
     # Anytime Excess Control Box (Clean Slate-Bordered White Card)
     s.append('<rect x="980" y="282" width="156" height="80" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>')
     s.append(f'<text x="1058" y="301" text-anchor="middle" font-family="{SANS}" font-size="10.6" font-weight="700" fill="#4C1D95">Anytime Excess Rule</text>')
-    s.append(f'<text x="1058" y="327" text-anchor="middle" font-family="{SERIF}" font-size="12.4" font-weight="700" fill="#0F172A"><tspan font-style="italic">S</tspan><tspan baseline-shift="sub" font-size="7.9">t</tspan> &gt; <tspan fill="#1D4ED8"><tspan font-style="italic">τ</tspan><tspan baseline-shift="sub" font-size="7.9">base</tspan>(<tspan font-style="italic">g</tspan><tspan baseline-shift="sub" font-size="7.9">t</tspan><tspan dx="0.8">)</tspan></tspan> + <tspan fill="#B91C1C"><tspan font-style="italic">δ</tspan><tspan baseline-shift="sub" font-size="7.5" font-style="italic">M</tspan></tspan></text>')
-    s.append('<polyline points="1089.8,317.0 1092.7,314.2 1095.6,317.0" fill="none" stroke="#B91C1C" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>')
+    s.append(f'<text x="1058" y="327" text-anchor="middle" font-family="{SERIF}" font-size="12.4" font-weight="700" fill="#0F172A"><tspan font-style="italic">S</tspan><tspan baseline-shift="sub" font-size="7.9" font-style="italic">m</tspan> &gt; <tspan fill="#1D4ED8"><tspan font-style="italic">τ</tspan><tspan baseline-shift="sub" font-size="7.9">base</tspan>(<tspan font-style="italic">g</tspan><tspan baseline-shift="sub" font-size="7.9" font-style="italic">m</tspan><tspan dx="0.8">)</tspan></tspan> + <tspan fill="#B91C1C"><tspan font-style="italic">δ</tspan><tspan baseline-shift="sub" font-size="7.5" font-style="italic">M</tspan></tspan></text>')
+    s.append('<polyline points="1091.8,317.0 1094.7,314.2 1097.6,317.0" fill="none" stroke="#B91C1C" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>')
     s.append(f'<text x="1058" y="349" text-anchor="middle" font-family="{SANS}" font-size="9.4" font-weight="700" fill="#475569">Finite-Sample α = 5% (Thm. 3.2)</text>')
 
     # Soft Mint Real-Only Provenance Badge
@@ -402,7 +402,7 @@ def build_mctf_svg(sa: dict, t22: dict, p3: dict) -> tuple[str, int, int]:
     s.append(svg_check_badge(997, 390, "#10B981", "#047857"))
     s.append(f'<text x="1065" y="394" text-anchor="middle" font-family="{SANS}" font-size="10.8" font-weight="700" fill="#065F46">Zero Synthetic Clips</text>')
     s.append(f'<text x="1058" y="416" text-anchor="middle" font-family="{SANS}" font-size="9.9" font-weight="700" fill="#047857">N<tspan baseline-shift="sub" font-size="7.4">fit</tspan> = 22,480 Auth. Clips</text>')
-    s.append(f'<text x="1058" y="435" text-anchor="middle" font-family="{SANS}" font-size="9.8" font-weight="700" fill="#334155">Unweighted Sum (<tspan font-family="{SERIF}" font-style="italic">w</tspan> = 1)</text>')
+    s.append(f'<text x="1058" y="435" text-anchor="middle" font-family="{SANS}" font-size="9.8" font-weight="700" fill="#334155">Unweighted Dual-Head Sum</text>')
 
     # =========================================================================
     # 6. RIGHT OUTPUT COLUMN: UNIFIED FORENSICS (x = 1172..1408, y = 12..482)
