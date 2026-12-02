@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Generate publication-grade vector PDF figures for M-CTF at EXACT 1:1 ICML physical widths.
+"""Generate publication-grade vector PDF figures for M-CTF at exact 1:1 physical column widths.
 
-- Double-column (`figure*`): width = 6.75 inches (exact ICML \\textwidth -> 1.00x scale, zero shrinkage)
-- Single-column (`figure`):  width = 3.25 inches (exact ICML \\columnwidth -> 1.00x scale, zero shrinkage)
-- Native font sizes: 7.0-8.4 pt (matching ICML 9pt captions and 8pt-9pt tables)
+- Double-column (`figure*`): width = 6.75 inches (exact \\textwidth -> 1.00x scale, zero shrinkage)
+- Single-column (`figure`):  width = 3.25 inches (exact \\columnwidth -> 1.00x scale, zero shrinkage)
+- Native font sizes: 7.0-8.4 pt (matching 9pt captions and 8pt-9pt tables)
 - Pure TrueType (pdf.fonttype = 42) -> 0 Type-3 fonts.
 """
 
@@ -69,7 +69,7 @@ p3 = json.loads((SCRATCH / "phase3_singlepass_blind_evaluation_report.json").rea
 
 
 # =============================================================================
-# FIGURE 2: Guidance-Spectrum Mechanism (Exact 6.75 in ICML \textwidth)
+# FIGURE 2: Guidance-Spectrum Mechanism (Exact 6.75 in \textwidth)
 # =============================================================================
 def make_fig2_cfg_mechanism() -> None:
     fig, axes = plt.subplots(1, 3, figsize=(6.75, 1.92))
@@ -162,7 +162,7 @@ def make_fig2_cfg_mechanism() -> None:
 
 
 # =============================================================================
-# FIGURE 3: t=0 Streaming & Authentic Scaling (Exact 6.75 in ICML \textwidth)
+# FIGURE 3: t=0 Streaming & Authentic Scaling (Exact 6.75 in \textwidth)
 # =============================================================================
 def make_fig3_streaming_and_scaling() -> None:
     fig, axes = plt.subplots(1, 3, figsize=(6.75, 1.92))
@@ -267,7 +267,7 @@ def make_fig3_streaming_and_scaling() -> None:
 
 
 # =============================================================================
-# FIGURE 4: Scope & Six-Suite FPR Audit (Exact 3.25 in ICML \columnwidth)
+# FIGURE 4: Scope & Six-Suite FPR Audit (Exact 3.25 in \columnwidth)
 # =============================================================================
 def make_fig4_boundary_audit() -> None:
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(3.25, 2.74), gridspec_kw={"height_ratios": [1.0, 1.05], "hspace": 0.60})
@@ -343,4 +343,4 @@ if __name__ == "__main__":
     make_fig2_cfg_mechanism()
     make_fig3_streaming_and_scaling()
     make_fig4_boundary_audit()
-    print("ALL 4 NATIVE-SCALE ICML FIGURES GENERATED.")
+    print("ALL 4 NATIVE-SCALE FIGURES GENERATED.")

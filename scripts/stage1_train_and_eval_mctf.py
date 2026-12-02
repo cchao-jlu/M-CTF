@@ -331,7 +331,7 @@ def train_and_evaluate_one_scale(
 
     ablations = {vk: _eval_variant(vk) for vk in ("V", "M", "A", "S", "temp", "full")}
 
-    # Print crisp ICML-style summary table!
+    # Print summary evaluation table
     print(f"\n{'=' * 136}", flush=True)
     print(f"M-CTF v3 STAGE 1 RESULTS [{tag}] (ZERO CLIP, ZERO DEPTHV2, ZERO V-JEPA2, ZERO SYNTHETIC DATA, ZERO MAGIC WEIGHTS)", flush=True)
     print(f"{'=' * 136}", flush=True)

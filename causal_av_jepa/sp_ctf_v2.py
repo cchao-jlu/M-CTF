@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """SP-CTF v2: Zero-Magic-Weight Stratified Pan-Free Conformal Typicality Flow.
 
-Exact 1:1 implementation matching §3, §4, and Appendix C of the ICML 2027 manuscript:
+Exact 1:1 implementation matching §3, §4, and Appendix C of the M-CTF manuscript:
   - 100% real-only training (zero synthetic clips, zero synthetic-tuned weights).
   - Unified 7-D coordinate-wise pan-free Monotone RQ-Spline Flow u = F_theta(y | c)
     with pan-free context c = (rho, log(rho + 1e-3), g_talk) and 2-fold OOF targets.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Build CVPR/ICML-Style Vector Figure 1 for M-CTF (`build_v4_cvpr_fig1.py`).
+"""Build Vector Architecture Overview Figure 1 for M-CTF.
 
 Refined layout & visual design:
 1. Centered monochromatic crimson/rose `Real-Only Calibration` card + clean open-graphic

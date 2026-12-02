@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """Stage 1 Final Training, Authentic Real Scaling Law (`5k -> 10k -> 22.7k`),
-Complete Component Ablations, and Model Freezing for ICML 2027 M-CTF v3!
+Complete Component Ablations, and Model Freezing for M-CTF v3!
 
 Strictly 3 Frozen Backbones (`DINOv2-ViT-B/14`, `WavLM-Base+`, `CLAP`), ZERO synthetic clips,
 ZERO CLIP / Depth-Anything-V2 / V-JEPA 2, ZERO blind-suite access!
