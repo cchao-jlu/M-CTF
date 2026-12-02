@@ -118,7 +118,7 @@ def make_fig2_cfg_mechanism() -> None:
     ax.plot(xd, fu_d, "-o", color=C_OURS, markersize=3.6, linewidth=1.5, label="M-CTF")
     ax.plot(xd, h1_d, "-s", color=C_H1, markersize=3.2, linewidth=1.25, label="Head 1")
     ax.plot(xd, h2_d, "-^", color=C_H2, markersize=3.4, linewidth=1.25, label="Head 2")
-    ax.plot(xd, nll_d, "--v", color=C_NLL, markersize=3.2, linewidth=1.15, label="1-Sided NLL")
+    ax.plot(xd, nll_d, "--v", color=C_NLL, markersize=3.2, linewidth=1.15, label="1-Sided")
 
     ax.set_xticks(xd)
     ax.set_xticklabels(cfgs_d)
@@ -128,8 +128,8 @@ def make_fig2_cfg_mechanism() -> None:
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
     ax.grid(linestyle=":", alpha=0.45)
-    ax.legend(loc="center left", bbox_to_anchor=(0.03, 0.32), ncol=2, fontsize=5.9, frameon=True, framealpha=0.94,
-              edgecolor="#CBD5E1", columnspacing=0.55, handlelength=1.3, handletextpad=0.3, borderpad=0.24, labelspacing=0.22)
+    ax.legend(loc="center left", bbox_to_anchor=(0.03, 0.32), ncol=2, fontsize=6.0, frameon=True, framealpha=0.94,
+              edgecolor="#CBD5E1", columnspacing=0.65, handlelength=1.35, handletextpad=0.35, borderpad=0.25, labelspacing=0.24)
     ax.set_title("(b) Ditto Guidance Sweep", fontweight="bold", pad=4)
 
     # --- Panel (c): Wan 2.2 (5B DiT) Multi-Seed CFG Sweep ---
@@ -142,9 +142,9 @@ def make_fig2_cfg_mechanism() -> None:
     fu_w = np.array([wan[c]["cluster_pooled_auroc"]["unified_mctf_v2"]["auroc"] for c in cfgs_w_keys])
 
     ax.axhline(50.0, color="#64748B", linestyle=":", linewidth=0.85)
-    ax.plot(xw, fu_w, "-o", color=C_OURS, markersize=3.6, linewidth=1.5, label="M-CTF (Ours)")
-    ax.plot(xw, h1_w, "-s", color=C_H1, markersize=3.3, linewidth=1.3, label="Head 1 (Causal)")
-    ax.plot(xw, h2_w, "-^", color=C_H2, markersize=3.4, linewidth=1.25, label="Head 2 (Schur)")
+    ax.plot(xw, fu_w, "-o", color=C_OURS, markersize=3.6, linewidth=1.5, label="M-CTF")
+    ax.plot(xw, h1_w, "-s", color=C_H1, markersize=3.3, linewidth=1.3, label="Head 1")
+    ax.plot(xw, h2_w, "-^", color=C_H2, markersize=3.4, linewidth=1.25, label="Head 2")
 
     ax.set_xticks(xw)
     ax.set_xticklabels(cfgs_w)
@@ -203,7 +203,7 @@ def make_fig3_streaming_and_scaling() -> None:
     rules = sa["stepA2_t22_theorem2_excess_and_lavdf_changepoint"]["streaming_4s_exact_rules"]
     ltx_str = p3["tier1_streaming_evaluation"]["LTX2_JointAV_Blind_120"]
 
-    cohorts = ["UGC", "TV", "VGG", "MAV", "LTX2"]
+    cohorts = ["UGC", "TV", "VGG", "MAV", "LTX-2"]
     keys_c = ["MVAD_Real_UGC_500", "TalkVid_300", "VGGSound_400", "MAVOS_Real_300"]
 
     r1_vals = [rules["R1_Naive_Repeated"]["anytime_fpr_pct"][k] for k in keys_c] + [np.nan]
@@ -320,11 +320,11 @@ def make_fig4_boundary_audit() -> None:
     ax1.set_title("(a) Portrait Schedules and Face Swaps", fontweight="bold", fontsize=8.1, pad=3.5)
 
     suite_order = [
-        ("LTX2_JointAV_Blind_120", "LTX2"),
+        ("LTX2_JointAV_Blind_120", "LTX-2"),
         ("Hallo3_SameID_Blind_100", "Hallo3"),
         ("Homol_Avatar_Blind_600", "Avatar"),
-        ("Unseen_T2AV_2026_Blind_300", "NatAV"),
-        ("Open_T2AV_Blind_600", "OpenAV"),
+        ("Unseen_T2AV_2026_Blind_300", "NativeAV"),
+        ("Open_T2AV_Blind_600", "OpenT2AV"),
         ("DFDC_Blind_600", "DFDC"),
     ]
     xs6 = np.arange(len(suite_order))
@@ -336,7 +336,7 @@ def make_fig4_boundary_audit() -> None:
     w6 = 0.20
     ax2.bar(xs6 - 1.5 * w6, fpr_dem, w6, color=C_BASE2, alpha=0.82, label="DeMamba*")
     ax2.bar(xs6 - 0.5 * w6, fpr_avad, w6, color=C_BASE3, alpha=0.85, label="AVAD")
-    ax2.bar(xs6 + 0.5 * w6, fpr_spv2, w6, color=C_H2, alpha=0.85, label="6-Enc. Flow")
+    ax2.bar(xs6 + 0.5 * w6, fpr_spv2, w6, color=C_H2, alpha=0.85, label="Non-Causal 6-Enc.")
     b6_o = ax2.bar(xs6 + 1.5 * w6, fpr_ours, w6, color=C_OURS, edgecolor="#0F172A", lw=0.45, label="M-CTF (≤3.3%)")
 
     ax2.axhline(5.0, color="#DC2626", linestyle="--", linewidth=0.85)
@@ -346,14 +346,14 @@ def make_fig4_boundary_audit() -> None:
         ax2.text(bar.get_x() + bar.get_width() / 2 + 0.04, yv, f"{h:.1f}", ha="center", fontsize=6.0, fontweight="bold", color=C_OURS)
 
     ax2.set_xticks(xs6)
-    ax2.set_xticklabels([lbl for _, lbl in suite_order], fontsize=6.9)
-    ax2.set_ylabel("Real FPR (%) [↓]", fontsize=7.6)
-    ax2.set_ylim(0, 54)
+    ax2.set_xticklabels([lbl for _, lbl in suite_order], fontsize=5.8)
+    ax2.set_ylabel("Authentic FPR (%) [↓]", fontsize=7.5)
+    ax2.set_ylim(0, 55)
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
     ax2.grid(axis="y", linestyle=":", alpha=0.45)
-    ax2.legend(loc="upper right", fontsize=6.0, frameon=True, framealpha=0.92,
-               edgecolor="#CBD5E1", ncol=2, columnspacing=0.6, handlelength=1.1, handletextpad=0.3, borderpad=0.22)
+    ax2.legend(loc="upper right", fontsize=5.7, frameon=True, framealpha=0.92,
+               edgecolor="#CBD5E1", ncol=2, columnspacing=0.55, handlelength=1.05, handletextpad=0.28, borderpad=0.22)
     ax2.set_title("(b) Authentic FPR Across Six Held-Out Suites", fontweight="bold", fontsize=8.1, pad=3.5)
 
     save_both(fig, "fig4_boundary_audit")

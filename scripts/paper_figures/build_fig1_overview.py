@@ -393,15 +393,15 @@ def build_mctf_svg(sa: dict, t22: dict, p3: dict) -> tuple[str, int, int]:
     # Anytime Excess Control Box (Clean Slate-Bordered White Card)
     s.append('<rect x="980" y="282" width="156" height="80" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>')
     s.append(f'<text x="1058" y="301" text-anchor="middle" font-family="{SANS}" font-size="10.6" font-weight="700" fill="#4C1D95">Anytime Excess Rule</text>')
-    s.append(f'<text x="1058" y="327" text-anchor="middle" font-family="{SERIF}" font-size="12.4" font-weight="700" fill="#0F172A"><tspan font-style="italic">S</tspan><tspan baseline-shift="sub" font-size="7.9">t</tspan> &gt; <tspan fill="#1D4ED8"><tspan font-style="italic">τ</tspan><tspan baseline-shift="sub" font-size="7.9">base</tspan>(<tspan font-style="italic">g</tspan><tspan baseline-shift="sub" font-size="7.9">t</tspan><tspan dx="0.8">)</tspan></tspan> + <tspan fill="#B91C1C"><tspan font-style="italic">δ</tspan><tspan baseline-shift="sub" font-size="7.9">4</tspan></tspan></text>')
-    s.append('<polyline points="1091.3,317.0 1094.2,314.2 1097.1,317.0" fill="none" stroke="#B91C1C" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>')
+    s.append(f'<text x="1058" y="327" text-anchor="middle" font-family="{SERIF}" font-size="12.4" font-weight="700" fill="#0F172A"><tspan font-style="italic">S</tspan><tspan baseline-shift="sub" font-size="7.9">t</tspan> &gt; <tspan fill="#1D4ED8"><tspan font-style="italic">τ</tspan><tspan baseline-shift="sub" font-size="7.9">base</tspan>(<tspan font-style="italic">g</tspan><tspan baseline-shift="sub" font-size="7.9">t</tspan><tspan dx="0.8">)</tspan></tspan> + <tspan fill="#B91C1C"><tspan font-style="italic">δ</tspan><tspan baseline-shift="sub" font-size="7.5" font-style="italic">M</tspan></tspan></text>')
+    s.append('<polyline points="1089.8,317.0 1092.7,314.2 1095.6,317.0" fill="none" stroke="#B91C1C" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>')
     s.append(f'<text x="1058" y="349" text-anchor="middle" font-family="{SANS}" font-size="9.4" font-weight="700" fill="#475569">Finite-Sample α = 5% (Thm. 3.2)</text>')
 
     # Soft Mint Real-Only Provenance Badge
     s.append('<rect x="980" y="372" width="156" height="74" rx="8" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.2"/>')
     s.append(svg_check_badge(997, 390, "#10B981", "#047857"))
     s.append(f'<text x="1065" y="394" text-anchor="middle" font-family="{SANS}" font-size="10.8" font-weight="700" fill="#065F46">Zero Synthetic Clips</text>')
-    s.append(f'<text x="1058" y="416" text-anchor="middle" font-family="{SANS}" font-size="10.2" font-weight="700" fill="#047857">N<tspan baseline-shift="sub" font-size="7.5">fit</tspan> = 22,480 Reals</text>')
+    s.append(f'<text x="1058" y="416" text-anchor="middle" font-family="{SANS}" font-size="9.9" font-weight="700" fill="#047857">N<tspan baseline-shift="sub" font-size="7.4">fit</tspan> = 22,480 Auth. Clips</text>')
     s.append(f'<text x="1058" y="435" text-anchor="middle" font-family="{SANS}" font-size="9.8" font-weight="700" fill="#334155">Unweighted Sum (<tspan font-family="{SERIF}" font-style="italic">w</tspan> = 1)</text>')
 
     # =========================================================================
@@ -449,7 +449,7 @@ def build_mctf_svg(sa: dict, t22: dict, p3: dict) -> tuple[str, int, int]:
     s.append('<circle cx="1228" cy="415" r="3.0" fill="#BE123C"/>')
     s.append(f'<text x="1274" y="399" font-family="{SANS}" font-size="11.0" font-weight="700" fill="#334155"><tspan fill="#047857">{echo_4s:.1f}%</tspan> Stream</text>')
     s.append(f'<text x="1274" y="424" font-family="{SANS}" font-size="11.0" font-weight="700" fill="#334155"><tspan fill="#B91C1C">1.6 s</tspan> Med. Delay</text>')
-    s.append(f'<text x="1274" y="449" font-family="{SANS}" font-size="11.0" font-weight="700" fill="#334155"><tspan fill="#1D4ED8">≤5.0%</tspan> Real FPR</text>')
+    s.append(f'<text x="1274" y="449" font-family="{SANS}" font-size="11.0" font-weight="700" fill="#334155"><tspan fill="#1D4ED8">≤5.0%</tspan> Auth. FPR</text>')
 
     # =========================================================================
     # 7. BOTTOM LEGEND STRIP (x = 12..1408, y = 520..556)
@@ -488,8 +488,8 @@ def main() -> None:
     p3 = json.loads((SCRATCH_DIR / "phase3_singlepass_blind_evaluation_report.json").read_text())
 
     svg_str, W, H = build_mctf_svg(sa, t22, p3)
-    svg_path = SCRATCH_DIR / "fig1_mctf_v4_cvpr.svg"
-    html_path = SCRATCH_DIR / "fig1_mctf_v4_cvpr.html"
+    svg_path = FIG_DIR / "fig1_mctf_v4_cvpr.svg"
+    html_path = FIG_DIR / "fig1_mctf_v4_cvpr.html"
     pdf_out = FIG_DIR / "fig1_overview.pdf"
     png_prefix = str(PREV_DIR / "fig1_overview")
 
