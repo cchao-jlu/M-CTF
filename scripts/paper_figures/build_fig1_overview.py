@@ -253,7 +253,7 @@ def build_mctf_svg(sa: dict, t22: dict, p3: dict) -> tuple[str, int, int]:
     s.append('<line x1="604" y1="97" x2="604" y2="141" stroke="#475569" stroke-width="1.0"/>')
     for gx, gy in [(598, 115), (610, 117), (603, 124), (612, 122)]:
         s.append(f'<circle cx="{gx}" cy="{gy}" r="2.2" fill="#1D4ED8"/>')
-    s.append(f'<text x="604" y="166" text-anchor="middle" font-family="{SANS}" font-size="10.0" font-weight="700" fill="#7F1D1D">σ²<tspan baseline-shift="sub" font-size="7.5">cond</tspan> &amp; ||μ<tspan baseline-shift="sub" font-size="7.5">drift</tspan>||²</text>')
+    s.append(f'<text x="604" y="166" text-anchor="middle" font-family="{SERIF}" font-size="10.6" font-weight="700" fill="#7F1D1D"><tspan font-style="italic">σ</tspan><tspan baseline-shift="sub" font-size="7.8" font-style="italic">w</tspan>² &amp; ||<tspan font-style="italic">μ</tspan><tspan baseline-shift="sub" font-size="7.8" font-style="italic">w</tspan>||²</text>')
 
     s.append('<polygon points="676,123 764,97 764,147" fill="#FECACA" opacity="0.65"/>')
     s.append('<path d="M 652,131 Q 664,121 676,123" fill="none" stroke="#2563EB" stroke-width="2.1"/>')
