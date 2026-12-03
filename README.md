@@ -1,6 +1,6 @@
 <div align="center">
 
-# Prefix-Consistent Dual-Head Conditional Typicality Flows<br>for Offline and Anytime One-Class Audio-Visual Forensics
+# M-CTF: Causal Conditional Typicality Flows<br>for One-Class Audio-Visual Deepfake Detection
 
 **M-CTF — Synthetic-Free Causal Normalizing Flows with Localized & Sequential Conformal Control**
 
