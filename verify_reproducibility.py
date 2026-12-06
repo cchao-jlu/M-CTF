@@ -8,13 +8,14 @@ foundation-backbone downloads. Verifies:
      evaluation reports against both RFC-3161 pre-lock manifests.
   2. Cryptographic validity of both FreeTSA RFC-3161 timestamp tokens (`.tsr`)
      via `openssl ts -reply` (when OpenSSL CLI is available).
-  3. Theorem 3.1(ii): Exact closed-form cosh identity of the symmetric dead-zone
-     typicality shell E_1(u) and >9x quiet-speech variance contraction on [-kappa, 0].
-  4. Theorem 3.2: Finite-sample anytime Type-I error control via scalar excess
-     order statistics across exchangeable trajectories.
-  5. Proposition 3.3 & Locked Benchmark Consistency: Exact 0.0% pan threshold shift
-     and exact six-suite authentic FPR <= 3.33% across locked evaluation reports.
-  6. Strict 0.00 s lookahead prefix causality (`max |diff| == 0.0`) of Head 1
+  3. Proposition 3.1 & Dead-Zone Shell Identity: Exact closed-form cosh identity
+     of the symmetric dead-zone typicality shell phi_kappa(u) and >9x quiet-speech
+     variance contraction on [-kappa, 0].
+  4. Theorem 3.2: Finite-sample anytime Type-I error control via trajectory-excess
+     order statistics across exchangeable streams.
+  5. Proposition 3.3 & Locked Benchmark Consistency: Exact 0.0% camera-pan threshold
+     shift and exact six-suite authentic FPR <= 3.33% across locked evaluation reports.
+  6. Strict 0.00 s lookahead prefix causality (`max |diff| == 0.0`) of F_innov
      (`StrictCausalCholeskyRQSFlow`) across all three cross-modal sampling grids
      when PyTorch is installed in the active environment.
 """
@@ -87,19 +88,19 @@ def check_manifests_and_timestamps() -> None:
 
 
 def check_theorems_and_reports() -> None:
-    # Theorem 3.1(ii): Dead-zone shell identity & quiet-speech variance contraction
+    # Dead-zone shell phi_kappa(u) cosh identity & quiet-speech variance contraction
     kappa = 1.5
     rng = np.random.default_rng(2027)
     u = rng.standard_normal(200_000)
-    e1_softplus = np.log1p(np.exp(u)) + np.log1p(np.exp(-u - kappa))
-    e1_cosh = np.log(1.0 + math.exp(-kappa) + 2.0 * math.exp(-0.5 * kappa) * np.cosh(u + 0.5 * kappa))
-    max_id_err = float(np.max(np.abs(e1_softplus - e1_cosh)))
+    phi_softplus = np.log1p(np.exp(u)) + np.log1p(np.exp(-u - kappa))
+    phi_cosh = np.log(1.0 + math.exp(-kappa) + 2.0 * math.exp(-0.5 * kappa) * np.cosh(u + 0.5 * kappa))
+    max_id_err = float(np.max(np.abs(phi_softplus - phi_cosh)))
     assert max_id_err < 1e-14, f"Cosh shell identity error too large: {max_id_err}"
 
     mask_dz = (u >= -kappa) & (u <= 0.0)
-    var_ratio = float(np.var(np.abs(u[mask_dz])) / np.var(e1_softplus[mask_dz]))
+    var_ratio = float(np.var(np.abs(u[mask_dz])) / np.var(phi_softplus[mask_dz]))
     assert var_ratio > 9.0, f"Expected >9x dead-zone variance damping, got {var_ratio:.2f}x"
-    print(f"[PASS] Theorem 3.1(ii): Dead-zone cosh identity max_err={max_id_err:.2e}, damping={var_ratio:.2f}x (>9x).")
+    print(f"[PASS] Dead-zone shell phi_kappa(u): cosh identity max_err={max_id_err:.2e}, damping={var_ratio:.2f}x (>9x).")
 
     # Theorem 3.2: Finite-sample anytime excess order-statistic validity
     alpha = 0.05
