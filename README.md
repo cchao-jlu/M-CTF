@@ -6,13 +6,14 @@
 *Beihang University, Beijing, China*  
 `cchao@buaa.edu.cn` · `zhuangfuzhen@buaa.edu.cn`
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.09929-B31B1B.svg)](https://arxiv.org/abs/2612.09929)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch 2.2+](https://img.shields.io/badge/PyTorch-2.2%2B-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![Training Protocol](https://img.shields.io/badge/Training-100%25%20Authentic%20(0%20Synthetic%20Clips)-0D9488)](#overview)
 [![Streaming Latency](https://img.shields.io/badge/Streaming-t%3D0%20Causal%20(RTF%20%3D%200.46x)-1D4ED8)](#anytime-t0-streaming--operational-scope)
 [![License: MIT](https://img.shields.io/badge/License-MIT-475569)](LICENSE)
 
-[**Overview**](#overview) · [**Guidance-Spectrum Mechanism**](#guidance-spectrum-mechanism) · [**Cross-Benchmark Evaluation**](#cross-benchmark-evaluation) · [**Anytime Streaming & Diagnostics**](#anytime-t0-streaming--operational-scope) · [**Repository Structure**](#repository-structure) · [**Quick Start**](#quick-start) · [**Citation**](#citation)
+[**Paper (arXiv)**](https://arxiv.org/abs/2612.09929) · [**Overview**](#overview) · [**Guidance-Spectrum Mechanism**](#guidance-spectrum-mechanism) · [**Cross-Benchmark Evaluation**](#cross-benchmark-evaluation) · [**Anytime Streaming & Diagnostics**](#anytime-t0-streaming--operational-scope) · [**Repository Structure**](#repository-structure) · [**Quick Start**](#quick-start) · [**Citation**](#citation)
 
 </div>
 
@@ -26,6 +27,10 @@ One-class audio-visual forensics authenticates media by testing conformity to th
 2. **Streaming Causality & Sequential Multiplicity**: Whole-clip face tracks and clip-level normalization preclude live $t=0$ inference, whereas repeated single-window thresholding across incoming chunks inflates family-wise false alarms and infinite-horizon martingales reduce short-horizon recall.
 3. **Framing Heterogeneity & Camera Motion**: Authentic dispersion differs sharply between studio portraits and handheld wild-scene faces at matched face area ratios (`FAR`); 1-D scale pooling inflates wild-face false alarms, whereas optical-flow conditioning exposes thresholds to camera-pan drift.
 
+<p align="center">
+  <img src="assets/fig1_motivation.png" width="58%" alt="Conditional Density Landscape vs. Prefix Typicality (M-CTF)">
+</p>
+
 **Multimodal Conditional Typicality Flows (`M-CTF`)** formulates real-only authentication as prefix conditional typicality testing over $0.8\text{ s}$ causal steps using **three frozen encoders** (`DINOv2-B/14`, buffered `WavLM-Base+`, and sliding-window `CLAP`), trained exclusively on $N_{\mathrm{fit}} = 22{,}480$ authentic clips (`0` synthetic training, validation, or calibration clips):
 
 <p align="center">
@@ -34,8 +39,8 @@ One-class audio-visual forensics authenticates media by testing conformity to th
 
 - **Temporal Innovation Flow ($\mathcal{F}_{\mathrm{innov}}$)**: Autoregressive Cholesky rational-quadratic spline (`Cholesky-RQS`) flows over coarse ($d_{\mathrm{coarse}}=12$) and fine ($d_{\mathrm{fine}}=36$) authentic PCA subspaces condition on causal prefix state $H_{<m}$ to isolate step-to-step transition drift, 3-step variance ratios $\mathrm{VR}_3$, and predictive log-likelihood gain under variance contraction (`Proposition 3.1`).
 - **Cross-Modal Schur Residual Flow ($\mathcal{F}_{\mathrm{cross}}$)**: Twenty prefix-Schur subspace Cholesky-RQS flows and orthogonal Mahalanobis complements pair folded two-sided tails $\psi(|u|-c_0)$ (penalizing both decoupling and synthetic over-coupling) with dead-zone typicality shells $\phi_\kappa(u) = \psi(u) + \psi(-u-\kappa)$ ($\kappa=1.5$), suppressing quiet-speech pause variance by $>9\times$ on $[-\kappa, 0]$.
-- **Motion-Free 2-D Framing Localization**: Adaptive $k$-NN Gaussian kernel calibration over $c_{\mathrm{loc}} = (\log\mathrm{FAR}, \lambda_{\mathrm{ctx}} u_{\mathrm{ctx}})$ separates handheld wild scenes from studio portraits using static `DINOv2` layout tokens with `0.0%` camera-pan threshold drift (`Proposition 3.3`).
-- **Anytime $t=0$ Trajectory-Excess Stopping**: Calibrating trajectory excess $E(X) = \max_{1 \le m \le M}(S_m(X_{1:m}) - \tau_{\mathrm{base}}(g_m))$ via order statistic $\hat{\delta}_M$ guarantees finite-sample family-wise Type-I control from $t=0$ (`Theorem 3.2`) at `367.2 ms` per `0.80 s` chunk (`RTF = 0.46x`), recovering one-sided likelihoods ($\kappa \to \infty$), static alignment ($H_{<m} \equiv \varnothing$), 1-D scale-localized CP ($\lambda_{\mathrm{ctx}} = 0$), and unadjusted sequential rules ($\tau_{\mathrm{base}} \equiv 0$) as special cases.
+- **Motion-Free 2-D Framing Localization**: Adaptive $k$-NN Gaussian kernel calibration over $c_{\mathrm{loc}} = (\log\mathrm{FAR}, \lambda_{\mathrm{ctx}} u_{\mathrm{ctx}})$ separates handheld wild scenes from studio portraits using static `DINOv2` layout tokens with `0.00%` camera-pan threshold drift (`Proposition 3.3`).
+- **Anytime $t=0$ Trajectory-Excess Stopping**: Calibrating trajectory excess $E(X) = \max_{1 \le m \le M}(S_m(X_{1:m}) - \tau_{\mathrm{base}}(g_m))$ via order statistic $\hat{\delta}_M$ guarantees finite-sample family-wise Type-I control from $t=0$ (`Theorem 3.2`) at `367.16 ms` per `0.80 s` chunk (`RTF = 0.46x`), recovering one-sided likelihoods ($\kappa \to \infty$), static alignment ($H_{<m} \equiv \varnothing$), 1-D scale-localized CP ($\lambda_{\mathrm{ctx}} = 0$), and unadjusted sequential rules ($\tau_{\mathrm{base}} \equiv 0$) as special cases.
 
 ---
 
@@ -49,15 +54,15 @@ Multi-seed controlled sweeps across portrait diffusion (`Ditto`, $8 \text{ speak
 
 | Model | Guidance $w$ | Energy Gap $\Delta\mathcal{E}(w)$ | `1-Sided` AUC | `Schur` ($\mathcal{F}_{\mathrm{cross}}$) AUC | `Innov.` ($\mathcal{F}_{\mathrm{innov}}$) AUC | **`M-CTF` AUC** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `Ditto` | `0.5` | `-0.126` | 5.1 | 60.2 | 94.9 | **96.9** |
-| `Ditto` | `1.0` | `-0.114` | 9.0 | 58.2 | 89.5 | **93.4** |
-| `Ditto` | `2.0` | `-0.086` | 10.9 | 49.2 | **84.0** | 82.0 |
-| `Ditto` | `4.0` | `-0.069` | 11.7 | 47.7 | **79.3** | 75.4 |
-| `Ditto` | `7.0` | `-0.030` | 18.8 | 48.4 | **85.9** | 78.5 |
-| `Ditto` | `12.0` | `-0.004` | 37.1 | 57.8 | **92.2** | 87.5 |
-| `Wan 2.2` (5B DiT) | `1.0` | `+0.007` | 58.3 | 51.4 | **86.8** | 77.1 |
-| `Wan 2.2` (5B DiT) | `4.0` | `-0.010` | 58.3 | 47.2 | **91.0** | 84.7 |
-| `Wan 2.2` (5B DiT) | `7.5` | `+0.014` | 62.5 | 40.3 | **86.8** | 76.4 |
+| `Ditto` | `0.5` | `-0.126` | 5.08 | 60.16 | 94.92 | **96.88** |
+| `Ditto` | `1.0` | `-0.114` | 8.98 | 58.20 | 89.45 | **93.36** |
+| `Ditto` | `2.0` | `-0.086` | 10.94 | 49.22 | **83.98** | 82.03 |
+| `Ditto` | `4.0` | `-0.069` | 11.72 | 47.66 | **79.30** | 75.39 |
+| `Ditto` | `7.0` | `-0.030` | 18.75 | 48.44 | **85.94** | 78.52 |
+| `Ditto` | `12.0` | `-0.004` | 37.11 | 57.81 | **92.19** | 87.50 |
+| `Wan 2.2` (5B DiT) | `1.0` | `+0.007` | 58.33 | 51.39 | **86.81** | 77.08 |
+| `Wan 2.2` (5B DiT) | `4.0` | `-0.010` | 58.33 | 47.22 | **90.97** | 84.72 |
+| `Wan 2.2` (5B DiT) | `7.5` | `+0.014` | 62.50 | 40.28 | **86.81** | 76.39 |
 
 ---
 
@@ -67,19 +72,19 @@ All flow weights, authentic PCA subspaces, 2-D reference pools, and sequential c
 
 | Method | Protocol | `FakeAVCeleb` | `MAVOS-DD` | `MVAD` | `THB` | `LTX-2` | `NativeAV` | `OpenT2AV` | **Avg. AUC** | **Dev FPR** | **Held FPR** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `DeMamba*` (Def.) | Sup. | 51.0 | 71.4 | 70.8 | 67.6 | 63.4 | 79.2 | 75.8 | 68.5 | 98.8% | 97.0% |
-| `DeMamba*` (Cal.) | Sup. | 50.9 | 71.4 | 70.8 | 67.4 | 63.5 | 79.2 | 75.8 | 68.4 | 41.3% | 37.7% |
-| `Open-AVFF*` (Cal.) | Sup. | 67.1 | 64.9 | 55.8 | 48.7 | 55.4 | 55.4 | 42.1 | 55.6 | 9.5% | 20.0% |
-| `AVAD` | Real-Only | **80.6** | 68.7 | 50.7 | 42.9 | 33.2 | 23.4 | 31.1 | 47.2 | 43.3% | 28.0% |
-| `AVH-Align` | Real-Only | 71.8 | 49.6 | 56.4 | 50.0 | 26.4 | 49.9 | 50.3 | 50.6 | 12.0% | 9.3% |
-| `Mondrian-CLIP+CLAP` | Real-Only | 74.1 | 77.0 | 60.9 | 87.7 | 46.4 | 58.5 | 65.0 | 67.1 | 18.0% | 30.3% |
-| `D3` (`CLIP-B/16`) | Real-Only | 40.3 | 54.6 | 60.7 | 46.6 | 67.2 | 61.3 | 54.7 | 55.1 | 8.3% | 6.0% |
-| `D3` (`DINOv2-L`) | Real-Only | 49.3 | 52.7 | 62.0 | 57.3 | 62.0 | 61.9 | 55.7 | 57.2 | 8.5% | 4.0% |
-| `ReStraV-OC21D` | Real-Only | 49.6 | 52.7 | 47.0 | 62.3 | 45.8 | 48.8 | 53.8 | 51.4 | **4.8%** | **2.0%** |
-| `ReStraV-TFCurv` | Real-Only | 62.9 | 54.9 | 48.1 | 76.9 | 61.1 | 66.4 | 54.4 | 60.7 | 9.0% | 4.7% |
-| **`M-CTF` (Ours)** | **Real-Only** | 74.7 | **78.1** | **71.8** | **88.3** | **69.7** | **75.4** | **70.0** | **75.4** | 5.0% | 3.3% |
+| `DeMamba*` (Def.) | Sup. | 50.96 | 71.43 | 70.82 | 67.58 | 63.39 | 79.19 | 75.83 | 68.46 | 98.75% | 97.00% |
+| `DeMamba*` (Cal.) | Sup. | 50.93 | 71.44 | 70.82 | 67.44 | 63.47 | 79.16 | 75.84 | 68.44 | 41.25% | 37.67% |
+| `Open-AVFF*` (Cal.) | Sup. | 67.10 | 64.88 | 55.80 | 48.65 | 55.38 | 55.38 | 42.13 | 55.62 | 9.50% | 20.00% |
+| `AVAD` | Real-Only | **80.60** | 68.73 | 50.73 | 42.85 | 33.17 | 23.41 | 31.09 | 47.23 | 43.33% | 28.00% |
+| `AVH-Align` | Real-Only | 71.81 | 49.59 | 56.44 | 50.01 | 26.36 | 49.88 | 50.28 | 50.62 | 12.00% | 9.33% |
+| `Mondrian-CLIP+CLAP` | Real-Only | 74.12 | 77.01 | 60.87 | 87.73 | 46.42 | 58.48 | 64.99 | 67.09 | 18.00% | 30.33% |
+| `D3` (`CLIP-B/16`) | Real-Only | 40.32 | 54.57 | 60.66 | 46.59 | 67.22 | 61.33 | 54.68 | 55.05 | 8.25% | 6.00% |
+| `D3` (`DINOv2-L`) | Real-Only | 49.30 | 52.66 | 61.95 | 57.25 | 61.97 | 61.85 | 55.65 | 57.23 | 8.50% | 4.00% |
+| `ReStraV-OC21D` | Real-Only | 49.62 | 52.67 | 46.97 | 62.29 | 45.75 | 48.75 | 53.81 | 51.41 | **4.80%** | **2.00%** |
+| `ReStraV-TFCurv` | Real-Only | 62.89 | 54.90 | 48.14 | 76.94 | 61.08 | 66.42 | 54.35 | 60.67 | 9.00% | 4.67% |
+| **`M-CTF` (Ours)** | **Real-Only** | 74.68 | **78.12** | **71.80** | **88.29** | **69.69** | **75.43** | **70.03** | **75.43** | 5.00% | 3.33% |
 
-Over the four generative held-out benchmarks (`LTX-2-120`, `THB-600`, `NativeAV-300`, `OpenT2AV-600`), `M-CTF` attains **75.9%** mean AUROC and more than doubles deployed $\alpha=5\%$ recall (`22.3%` vs. `9.1%` for `D3 (DINOv2-L)`) among detectors maintaining held-out `FPR <= 5%`, transferring zero-shot to `Hallo` (`92.9%`), `LivePortrait` (`91.9%`), `AniPortrait` (`91.4%`), Google `Veo 3` (`85.9%`), `Wan 2.6` (`85.6%`), and `Sora 2` (`77.8%`).
+Over the four generative held-out benchmarks (`LTX-2-120`, `THB-600`, `NativeAV-300`, `OpenT2AV-600`), `M-CTF` attains **75.86%** mean AUROC and more than doubles deployed $\alpha=5\%$ recall (`22.25%` vs. `9.08%` for `D3 (DINOv2-L)`) among detectors maintaining held-out `FPR <= 5%`, transferring zero-shot to `Hallo` (`92.89%`), `LivePortrait` (`91.88%`), `AniPortrait` (`91.36%`), Google `Veo 3` (`85.90%`), `Wan 2.6` (`85.57%`), and `Sora 2` (`77.84%`).
 
 ---
 
@@ -89,14 +94,14 @@ Over the four generative held-out benchmarks (`LTX-2-120`, `THB-600`, `NativeAV-
   <img src="assets/fig3_streaming_and_scaling.png" width="99%" alt="Anytime t=0 Streaming and Authentic Data Scaling">
 </p>
 
-- **Real-Time $t=0$ Sequential Control (`Theorem 3.2`)**: End-to-end causal extraction and dual-flow scoring run in `367.2 ms` per `0.80 s` chunk (`RTF = 0.459x` on one NVIDIA RTX PRO 6000 Blackwell GPU). Trajectory-excess order-statistic stopping holds family-wise `Anytime FPR <= 5.0%` across all five authentic stream sources (`3.75%` worst dev source; `5.00%` on post-freeze `LTX-2-120`) while detecting `EchoMimic` (`92.1%` running-max AUROC, `45.0%` within-4s TPR) and weak-guidance `Ditto` at a `1.6 s` median alarm delay.
-- **Subspace, Framing-Group & Sequential Concentration Diagnostics**: Coarse (`12-D`) vs. fine (`36-D`) subspace analysis confirms persistent fine-band contraction ($\sigma_w^2 = 0.48$ at $w=4.0$), 2-D static framing localization keeps conditional authentic FPR $\le 3.50\%$ across all five framing groups (vs. `11.8%`–`16.8%` under 1-D pooling), and empirical anytime FPR concentrates tightly around the exact $\mathrm{Beta}(29, 568)$ ($4\text{ s}$) and $\mathrm{Beta}(4, 77)$ ($8\text{ s}$) laws:
+- **Real-Time $t=0$ Sequential Control (`Theorem 3.2`)**: End-to-end causal extraction and dual-flow scoring run in `367.16 ms` per `0.80 s` chunk (`RTF = 0.46x` on one NVIDIA RTX PRO 6000 Blackwell GPU). Trajectory-excess order-statistic stopping holds family-wise `Anytime FPR <= 5.00%` across all five authentic stream sources (`3.75%` worst dev source; `5.00%` on post-freeze `LTX-2-120`) while detecting `EchoMimic` (`92.09%` running-max AUROC, `45.00%` within-4s TPR) and weak-guidance `Ditto` (`20.83%` TPR) at a `1.60 s` median alarm delay.
+- **Subspace, Framing-Group & Sequential Concentration Diagnostics**: Coarse (`12-D`) vs. fine (`36-D`) subspace analysis confirms persistent fine-band contraction ($\sigma_w^2 = 0.48$ at $w=4.0$), 2-D static framing localization keeps conditional authentic FPR $\le 3.50\%$ across all five framing groups (vs. `11.82%`–`16.75%` under 1-D pooling), and empirical anytime FPR concentrates tightly around the exact $\mathrm{Beta}(29, 568)$ ($4\text{ s}$) and $\mathrm{Beta}(4, 77)$ ($8\text{ s}$) laws:
 
 <p align="center">
   <img src="assets/fig5_appendix_diagnostics.png" width="99%" alt="Subspace, Framing-Group, and Sequential Calibration Diagnostics">
 </p>
 
-- **Operational Scope & Six-Suite Type-I Audit**: Across all six held-out benchmarks (`1,160` authentic clips), `M-CTF` maintains per-benchmark `FPR <= 3.3%` (`1.64%` pooled FPR), and abstains cleanly without false-alarm inflation on late-annealed `Hallo3-100` ($w(t) \to 1$ driven by authentic speech) and localized spatial face swaps (`DFDC-600`):
+- **Operational Scope & Six-Suite Type-I Audit**: Across all six held-out benchmarks (`1,160` authentic clips), `M-CTF` maintains per-benchmark `FPR <= 3.33%` (`1.64%` pooled FPR), and abstains cleanly without false-alarm inflation on late-annealed `Hallo3-100` ($w(t) \to 1$ driven by authentic speech) and localized spatial face swaps (`DFDC-600`):
 
 <p align="center">
   <img src="assets/fig4_boundary_audit.png" width="56%" alt="Operational Scope and Held-Out Authentic FPR Analysis">
@@ -128,7 +133,7 @@ Over the four generative held-out benchmarks (`LTX-2-120`, `THB-600`, `NativeAV-
 │   ├── phase3_stepB_preblind_addendum_lock.py      # Pre-evaluation addendum RFC-3161 lock (Serial 0x0ADAB3D7)
 │   ├── phase3_stepC1_generate_hallo3_and_ltx2_blinds.py # Post-freeze LTX-2-120 & Hallo3-100 synthesis
 │   ├── phase3_stepC2_singlepass_blind_eval.py      # Single-pass evaluation across all six held-out benchmarks
-│   └── paper_figures/                              # Self-contained vector figure reproduction scripts (Figs. 1-5)
+│   └── paper_figures/                              # Self-contained vector figure reproduction scripts (Figs. 1-6)
 ├── tests/
 │   └── test_prefix_consistency.py                  # End-to-end prefix-truncation & suffix-swap causality test
 ├── results/unified_mctf_p1/                        # Locked JSON evaluation reports & FreeTSA RFC-3161 (.tsr) tokens
@@ -174,7 +179,8 @@ python3 -u scripts/phase2_t21_cfg_multiseed_eval.py
 python3 -u scripts/phase2_t22_prefix_max_streaming.py
 python3 -u scripts/phase3_stepC2_singlepass_blind_eval.py
 
-# 4. Regenerate Figures 1-5 directly from locked JSON evaluation reports
+# 4. Regenerate Figures 1-6 directly from locked JSON evaluation reports
+python3 -u scripts/paper_figures/build_fig1_motivation.py
 python3 -u scripts/paper_figures/build_fig1_overview.py
 python3 -u scripts/paper_figures/generate_figures.py
 ```
@@ -183,14 +189,18 @@ python3 -u scripts/paper_figures/generate_figures.py
 
 ## Citation
 
-If you find `M-CTF` useful in your research, please consider citing our preprint:
+If you find `M-CTF` useful in your research, please consider citing our [arXiv preprint](https://arxiv.org/abs/2612.09929):
 
 ```bibtex
 @article{chen2026mctf,
-  title   = {Beyond One-Sided Likelihoods: Multimodal Conditional Typicality Flows for Causal One-Class Audio-Visual Forensics},
-  author  = {Chen, Chao and Tong, Yiqi and Zhuang, Fuzhen},
-  journal = {arXiv preprint},
-  year    = {2026}
+  title         = {Beyond One-Sided Likelihoods: Multimodal Conditional Typicality Flows for Causal One-Class Audio-Visual Forensics},
+  author        = {Chen, Chao and Tong, Yiqi and Zhuang, Fuzhen},
+  journal       = {arXiv preprint arXiv:2612.09929},
+  year          = {2026},
+  eprint        = {2612.09929},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2612.09929}
 }
 ```
 

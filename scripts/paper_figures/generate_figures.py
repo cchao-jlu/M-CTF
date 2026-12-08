@@ -268,7 +268,7 @@ def build_fig3_and_fig4(g1: dict, sa: dict, t22: dict, p3: dict) -> None:
     c_mav = [curves["MAVOS_1000"][k] for k in t_steps]
 
     ax_a.axvline(1.6, color="#94A3B8", linestyle="--", linewidth=0.75, zorder=1)
-    ax_a.text(1.66, 65.0, "Median stop (1.6 s)", fontsize=5.8, color="#475569",
+    ax_a.text(1.66, 65.0, "Median stop (1.60 s)", fontsize=5.75, color="#475569",
               style="italic", ha="left", va="bottom", zorder=2)
 
     ha1, = ax_a.plot(xt, c_echo, "-o", color="#1E3A8A", markersize=3.9,
@@ -342,7 +342,7 @@ def build_fig3_and_fig4(g1: dict, sa: dict, t22: dict, p3: dict) -> None:
 
     for idx, (y5, y22) in enumerate(zip(v_5k, v_22k)):
         gain = y22 - y5
-        ax_c.text(xs[idx] + ws / 2, y22 + 1.1, f"+{gain:.1f}", fontsize=5.8, fontweight="bold",
+        ax_c.text(xs[idx] + ws / 2, y22 + 1.1, f"+{gain:.2f}", fontsize=5.35, fontweight="bold",
                   color="#1E40AF", ha="center", va="bottom", zorder=5)
 
     ax_c.set_xticks(xs)
@@ -440,9 +440,9 @@ def build_fig3_and_fig4(g1: dict, sa: dict, t22: dict, p3: dict) -> None:
     q3 = ax2.bar(xs6 + 0.5 * w6, fpr_avh, w6, color=C_AVH, edgecolor="#1E293B", lw=0.40, alpha=0.88, label="AVH-Align", zorder=3)
     q4 = ax2.bar(xs6 + 1.5 * w6, fpr_ours, w6, color=C_OURS, edgecolor="#0F172A", lw=0.48, label="M-CTF (Ours)", zorder=4)
 
-    ax2.text(xs6[-1] - 0.5 * w6, 0.85, "0.0", fontsize=4.20, fontweight="bold",
+    ax2.text(xs6[-1] - 0.5 * w6, 0.85, "0.00", fontsize=3.25, fontweight="bold",
              color="#C2410C", ha="center", va="bottom", zorder=6)
-    ax2.text(xs6[-1] + 1.5 * w6, 0.85, "0.0", fontsize=4.20, fontweight="bold",
+    ax2.text(xs6[-1] + 1.5 * w6 + 0.025, 0.85, "0.00", fontsize=3.35, fontweight="bold",
              color=C_OURS, ha="center", va="bottom", zorder=6)
 
     ax2.axhline(5.0, color=C_NLL, linestyle="--", linewidth=0.90, zorder=5)
@@ -582,11 +582,11 @@ def build_fig5(sa: dict, t23: dict) -> None:
     b_s = ax_b.bar(xg + 0.5 * bw, c3, bw, color=C_SRC, alpha=0.88, edgecolor="#1E293B", lw=0.40, zorder=3)
     b_o = ax_b.bar(xg + 1.5 * bw, c4, bw, color=C_OURS, edgecolor="#0F172A", lw=0.48, zorder=4)
 
-    ax_b.text(xg[1] - 1.5 * bw, c1[1] + 0.45, "16.8", fontsize=5.1, fontweight="bold",
+    ax_b.text(xg[1] - 1.5 * bw - 0.015, c1[1] + 0.45, f"{c1[1]:.2f}", fontsize=4.80, fontweight="bold",
               color="#5B21B6", ha="center", va="bottom", zorder=6)
-    ax_b.text(xg[1] - 0.5 * bw + 0.055, c2[1] + 0.45, "11.8", fontsize=5.1, fontweight="bold",
+    ax_b.text(xg[1] - 0.5 * bw + 0.115, c2[1] + 0.45, f"{c2[1]:.2f}", fontsize=4.75, fontweight="bold",
               color="#C2410C", ha="center", va="bottom", zorder=6)
-    ax_b.text(xg[1] + 1.5 * bw + 0.02, c4[1] + 0.45, "3.0", fontsize=5.2, fontweight="bold",
+    ax_b.text(xg[1] + 1.5 * bw + 0.03, c4[1] + 0.45, f"{c4[1]:.2f}", fontsize=4.90, fontweight="bold",
               color=C_OURS, ha="center", va="bottom", zorder=6)
 
     ax_b.axhline(5.0, color=C_RED, linestyle="--", linewidth=0.90, zorder=5)
