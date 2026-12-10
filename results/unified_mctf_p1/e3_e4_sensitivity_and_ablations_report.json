@@ -1,0 +1,2690 @@
+{
+  "verified_ckpt_sha256": "28f7815c4bdb79eb63455fe0e9486f2538189bbc13b834224e9deb783eba0984",
+  "sweeps": {
+    "kappa_and_deadzone": [
+      {
+        "tag": "dz_1sided (kappa -> inf)",
+        "params": {
+          "dz_mode": "1s"
+        },
+        "dev_avg": 76.51,
+        "ditto": 79.26,
+        "wan22": 69.31,
+        "suite3_min": 69.31,
+        "suite3_avg": 75.03,
+        "source_max_fpr": 5.0,
+        "source_mean_fpr": 1.69,
+        "group_max_fpr": 3.16,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.16,
+          "B2_Wild_Scene_Face": 2.96,
+          "B3_Studio_Portrait_Med": 0.59,
+          "B4_Portrait_TightCrop": 0.0,
+          "B5_Multilingual_Humo": 3.0,
+          "Worst_Stratum_FPR": 3.16
+        },
+        "heldout_gen4_mean_auroc": 76.65,
+        "heldout_gen4_mean_tpr": 21.34,
+        "heldout_max6_fpr": 2.67,
+        "heldout_pooled_fpr": 1.55,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 71.39,
+            "fpr": 1.67,
+            "tpr": 10.0
+          },
+          "Hallo3_100": {
+            "auroc": 52.96,
+            "fpr": 2.0,
+            "tpr": 2.0
+          },
+          "THB_600": {
+            "auroc": 87.78,
+            "fpr": 2.67,
+            "tpr": 31.0
+          },
+          "NativeAV_300": {
+            "auroc": 76.13,
+            "fpr": 1.33,
+            "tpr": 18.67
+          },
+          "OpenT2AV_600": {
+            "auroc": 71.29,
+            "fpr": 2.0,
+            "tpr": 25.67
+          },
+          "DFDC_600": {
+            "auroc": 51.97,
+            "fpr": 0.0,
+            "tpr": 0.0
+          }
+        }
+      },
+      {
+        "tag": "dz_folded_2s (psi(|z|-c0))",
+        "params": {
+          "dz_mode": "2s"
+        },
+        "dev_avg": 76.55,
+        "ditto": 84.92,
+        "wan22": 72.22,
+        "suite3_min": 72.22,
+        "suite3_avg": 77.9,
+        "source_max_fpr": 5.0,
+        "source_mean_fpr": 1.76,
+        "group_max_fpr": 3.01,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.01,
+          "B2_Wild_Scene_Face": 2.96,
+          "B3_Studio_Portrait_Med": 0.88,
+          "B4_Portrait_TightCrop": 0.0,
+          "B5_Multilingual_Humo": 3.0,
+          "Worst_Stratum_FPR": 3.01
+        },
+        "heldout_gen4_mean_auroc": 74.86,
+        "heldout_gen4_mean_tpr": 23.25,
+        "heldout_max6_fpr": 3.33,
+        "heldout_pooled_fpr": 1.81,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 68.19,
+            "fpr": 3.33,
+            "tpr": 10.0
+          },
+          "Hallo3_100": {
+            "auroc": 43.36,
+            "fpr": 2.0,
+            "tpr": 0.0
+          },
+          "THB_600": {
+            "auroc": 88.19,
+            "fpr": 2.67,
+            "tpr": 39.0
+          },
+          "NativeAV_300": {
+            "auroc": 74.49,
+            "fpr": 3.33,
+            "tpr": 19.33
+          },
+          "OpenT2AV_600": {
+            "auroc": 68.58,
+            "fpr": 1.67,
+            "tpr": 24.67
+          },
+          "DFDC_600": {
+            "auroc": 51.54,
+            "fpr": 0.0,
+            "tpr": 0.33
+          }
+        }
+      },
+      {
+        "tag": "kappa = 0.0 (sym no dead-zone)",
+        "params": {
+          "kappa": 0.0
+        },
+        "dev_avg": 76.61,
+        "ditto": 85.1,
+        "wan22": 72.92,
+        "suite3_min": 72.92,
+        "suite3_avg": 78.21,
+        "source_max_fpr": 5.0,
+        "source_mean_fpr": 1.74,
+        "group_max_fpr": 3.45,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.01,
+          "B2_Wild_Scene_Face": 3.45,
+          "B3_Studio_Portrait_Med": 0.74,
+          "B4_Portrait_TightCrop": 0.0,
+          "B5_Multilingual_Humo": 3.0,
+          "Worst_Stratum_FPR": 3.45
+        },
+        "heldout_gen4_mean_auroc": 74.86,
+        "heldout_gen4_mean_tpr": 24.0,
+        "heldout_max6_fpr": 3.33,
+        "heldout_pooled_fpr": 1.72,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 67.86,
+            "fpr": 3.33,
+            "tpr": 10.0
+          },
+          "Hallo3_100": {
+            "auroc": 43.92,
+            "fpr": 2.0,
+            "tpr": 0.0
+          },
+          "THB_600": {
+            "auroc": 88.29,
+            "fpr": 2.67,
+            "tpr": 41.67
+          },
+          "NativeAV_300": {
+            "auroc": 74.67,
+            "fpr": 3.33,
+            "tpr": 19.33
+          },
+          "OpenT2AV_600": {
+            "auroc": 68.63,
+            "fpr": 1.33,
+            "tpr": 25.0
+          },
+          "DFDC_600": {
+            "auroc": 51.64,
+            "fpr": 0.0,
+            "tpr": 0.33
+          }
+        }
+      },
+      {
+        "tag": "kappa = 0.5",
+        "params": {
+          "kappa": 0.5
+        },
+        "dev_avg": 76.54,
+        "ditto": 84.78,
+        "wan22": 73.05,
+        "suite3_min": 73.05,
+        "suite3_avg": 78.12,
+        "source_max_fpr": 5.0,
+        "source_mean_fpr": 1.71,
+        "group_max_fpr": 3.01,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.01,
+          "B2_Wild_Scene_Face": 2.96,
+          "B3_Studio_Portrait_Med": 0.74,
+          "B4_Portrait_TightCrop": 0.0,
+          "B5_Multilingual_Humo": 3.0,
+          "Worst_Stratum_FPR": 3.01
+        },
+        "heldout_gen4_mean_auroc": 75.35,
+        "heldout_gen4_mean_tpr": 23.17,
+        "heldout_max6_fpr": 3.33,
+        "heldout_pooled_fpr": 1.38,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 68.72,
+            "fpr": 3.33,
+            "tpr": 10.0
+          },
+          "Hallo3_100": {
+            "auroc": 46.2,
+            "fpr": 2.0,
+            "tpr": 0.0
+          },
+          "THB_600": {
+            "auroc": 88.23,
+            "fpr": 2.0,
+            "tpr": 38.67
+          },
+          "NativeAV_300": {
+            "auroc": 75.08,
+            "fpr": 2.67,
+            "tpr": 18.67
+          },
+          "OpenT2AV_600": {
+            "auroc": 69.37,
+            "fpr": 1.0,
+            "tpr": 25.33
+          },
+          "DFDC_600": {
+            "auroc": 51.57,
+            "fpr": 0.0,
+            "tpr": 0.0
+          }
+        }
+      },
+      {
+        "tag": "kappa = 1.0",
+        "params": {
+          "kappa": 1.0
+        },
+        "dev_avg": 76.62,
+        "ditto": 85.24,
+        "wan22": 73.19,
+        "suite3_min": 73.19,
+        "suite3_avg": 78.35,
+        "source_max_fpr": 5.0,
+        "source_mean_fpr": 1.78,
+        "group_max_fpr": 3.5,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.01,
+          "B2_Wild_Scene_Face": 2.96,
+          "B3_Studio_Portrait_Med": 0.74,
+          "B4_Portrait_TightCrop": 0.0,
+          "B5_Multilingual_Humo": 3.5,
+          "Worst_Stratum_FPR": 3.5
+        },
+        "heldout_gen4_mean_auroc": 75.53,
+        "heldout_gen4_mean_tpr": 22.84,
+        "heldout_max6_fpr": 3.33,
+        "heldout_pooled_fpr": 1.47,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 69.03,
+            "fpr": 3.33,
+            "tpr": 10.0
+          },
+          "Hallo3_100": {
+            "auroc": 48.24,
+            "fpr": 2.0,
+            "tpr": 0.0
+          },
+          "THB_600": {
+            "auroc": 88.23,
+            "fpr": 2.0,
+            "tpr": 37.0
+          },
+          "NativeAV_300": {
+            "auroc": 74.95,
+            "fpr": 2.67,
+            "tpr": 18.67
+          },
+          "OpenT2AV_600": {
+            "auroc": 69.93,
+            "fpr": 1.33,
+            "tpr": 25.67
+          },
+          "DFDC_600": {
+            "auroc": 51.71,
+            "fpr": 0.0,
+            "tpr": 0.0
+          }
+        }
+      },
+      {
+        "tag": "kappa = 1.5 (Default)",
+        "params": {
+          "kappa": 1.5
+        },
+        "dev_avg": 76.59,
+        "ditto": 84.52,
+        "wan22": 73.33,
+        "suite3_min": 73.33,
+        "suite3_avg": 78.15,
+        "source_max_fpr": 5.0,
+        "source_mean_fpr": 1.81,
+        "group_max_fpr": 3.5,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.16,
+          "B2_Wild_Scene_Face": 2.96,
+          "B3_Studio_Portrait_Med": 0.74,
+          "B4_Portrait_TightCrop": 0.0,
+          "B5_Multilingual_Humo": 3.5,
+          "Worst_Stratum_FPR": 3.5
+        },
+        "heldout_gen4_mean_auroc": 75.86,
+        "heldout_gen4_mean_tpr": 22.25,
+        "heldout_max6_fpr": 3.33,
+        "heldout_pooled_fpr": 1.64,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 69.69,
+            "fpr": 3.33,
+            "tpr": 10.0
+          },
+          "Hallo3_100": {
+            "auroc": 49.72,
+            "fpr": 2.0,
+            "tpr": 0.0
+          },
+          "THB_600": {
+            "auroc": 88.29,
+            "fpr": 2.0,
+            "tpr": 35.0
+          },
+          "NativeAV_300": {
+            "auroc": 75.43,
+            "fpr": 2.67,
+            "tpr": 18.67
+          },
+          "OpenT2AV_600": {
+            "auroc": 70.03,
+            "fpr": 2.0,
+            "tpr": 25.33
+          },
+          "DFDC_600": {
+            "auroc": 51.93,
+            "fpr": 0.0,
+            "tpr": 0.0
+          }
+        }
+      },
+      {
+        "tag": "kappa = 2.0",
+        "params": {
+          "kappa": 2.0
+        },
+        "dev_avg": 76.6,
+        "ditto": 82.69,
+        "wan22": 72.36,
+        "suite3_min": 72.36,
+        "suite3_avg": 77.22,
+        "source_max_fpr": 5.0,
+        "source_mean_fpr": 1.81,
+        "group_max_fpr": 3.5,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.16,
+          "B2_Wild_Scene_Face": 2.96,
+          "B3_Studio_Portrait_Med": 0.74,
+          "B4_Portrait_TightCrop": 0.0,
+          "B5_Multilingual_Humo": 3.5,
+          "Worst_Stratum_FPR": 3.5
+        },
+        "heldout_gen4_mean_auroc": 76.07,
+        "heldout_gen4_mean_tpr": 22.25,
+        "heldout_max6_fpr": 2.67,
+        "heldout_pooled_fpr": 1.64,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 70.17,
+            "fpr": 1.67,
+            "tpr": 10.0
+          },
+          "Hallo3_100": {
+            "auroc": 50.28,
+            "fpr": 2.0,
+            "tpr": 2.0
+          },
+          "THB_600": {
+            "auroc": 88.06,
+            "fpr": 2.33,
+            "tpr": 35.0
+          },
+          "NativeAV_300": {
+            "auroc": 75.44,
+            "fpr": 2.67,
+            "tpr": 18.67
+          },
+          "OpenT2AV_600": {
+            "auroc": 70.6,
+            "fpr": 2.0,
+            "tpr": 25.33
+          },
+          "DFDC_600": {
+            "auroc": 51.76,
+            "fpr": 0.0,
+            "tpr": 0.0
+          }
+        }
+      },
+      {
+        "tag": "kappa = 3.0",
+        "params": {
+          "kappa": 3.0
+        },
+        "dev_avg": 76.5,
+        "ditto": 80.85,
+        "wan22": 68.61,
+        "suite3_min": 68.61,
+        "suite3_avg": 75.32,
+        "source_max_fpr": 5.0,
+        "source_mean_fpr": 1.81,
+        "group_max_fpr": 3.5,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.16,
+          "B2_Wild_Scene_Face": 2.96,
+          "B3_Studio_Portrait_Med": 0.74,
+          "B4_Portrait_TightCrop": 0.0,
+          "B5_Multilingual_Humo": 3.5,
+          "Worst_Stratum_FPR": 3.5
+        },
+        "heldout_gen4_mean_auroc": 76.21,
+        "heldout_gen4_mean_tpr": 21.75,
+        "heldout_max6_fpr": 2.67,
+        "heldout_pooled_fpr": 1.47,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 70.69,
+            "fpr": 1.67,
+            "tpr": 10.0
+          },
+          "Hallo3_100": {
+            "auroc": 52.16,
+            "fpr": 2.0,
+            "tpr": 2.0
+          },
+          "THB_600": {
+            "auroc": 87.67,
+            "fpr": 2.0,
+            "tpr": 33.0
+          },
+          "NativeAV_300": {
+            "auroc": 75.54,
+            "fpr": 2.67,
+            "tpr": 18.67
+          },
+          "OpenT2AV_600": {
+            "auroc": 70.93,
+            "fpr": 1.67,
+            "tpr": 25.33
+          },
+          "DFDC_600": {
+            "auroc": 51.99,
+            "fpr": 0.0,
+            "tpr": 0.0
+          }
+        }
+      }
+    ],
+    "k_neighbors_coupled": [
+      {
+        "tag": "k = 10 (k_rg=13)",
+        "params": {
+          "k_pval": 10,
+          "k_rg": 13
+        },
+        "dev_avg": 76.58,
+        "ditto": 84.32,
+        "wan22": 71.94,
+        "suite3_min": 71.94,
+        "suite3_avg": 77.61,
+        "source_max_fpr": 4.75,
+        "source_mean_fpr": 1.58,
+        "group_max_fpr": 3.01,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.01,
+          "B2_Wild_Scene_Face": 1.97,
+          "B3_Studio_Portrait_Med": 0.74,
+          "B4_Portrait_TightCrop": 0.0,
+          "B5_Multilingual_Humo": 2.5,
+          "Worst_Stratum_FPR": 3.01
+        },
+        "heldout_gen4_mean_auroc": 76.14,
+        "heldout_gen4_mean_tpr": 22.08,
+        "heldout_max6_fpr": 3.33,
+        "heldout_pooled_fpr": 1.21,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 69.78,
+            "fpr": 3.33,
+            "tpr": 10.0
+          },
+          "Hallo3_100": {
+            "auroc": 49.84,
+            "fpr": 0.0,
+            "tpr": 0.0
+          },
+          "THB_600": {
+            "auroc": 88.44,
+            "fpr": 2.0,
+            "tpr": 35.33
+          },
+          "NativeAV_300": {
+            "auroc": 76.02,
+            "fpr": 1.33,
+            "tpr": 18.0
+          },
+          "OpenT2AV_600": {
+            "auroc": 70.31,
+            "fpr": 1.33,
+            "tpr": 25.0
+          },
+          "DFDC_600": {
+            "auroc": 51.62,
+            "fpr": 0.0,
+            "tpr": 0.0
+          }
+        }
+      },
+      {
+        "tag": "k = 15 (k_rg=18)",
+        "params": {
+          "k_pval": 15,
+          "k_rg": 18
+        },
+        "dev_avg": 76.56,
+        "ditto": 83.91,
+        "wan22": 71.67,
+        "suite3_min": 71.67,
+        "suite3_avg": 77.38,
+        "source_max_fpr": 4.75,
+        "source_mean_fpr": 1.68,
+        "group_max_fpr": 3.16,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.16,
+          "B2_Wild_Scene_Face": 1.97,
+          "B3_Studio_Portrait_Med": 0.74,
+          "B4_Portrait_TightCrop": 0.0,
+          "B5_Multilingual_Humo": 3.0,
+          "Worst_Stratum_FPR": 3.16
+        },
+        "heldout_gen4_mean_auroc": 76.3,
+        "heldout_gen4_mean_tpr": 22.34,
+        "heldout_max6_fpr": 3.33,
+        "heldout_pooled_fpr": 1.38,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 70.17,
+            "fpr": 3.33,
+            "tpr": 10.0
+          },
+          "Hallo3_100": {
+            "auroc": 48.92,
+            "fpr": 0.0,
+            "tpr": 0.0
+          },
+          "THB_600": {
+            "auroc": 88.88,
+            "fpr": 2.0,
+            "tpr": 35.67
+          },
+          "NativeAV_300": {
+            "auroc": 75.93,
+            "fpr": 1.33,
+            "tpr": 18.0
+          },
+          "OpenT2AV_600": {
+            "auroc": 70.23,
+            "fpr": 2.0,
+            "tpr": 25.67
+          },
+          "DFDC_600": {
+            "auroc": 51.69,
+            "fpr": 0.0,
+            "tpr": 0.0
+          }
+        }
+      },
+      {
+        "tag": "k = 25 (k_rg=28)",
+        "params": {
+          "k_pval": 25,
+          "k_rg": 28
+        },
+        "dev_avg": 76.59,
+        "ditto": 84.52,
+        "wan22": 73.33,
+        "suite3_min": 73.33,
+        "suite3_avg": 78.15,
+        "source_max_fpr": 5.0,
+        "source_mean_fpr": 1.81,
+        "group_max_fpr": 3.5,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.16,
+          "B2_Wild_Scene_Face": 2.96,
+          "B3_Studio_Portrait_Med": 0.74,
+          "B4_Portrait_TightCrop": 0.0,
+          "B5_Multilingual_Humo": 3.5,
+          "Worst_Stratum_FPR": 3.5
+        },
+        "heldout_gen4_mean_auroc": 75.86,
+        "heldout_gen4_mean_tpr": 22.25,
+        "heldout_max6_fpr": 3.33,
+        "heldout_pooled_fpr": 1.64,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 69.69,
+            "fpr": 3.33,
+            "tpr": 10.0
+          },
+          "Hallo3_100": {
+            "auroc": 49.72,
+            "fpr": 2.0,
+            "tpr": 0.0
+          },
+          "THB_600": {
+            "auroc": 88.29,
+            "fpr": 2.0,
+            "tpr": 35.0
+          },
+          "NativeAV_300": {
+            "auroc": 75.43,
+            "fpr": 2.67,
+            "tpr": 18.67
+          },
+          "OpenT2AV_600": {
+            "auroc": 70.03,
+            "fpr": 2.0,
+            "tpr": 25.33
+          },
+          "DFDC_600": {
+            "auroc": 51.93,
+            "fpr": 0.0,
+            "tpr": 0.0
+          }
+        }
+      },
+      {
+        "tag": "k = 40 (k_rg=43)",
+        "params": {
+          "k_pval": 40,
+          "k_rg": 43
+        },
+        "dev_avg": 76.58,
+        "ditto": 83.74,
+        "wan22": 71.39,
+        "suite3_min": 71.39,
+        "suite3_avg": 77.24,
+        "source_max_fpr": 5.0,
+        "source_mean_fpr": 1.79,
+        "group_max_fpr": 3.16,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.16,
+          "B2_Wild_Scene_Face": 2.96,
+          "B3_Studio_Portrait_Med": 0.88,
+          "B4_Portrait_TightCrop": 0.0,
+          "B5_Multilingual_Humo": 3.0,
+          "Worst_Stratum_FPR": 3.16
+        },
+        "heldout_gen4_mean_auroc": 75.66,
+        "heldout_gen4_mean_tpr": 22.0,
+        "heldout_max6_fpr": 5.0,
+        "heldout_pooled_fpr": 1.81,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 69.92,
+            "fpr": 5.0,
+            "tpr": 10.0
+          },
+          "Hallo3_100": {
+            "auroc": 49.96,
+            "fpr": 2.0,
+            "tpr": 0.0
+          },
+          "THB_600": {
+            "auroc": 87.95,
+            "fpr": 2.33,
+            "tpr": 33.67
+          },
+          "NativeAV_300": {
+            "auroc": 74.87,
+            "fpr": 3.33,
+            "tpr": 18.67
+          },
+          "OpenT2AV_600": {
+            "auroc": 69.91,
+            "fpr": 1.67,
+            "tpr": 25.67
+          },
+          "DFDC_600": {
+            "auroc": 51.74,
+            "fpr": 0.0,
+            "tpr": 0.0
+          }
+        }
+      },
+      {
+        "tag": "k = 60 (k_rg=63)",
+        "params": {
+          "k_pval": 60,
+          "k_rg": 63
+        },
+        "dev_avg": 76.42,
+        "ditto": 82.93,
+        "wan22": 71.25,
+        "suite3_min": 71.25,
+        "suite3_avg": 76.87,
+        "source_max_fpr": 5.0,
+        "source_mean_fpr": 1.79,
+        "group_max_fpr": 3.5,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.16,
+          "B2_Wild_Scene_Face": 3.45,
+          "B3_Studio_Portrait_Med": 0.59,
+          "B4_Portrait_TightCrop": 0.0,
+          "B5_Multilingual_Humo": 3.5,
+          "Worst_Stratum_FPR": 3.5
+        },
+        "heldout_gen4_mean_auroc": 75.01,
+        "heldout_gen4_mean_tpr": 22.17,
+        "heldout_max6_fpr": 5.0,
+        "heldout_pooled_fpr": 2.24,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 68.83,
+            "fpr": 5.0,
+            "tpr": 10.0
+          },
+          "Hallo3_100": {
+            "auroc": 50.72,
+            "fpr": 2.0,
+            "tpr": 0.0
+          },
+          "THB_600": {
+            "auroc": 87.31,
+            "fpr": 3.0,
+            "tpr": 35.0
+          },
+          "NativeAV_300": {
+            "auroc": 74.56,
+            "fpr": 2.67,
+            "tpr": 18.0
+          },
+          "OpenT2AV_600": {
+            "auroc": 69.35,
+            "fpr": 3.0,
+            "tpr": 25.67
+          },
+          "DFDC_600": {
+            "auroc": 51.74,
+            "fpr": 0.0,
+            "tpr": 0.0
+          }
+        }
+      },
+      {
+        "tag": "k = 100 (k_rg=103)",
+        "params": {
+          "k_pval": 100,
+          "k_rg": 103
+        },
+        "dev_avg": 76.03,
+        "ditto": 83.22,
+        "wan22": 71.11,
+        "suite3_min": 71.11,
+        "suite3_avg": 76.79,
+        "source_max_fpr": 5.0,
+        "source_mean_fpr": 2.09,
+        "group_max_fpr": 5.0,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.01,
+          "B2_Wild_Scene_Face": 4.43,
+          "B3_Studio_Portrait_Med": 0.59,
+          "B4_Portrait_TightCrop": 0.42,
+          "B5_Multilingual_Humo": 5.0,
+          "Worst_Stratum_FPR": 5.0
+        },
+        "heldout_gen4_mean_auroc": 73.98,
+        "heldout_gen4_mean_tpr": 24.42,
+        "heldout_max6_fpr": 6.67,
+        "heldout_pooled_fpr": 2.59,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 68.03,
+            "fpr": 6.67,
+            "tpr": 10.0
+          },
+          "Hallo3_100": {
+            "auroc": 50.04,
+            "fpr": 2.0,
+            "tpr": 0.0
+          },
+          "THB_600": {
+            "auroc": 86.32,
+            "fpr": 3.0,
+            "tpr": 42.67
+          },
+          "NativeAV_300": {
+            "auroc": 73.37,
+            "fpr": 4.67,
+            "tpr": 18.67
+          },
+          "OpenT2AV_600": {
+            "auroc": 68.22,
+            "fpr": 3.0,
+            "tpr": 26.33
+          },
+          "DFDC_600": {
+            "auroc": 51.87,
+            "fpr": 0.0,
+            "tpr": 0.0
+          }
+        }
+      }
+    ],
+    "k_pval_only": [
+      {
+        "tag": "k_pval = 10 (k_rg=28)",
+        "params": {
+          "k_pval": 10,
+          "k_rg": 28
+        },
+        "dev_avg": 76.5,
+        "ditto": 83.83,
+        "wan22": 74.86,
+        "suite3_min": 74.86,
+        "suite3_avg": 78.4,
+        "source_max_fpr": 4.75,
+        "source_mean_fpr": 1.65,
+        "group_max_fpr": 3.01,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.01,
+          "B2_Wild_Scene_Face": 1.97,
+          "B3_Studio_Portrait_Med": 0.74,
+          "B4_Portrait_TightCrop": 0.0,
+          "B5_Multilingual_Humo": 3.0,
+          "Worst_Stratum_FPR": 3.01
+        },
+        "heldout_gen4_mean_auroc": 76.36,
+        "heldout_gen4_mean_tpr": 21.92,
+        "heldout_max6_fpr": 3.33,
+        "heldout_pooled_fpr": 1.21,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 69.94,
+            "fpr": 3.33,
+            "tpr": 10.0
+          },
+          "Hallo3_100": {
+            "auroc": 49.76,
+            "fpr": 0.0,
+            "tpr": 0.0
+          },
+          "THB_600": {
+            "auroc": 88.74,
+            "fpr": 2.0,
+            "tpr": 34.67
+          },
+          "NativeAV_300": {
+            "auroc": 76.38,
+            "fpr": 1.33,
+            "tpr": 18.0
+          },
+          "OpenT2AV_600": {
+            "auroc": 70.39,
+            "fpr": 1.33,
+            "tpr": 25.0
+          },
+          "DFDC_600": {
+            "auroc": 51.93,
+            "fpr": 0.0,
+            "tpr": 0.0
+          }
+        }
+      },
+      {
+        "tag": "k_pval = 15 (k_rg=28)",
+        "params": {
+          "k_pval": 15,
+          "k_rg": 28
+        },
+        "dev_avg": 76.51,
+        "ditto": 83.88,
+        "wan22": 75.28,
+        "suite3_min": 75.28,
+        "suite3_avg": 78.56,
+        "source_max_fpr": 4.75,
+        "source_mean_fpr": 1.71,
+        "group_max_fpr": 3.16,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.16,
+          "B2_Wild_Scene_Face": 2.46,
+          "B3_Studio_Portrait_Med": 0.74,
+          "B4_Portrait_TightCrop": 0.0,
+          "B5_Multilingual_Humo": 3.0,
+          "Worst_Stratum_FPR": 3.16
+        },
+        "heldout_gen4_mean_auroc": 76.22,
+        "heldout_gen4_mean_tpr": 22.16,
+        "heldout_max6_fpr": 3.33,
+        "heldout_pooled_fpr": 1.38,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 69.97,
+            "fpr": 3.33,
+            "tpr": 10.0
+          },
+          "Hallo3_100": {
+            "auroc": 49.52,
+            "fpr": 0.0,
+            "tpr": 0.0
+          },
+          "THB_600": {
+            "auroc": 88.73,
+            "fpr": 2.0,
+            "tpr": 35.33
+          },
+          "NativeAV_300": {
+            "auroc": 75.97,
+            "fpr": 1.33,
+            "tpr": 18.0
+          },
+          "OpenT2AV_600": {
+            "auroc": 70.23,
+            "fpr": 2.0,
+            "tpr": 25.33
+          },
+          "DFDC_600": {
+            "auroc": 51.91,
+            "fpr": 0.0,
+            "tpr": 0.0
+          }
+        }
+      },
+      {
+        "tag": "k_pval = 25 (k_rg=28)",
+        "params": {
+          "k_pval": 25,
+          "k_rg": 28
+        },
+        "dev_avg": 76.59,
+        "ditto": 84.52,
+        "wan22": 73.33,
+        "suite3_min": 73.33,
+        "suite3_avg": 78.15,
+        "source_max_fpr": 5.0,
+        "source_mean_fpr": 1.81,
+        "group_max_fpr": 3.5,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.16,
+          "B2_Wild_Scene_Face": 2.96,
+          "B3_Studio_Portrait_Med": 0.74,
+          "B4_Portrait_TightCrop": 0.0,
+          "B5_Multilingual_Humo": 3.5,
+          "Worst_Stratum_FPR": 3.5
+        },
+        "heldout_gen4_mean_auroc": 75.86,
+        "heldout_gen4_mean_tpr": 22.25,
+        "heldout_max6_fpr": 3.33,
+        "heldout_pooled_fpr": 1.64,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 69.69,
+            "fpr": 3.33,
+            "tpr": 10.0
+          },
+          "Hallo3_100": {
+            "auroc": 49.72,
+            "fpr": 2.0,
+            "tpr": 0.0
+          },
+          "THB_600": {
+            "auroc": 88.29,
+            "fpr": 2.0,
+            "tpr": 35.0
+          },
+          "NativeAV_300": {
+            "auroc": 75.43,
+            "fpr": 2.67,
+            "tpr": 18.67
+          },
+          "OpenT2AV_600": {
+            "auroc": 70.03,
+            "fpr": 2.0,
+            "tpr": 25.33
+          },
+          "DFDC_600": {
+            "auroc": 51.93,
+            "fpr": 0.0,
+            "tpr": 0.0
+          }
+        }
+      },
+      {
+        "tag": "k_pval = 40 (k_rg=28)",
+        "params": {
+          "k_pval": 40,
+          "k_rg": 28
+        },
+        "dev_avg": 76.66,
+        "ditto": 83.88,
+        "wan22": 72.78,
+        "suite3_min": 72.78,
+        "suite3_avg": 77.77,
+        "source_max_fpr": 5.0,
+        "source_mean_fpr": 1.74,
+        "group_max_fpr": 3.16,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.16,
+          "B2_Wild_Scene_Face": 2.96,
+          "B3_Studio_Portrait_Med": 0.74,
+          "B4_Portrait_TightCrop": 0.0,
+          "B5_Multilingual_Humo": 3.0,
+          "Worst_Stratum_FPR": 3.16
+        },
+        "heldout_gen4_mean_auroc": 75.61,
+        "heldout_gen4_mean_tpr": 22.09,
+        "heldout_max6_fpr": 5.0,
+        "heldout_pooled_fpr": 2.07,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 69.61,
+            "fpr": 5.0,
+            "tpr": 10.0
+          },
+          "Hallo3_100": {
+            "auroc": 49.92,
+            "fpr": 2.0,
+            "tpr": 0.0
+          },
+          "THB_600": {
+            "auroc": 87.78,
+            "fpr": 3.0,
+            "tpr": 34.0
+          },
+          "NativeAV_300": {
+            "auroc": 75.0,
+            "fpr": 4.0,
+            "tpr": 18.67
+          },
+          "OpenT2AV_600": {
+            "auroc": 70.07,
+            "fpr": 1.67,
+            "tpr": 25.67
+          },
+          "DFDC_600": {
+            "auroc": 51.8,
+            "fpr": 0.0,
+            "tpr": 0.0
+          }
+        }
+      },
+      {
+        "tag": "k_pval = 60 (k_rg=28)",
+        "params": {
+          "k_pval": 60,
+          "k_rg": 28
+        },
+        "dev_avg": 76.65,
+        "ditto": 83.62,
+        "wan22": 72.64,
+        "suite3_min": 72.64,
+        "suite3_avg": 77.64,
+        "source_max_fpr": 5.0,
+        "source_mean_fpr": 1.7,
+        "group_max_fpr": 3.45,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.16,
+          "B2_Wild_Scene_Face": 3.45,
+          "B3_Studio_Portrait_Med": 0.74,
+          "B4_Portrait_TightCrop": 0.0,
+          "B5_Multilingual_Humo": 2.5,
+          "Worst_Stratum_FPR": 3.45
+        },
+        "heldout_gen4_mean_auroc": 75.27,
+        "heldout_gen4_mean_tpr": 23.34,
+        "heldout_max6_fpr": 5.0,
+        "heldout_pooled_fpr": 2.5,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 69.36,
+            "fpr": 5.0,
+            "tpr": 11.67
+          },
+          "Hallo3_100": {
+            "auroc": 49.4,
+            "fpr": 2.0,
+            "tpr": 0.0
+          },
+          "THB_600": {
+            "auroc": 87.93,
+            "fpr": 3.0,
+            "tpr": 37.67
+          },
+          "NativeAV_300": {
+            "auroc": 74.12,
+            "fpr": 4.67,
+            "tpr": 18.0
+          },
+          "OpenT2AV_600": {
+            "auroc": 69.66,
+            "fpr": 3.0,
+            "tpr": 26.0
+          },
+          "DFDC_600": {
+            "auroc": 51.62,
+            "fpr": 0.0,
+            "tpr": 0.0
+          }
+        }
+      },
+      {
+        "tag": "k_pval = 100 (k_rg=28)",
+        "params": {
+          "k_pval": 100,
+          "k_rg": 28
+        },
+        "dev_avg": 76.53,
+        "ditto": 83.91,
+        "wan22": 72.08,
+        "suite3_min": 72.08,
+        "suite3_avg": 77.51,
+        "source_max_fpr": 5.0,
+        "source_mean_fpr": 2.12,
+        "group_max_fpr": 4.43,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.16,
+          "B2_Wild_Scene_Face": 4.43,
+          "B3_Studio_Portrait_Med": 1.03,
+          "B4_Portrait_TightCrop": 0.42,
+          "B5_Multilingual_Humo": 4.0,
+          "Worst_Stratum_FPR": 4.43
+        },
+        "heldout_gen4_mean_auroc": 75.09,
+        "heldout_gen4_mean_tpr": 26.59,
+        "heldout_max6_fpr": 5.0,
+        "heldout_pooled_fpr": 2.5,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 69.89,
+            "fpr": 5.0,
+            "tpr": 11.67
+          },
+          "Hallo3_100": {
+            "auroc": 49.28,
+            "fpr": 2.0,
+            "tpr": 0.0
+          },
+          "THB_600": {
+            "auroc": 88.19,
+            "fpr": 2.67,
+            "tpr": 48.67
+          },
+          "NativeAV_300": {
+            "auroc": 73.19,
+            "fpr": 4.67,
+            "tpr": 19.33
+          },
+          "OpenT2AV_600": {
+            "auroc": 69.1,
+            "fpr": 3.33,
+            "tpr": 26.67
+          },
+          "DFDC_600": {
+            "auroc": 51.58,
+            "fpr": 0.0,
+            "tpr": 0.33
+          }
+        }
+      }
+    ],
+    "bandwidth_h": [
+      {
+        "tag": "h_min = 0.15",
+        "params": {
+          "face_bw": 0.15
+        },
+        "dev_avg": 76.45,
+        "ditto": 83.83,
+        "wan22": 71.67,
+        "suite3_min": 71.67,
+        "suite3_avg": 77.32,
+        "source_max_fpr": 4.75,
+        "source_mean_fpr": 1.75,
+        "group_max_fpr": 3.16,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.16,
+          "B2_Wild_Scene_Face": 1.97,
+          "B3_Studio_Portrait_Med": 0.59,
+          "B4_Portrait_TightCrop": 0.83,
+          "B5_Multilingual_Humo": 3.0,
+          "Worst_Stratum_FPR": 3.16
+        },
+        "heldout_gen4_mean_auroc": 76.11,
+        "heldout_gen4_mean_tpr": 20.59,
+        "heldout_max6_fpr": 2.67,
+        "heldout_pooled_fpr": 1.72,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 70.44,
+            "fpr": 1.67,
+            "tpr": 10.0
+          },
+          "Hallo3_100": {
+            "auroc": 48.96,
+            "fpr": 2.0,
+            "tpr": 2.0
+          },
+          "THB_600": {
+            "auroc": 88.16,
+            "fpr": 2.33,
+            "tpr": 29.0
+          },
+          "NativeAV_300": {
+            "auroc": 75.61,
+            "fpr": 2.67,
+            "tpr": 18.67
+          },
+          "OpenT2AV_600": {
+            "auroc": 70.23,
+            "fpr": 2.33,
+            "tpr": 24.67
+          },
+          "DFDC_600": {
+            "auroc": 51.81,
+            "fpr": 0.0,
+            "tpr": 0.0
+          }
+        }
+      },
+      {
+        "tag": "h_min = 0.25",
+        "params": {
+          "face_bw": 0.25
+        },
+        "dev_avg": 76.52,
+        "ditto": 84.06,
+        "wan22": 70.42,
+        "suite3_min": 70.42,
+        "suite3_avg": 77.0,
+        "source_max_fpr": 4.75,
+        "source_mean_fpr": 1.75,
+        "group_max_fpr": 3.16,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.16,
+          "B2_Wild_Scene_Face": 1.97,
+          "B3_Studio_Portrait_Med": 0.59,
+          "B4_Portrait_TightCrop": 0.83,
+          "B5_Multilingual_Humo": 3.0,
+          "Worst_Stratum_FPR": 3.16
+        },
+        "heldout_gen4_mean_auroc": 76.12,
+        "heldout_gen4_mean_tpr": 20.5,
+        "heldout_max6_fpr": 2.67,
+        "heldout_pooled_fpr": 1.72,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 70.36,
+            "fpr": 1.67,
+            "tpr": 10.0
+          },
+          "Hallo3_100": {
+            "auroc": 48.64,
+            "fpr": 2.0,
+            "tpr": 2.0
+          },
+          "THB_600": {
+            "auroc": 88.21,
+            "fpr": 2.67,
+            "tpr": 28.67
+          },
+          "NativeAV_300": {
+            "auroc": 75.82,
+            "fpr": 2.67,
+            "tpr": 18.67
+          },
+          "OpenT2AV_600": {
+            "auroc": 70.08,
+            "fpr": 2.0,
+            "tpr": 24.67
+          },
+          "DFDC_600": {
+            "auroc": 51.8,
+            "fpr": 0.0,
+            "tpr": 0.0
+          }
+        }
+      },
+      {
+        "tag": "h_min = 0.35",
+        "params": {
+          "face_bw": 0.35
+        },
+        "dev_avg": 76.59,
+        "ditto": 84.52,
+        "wan22": 73.33,
+        "suite3_min": 73.33,
+        "suite3_avg": 78.15,
+        "source_max_fpr": 5.0,
+        "source_mean_fpr": 1.81,
+        "group_max_fpr": 3.5,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.16,
+          "B2_Wild_Scene_Face": 2.96,
+          "B3_Studio_Portrait_Med": 0.74,
+          "B4_Portrait_TightCrop": 0.0,
+          "B5_Multilingual_Humo": 3.5,
+          "Worst_Stratum_FPR": 3.5
+        },
+        "heldout_gen4_mean_auroc": 75.86,
+        "heldout_gen4_mean_tpr": 22.25,
+        "heldout_max6_fpr": 3.33,
+        "heldout_pooled_fpr": 1.64,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 69.69,
+            "fpr": 3.33,
+            "tpr": 10.0
+          },
+          "Hallo3_100": {
+            "auroc": 49.72,
+            "fpr": 2.0,
+            "tpr": 0.0
+          },
+          "THB_600": {
+            "auroc": 88.29,
+            "fpr": 2.0,
+            "tpr": 35.0
+          },
+          "NativeAV_300": {
+            "auroc": 75.43,
+            "fpr": 2.67,
+            "tpr": 18.67
+          },
+          "OpenT2AV_600": {
+            "auroc": 70.03,
+            "fpr": 2.0,
+            "tpr": 25.33
+          },
+          "DFDC_600": {
+            "auroc": 51.93,
+            "fpr": 0.0,
+            "tpr": 0.0
+          }
+        }
+      },
+      {
+        "tag": "h_min = 0.50",
+        "params": {
+          "face_bw": 0.5
+        },
+        "dev_avg": 76.56,
+        "ditto": 83.45,
+        "wan22": 71.11,
+        "suite3_min": 71.11,
+        "suite3_avg": 77.04,
+        "source_max_fpr": 5.0,
+        "source_mean_fpr": 2.0,
+        "group_max_fpr": 4.5,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.16,
+          "B2_Wild_Scene_Face": 3.45,
+          "B3_Studio_Portrait_Med": 0.59,
+          "B4_Portrait_TightCrop": 0.42,
+          "B5_Multilingual_Humo": 4.5,
+          "Worst_Stratum_FPR": 4.5
+        },
+        "heldout_gen4_mean_auroc": 74.83,
+        "heldout_gen4_mean_tpr": 21.92,
+        "heldout_max6_fpr": 5.0,
+        "heldout_pooled_fpr": 1.72,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 69.47,
+            "fpr": 5.0,
+            "tpr": 10.0
+          },
+          "Hallo3_100": {
+            "auroc": 50.4,
+            "fpr": 2.0,
+            "tpr": 0.0
+          },
+          "THB_600": {
+            "auroc": 86.36,
+            "fpr": 1.33,
+            "tpr": 33.67
+          },
+          "NativeAV_300": {
+            "auroc": 74.2,
+            "fpr": 3.33,
+            "tpr": 18.67
+          },
+          "OpenT2AV_600": {
+            "auroc": 69.28,
+            "fpr": 2.33,
+            "tpr": 25.33
+          },
+          "DFDC_600": {
+            "auroc": 51.53,
+            "fpr": 0.0,
+            "tpr": 0.0
+          }
+        }
+      },
+      {
+        "tag": "h_min = 0.75",
+        "params": {
+          "face_bw": 0.75
+        },
+        "dev_avg": 76.22,
+        "ditto": 82.93,
+        "wan22": 71.25,
+        "suite3_min": 71.25,
+        "suite3_avg": 76.8,
+        "source_max_fpr": 5.0,
+        "source_mean_fpr": 2.26,
+        "group_max_fpr": 5.0,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.16,
+          "B2_Wild_Scene_Face": 3.45,
+          "B3_Studio_Portrait_Med": 1.18,
+          "B4_Portrait_TightCrop": 0.42,
+          "B5_Multilingual_Humo": 5.0,
+          "Worst_Stratum_FPR": 5.0
+        },
+        "heldout_gen4_mean_auroc": 72.84,
+        "heldout_gen4_mean_tpr": 22.41,
+        "heldout_max6_fpr": 6.67,
+        "heldout_pooled_fpr": 2.84,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 67.86,
+            "fpr": 6.67,
+            "tpr": 10.0
+          },
+          "Hallo3_100": {
+            "auroc": 49.6,
+            "fpr": 2.0,
+            "tpr": 0.0
+          },
+          "THB_600": {
+            "auroc": 83.99,
+            "fpr": 2.67,
+            "tpr": 34.33
+          },
+          "NativeAV_300": {
+            "auroc": 72.14,
+            "fpr": 4.67,
+            "tpr": 19.33
+          },
+          "OpenT2AV_600": {
+            "auroc": 67.37,
+            "fpr": 4.33,
+            "tpr": 26.0
+          },
+          "DFDC_600": {
+            "auroc": 51.54,
+            "fpr": 0.0,
+            "tpr": 0.33
+          }
+        }
+      }
+    ],
+    "lambda_ctx": [
+      {
+        "tag": "lambda_ctx = 0.00",
+        "params": {
+          "lam_ctx": 0.0
+        },
+        "dev_avg": 72.95,
+        "ditto": 84.32,
+        "wan22": 70.42,
+        "suite3_min": 70.42,
+        "suite3_avg": 75.9,
+        "source_max_fpr": 6.0,
+        "source_mean_fpr": 1.9,
+        "group_max_fpr": 9.85,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.16,
+          "B2_Wild_Scene_Face": 9.85,
+          "B3_Studio_Portrait_Med": 0.59,
+          "B4_Portrait_TightCrop": 0.0,
+          "B5_Multilingual_Humo": 0.5,
+          "Worst_Stratum_FPR": 9.85
+        },
+        "heldout_gen4_mean_auroc": 79.72,
+        "heldout_gen4_mean_tpr": 22.5,
+        "heldout_max6_fpr": 3.33,
+        "heldout_pooled_fpr": 1.47,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 66.39,
+            "fpr": 0.0,
+            "tpr": 11.67
+          },
+          "Hallo3_100": {
+            "auroc": 48.84,
+            "fpr": 0.0,
+            "tpr": 0.0
+          },
+          "THB_600": {
+            "auroc": 95.39,
+            "fpr": 0.67,
+            "tpr": 28.33
+          },
+          "NativeAV_300": {
+            "auroc": 80.6,
+            "fpr": 3.33,
+            "tpr": 20.67
+          },
+          "OpenT2AV_600": {
+            "auroc": 76.48,
+            "fpr": 3.33,
+            "tpr": 29.33
+          },
+          "DFDC_600": {
+            "auroc": 52.58,
+            "fpr": 0.0,
+            "tpr": 0.0
+          }
+        }
+      },
+      {
+        "tag": "lambda_ctx = 0.25",
+        "params": {
+          "lam_ctx": 0.25
+        },
+        "dev_avg": 76.01,
+        "ditto": 85.7,
+        "wan22": 76.8,
+        "suite3_min": 76.01,
+        "suite3_avg": 79.5,
+        "source_max_fpr": 5.0,
+        "source_mean_fpr": 2.1,
+        "group_max_fpr": 3.5,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.16,
+          "B2_Wild_Scene_Face": 2.96,
+          "B3_Studio_Portrait_Med": 1.03,
+          "B4_Portrait_TightCrop": 0.42,
+          "B5_Multilingual_Humo": 3.5,
+          "Worst_Stratum_FPR": 3.5
+        },
+        "heldout_gen4_mean_auroc": 75.84,
+        "heldout_gen4_mean_tpr": 24.08,
+        "heldout_max6_fpr": 4.67,
+        "heldout_pooled_fpr": 1.9,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 68.86,
+            "fpr": 1.67,
+            "tpr": 10.0
+          },
+          "Hallo3_100": {
+            "auroc": 48.04,
+            "fpr": 0.0,
+            "tpr": 0.0
+          },
+          "THB_600": {
+            "auroc": 91.51,
+            "fpr": 1.67,
+            "tpr": 41.0
+          },
+          "NativeAV_300": {
+            "auroc": 74.03,
+            "fpr": 4.67,
+            "tpr": 19.33
+          },
+          "OpenT2AV_600": {
+            "auroc": 68.97,
+            "fpr": 3.0,
+            "tpr": 26.0
+          },
+          "DFDC_600": {
+            "auroc": 52.11,
+            "fpr": 0.0,
+            "tpr": 0.67
+          }
+        }
+      },
+      {
+        "tag": "lambda_ctx = 0.50",
+        "params": {
+          "lam_ctx": 0.5
+        },
+        "dev_avg": 76.59,
+        "ditto": 85.16,
+        "wan22": 75.14,
+        "suite3_min": 75.14,
+        "suite3_avg": 78.96,
+        "source_max_fpr": 5.0,
+        "source_mean_fpr": 2.11,
+        "group_max_fpr": 3.94,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.16,
+          "B2_Wild_Scene_Face": 3.94,
+          "B3_Studio_Portrait_Med": 0.88,
+          "B4_Portrait_TightCrop": 0.42,
+          "B5_Multilingual_Humo": 3.5,
+          "Worst_Stratum_FPR": 3.94
+        },
+        "heldout_gen4_mean_auroc": 75.92,
+        "heldout_gen4_mean_tpr": 25.0,
+        "heldout_max6_fpr": 3.33,
+        "heldout_pooled_fpr": 1.38,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 69.47,
+            "fpr": 3.33,
+            "tpr": 10.0
+          },
+          "Hallo3_100": {
+            "auroc": 48.92,
+            "fpr": 0.0,
+            "tpr": 0.0
+          },
+          "THB_600": {
+            "auroc": 89.97,
+            "fpr": 1.67,
+            "tpr": 45.0
+          },
+          "NativeAV_300": {
+            "auroc": 74.41,
+            "fpr": 2.0,
+            "tpr": 19.33
+          },
+          "OpenT2AV_600": {
+            "auroc": 69.83,
+            "fpr": 2.0,
+            "tpr": 25.67
+          },
+          "DFDC_600": {
+            "auroc": 51.63,
+            "fpr": 0.0,
+            "tpr": 0.0
+          }
+        }
+      },
+      {
+        "tag": "lambda_ctx = 1.00",
+        "params": {
+          "lam_ctx": 1.0
+        },
+        "dev_avg": 76.59,
+        "ditto": 84.52,
+        "wan22": 73.33,
+        "suite3_min": 73.33,
+        "suite3_avg": 78.15,
+        "source_max_fpr": 5.0,
+        "source_mean_fpr": 1.81,
+        "group_max_fpr": 3.5,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.16,
+          "B2_Wild_Scene_Face": 2.96,
+          "B3_Studio_Portrait_Med": 0.74,
+          "B4_Portrait_TightCrop": 0.0,
+          "B5_Multilingual_Humo": 3.5,
+          "Worst_Stratum_FPR": 3.5
+        },
+        "heldout_gen4_mean_auroc": 75.86,
+        "heldout_gen4_mean_tpr": 22.25,
+        "heldout_max6_fpr": 3.33,
+        "heldout_pooled_fpr": 1.64,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 69.69,
+            "fpr": 3.33,
+            "tpr": 10.0
+          },
+          "Hallo3_100": {
+            "auroc": 49.72,
+            "fpr": 2.0,
+            "tpr": 0.0
+          },
+          "THB_600": {
+            "auroc": 88.29,
+            "fpr": 2.0,
+            "tpr": 35.0
+          },
+          "NativeAV_300": {
+            "auroc": 75.43,
+            "fpr": 2.67,
+            "tpr": 18.67
+          },
+          "OpenT2AV_600": {
+            "auroc": 70.03,
+            "fpr": 2.0,
+            "tpr": 25.33
+          },
+          "DFDC_600": {
+            "auroc": 51.93,
+            "fpr": 0.0,
+            "tpr": 0.0
+          }
+        }
+      },
+      {
+        "tag": "lambda_ctx = 1.50",
+        "params": {
+          "lam_ctx": 1.5
+        },
+        "dev_avg": 76.54,
+        "ditto": 83.16,
+        "wan22": 71.39,
+        "suite3_min": 71.39,
+        "suite3_avg": 77.03,
+        "source_max_fpr": 4.5,
+        "source_mean_fpr": 1.56,
+        "group_max_fpr": 3.01,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.01,
+          "B2_Wild_Scene_Face": 1.48,
+          "B3_Studio_Portrait_Med": 0.44,
+          "B4_Portrait_TightCrop": 0.83,
+          "B5_Multilingual_Humo": 2.5,
+          "Worst_Stratum_FPR": 3.01
+        },
+        "heldout_gen4_mean_auroc": 75.42,
+        "heldout_gen4_mean_tpr": 21.25,
+        "heldout_max6_fpr": 3.67,
+        "heldout_pooled_fpr": 2.07,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 69.31,
+            "fpr": 3.33,
+            "tpr": 10.0
+          },
+          "Hallo3_100": {
+            "auroc": 49.24,
+            "fpr": 2.0,
+            "tpr": 2.0
+          },
+          "THB_600": {
+            "auroc": 86.9,
+            "fpr": 3.67,
+            "tpr": 32.0
+          },
+          "NativeAV_300": {
+            "auroc": 75.35,
+            "fpr": 2.67,
+            "tpr": 18.0
+          },
+          "OpenT2AV_600": {
+            "auroc": 70.13,
+            "fpr": 2.0,
+            "tpr": 25.0
+          },
+          "DFDC_600": {
+            "auroc": 51.84,
+            "fpr": 0.0,
+            "tpr": 0.0
+          }
+        }
+      },
+      {
+        "tag": "lambda_ctx = 2.00",
+        "params": {
+          "lam_ctx": 2.0
+        },
+        "dev_avg": 76.23,
+        "ditto": 82.12,
+        "wan22": 70.28,
+        "suite3_min": 70.28,
+        "suite3_avg": 76.21,
+        "source_max_fpr": 4.75,
+        "source_mean_fpr": 1.77,
+        "group_max_fpr": 3.01,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.01,
+          "B2_Wild_Scene_Face": 1.97,
+          "B3_Studio_Portrait_Med": 0.59,
+          "B4_Portrait_TightCrop": 1.67,
+          "B5_Multilingual_Humo": 2.5,
+          "Worst_Stratum_FPR": 3.01
+        },
+        "heldout_gen4_mean_auroc": 74.61,
+        "heldout_gen4_mean_tpr": 21.17,
+        "heldout_max6_fpr": 3.33,
+        "heldout_pooled_fpr": 2.07,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 69.08,
+            "fpr": 3.33,
+            "tpr": 10.0
+          },
+          "Hallo3_100": {
+            "auroc": 49.44,
+            "fpr": 2.0,
+            "tpr": 2.0
+          },
+          "THB_600": {
+            "auroc": 85.08,
+            "fpr": 2.67,
+            "tpr": 31.67
+          },
+          "NativeAV_300": {
+            "auroc": 74.7,
+            "fpr": 3.33,
+            "tpr": 18.0
+          },
+          "OpenT2AV_600": {
+            "auroc": 69.56,
+            "fpr": 2.67,
+            "tpr": 25.0
+          },
+          "DFDC_600": {
+            "auroc": 51.96,
+            "fpr": 0.0,
+            "tpr": 0.0
+          }
+        }
+      }
+    ],
+    "gate_mode": [
+      {
+        "tag": "Gate: No Gate (Open-Only, g=0)",
+        "params": {
+          "gate_mode": "open_only"
+        },
+        "dev_avg": 66.89,
+        "ditto": 54.91,
+        "wan22": 55.63,
+        "suite3_min": 54.91,
+        "suite3_avg": 59.14,
+        "source_max_fpr": 4.5,
+        "source_mean_fpr": 0.86,
+        "group_max_fpr": 3.01,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.01,
+          "B2_Wild_Scene_Face": 0.49,
+          "B3_Studio_Portrait_Med": 0.15,
+          "B4_Portrait_TightCrop": 0.42,
+          "B5_Multilingual_Humo": 0.0,
+          "Worst_Stratum_FPR": 3.01
+        },
+        "heldout_gen4_mean_auroc": 79.9,
+        "heldout_gen4_mean_tpr": 12.83,
+        "heldout_max6_fpr": 0.33,
+        "heldout_pooled_fpr": 0.09,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 68.54,
+            "fpr": 0.0,
+            "tpr": 8.33
+          },
+          "Hallo3_100": {
+            "auroc": 50.88,
+            "fpr": 0.0,
+            "tpr": 0.0
+          },
+          "THB_600": {
+            "auroc": 75.12,
+            "fpr": 0.0,
+            "tpr": 0.0
+          },
+          "NativeAV_300": {
+            "auroc": 89.29,
+            "fpr": 0.0,
+            "tpr": 18.0
+          },
+          "OpenT2AV_600": {
+            "auroc": 86.66,
+            "fpr": 0.33,
+            "tpr": 25.0
+          },
+          "DFDC_600": {
+            "auroc": 50.43,
+            "fpr": 0.0,
+            "tpr": 0.0
+          }
+        }
+      },
+      {
+        "tag": "Gate: Equal 50/50 Mix (g=0.5)",
+        "params": {
+          "gate_mode": "equal_half"
+        },
+        "dev_avg": 70.11,
+        "ditto": 80.64,
+        "wan22": 68.2,
+        "suite3_min": 68.2,
+        "suite3_avg": 72.98,
+        "source_max_fpr": 13.0,
+        "source_mean_fpr": 2.56,
+        "group_max_fpr": 9.61,
+        "group_fprs": {
+          "B1_Open_Faceless": 9.61,
+          "B2_Wild_Scene_Face": 0.49,
+          "B3_Studio_Portrait_Med": 0.15,
+          "B4_Portrait_TightCrop": 0.42,
+          "B5_Multilingual_Humo": 1.0,
+          "Worst_Stratum_FPR": 9.61
+        },
+        "heldout_gen4_mean_auroc": 83.31,
+        "heldout_gen4_mean_tpr": 28.58,
+        "heldout_max6_fpr": 6.0,
+        "heldout_pooled_fpr": 1.03,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 72.86,
+            "fpr": 0.0,
+            "tpr": 25.0
+          },
+          "Hallo3_100": {
+            "auroc": 50.44,
+            "fpr": 0.0,
+            "tpr": 0.0
+          },
+          "THB_600": {
+            "auroc": 88.15,
+            "fpr": 0.0,
+            "tpr": 0.33
+          },
+          "NativeAV_300": {
+            "auroc": 88.04,
+            "fpr": 6.0,
+            "tpr": 54.0
+          },
+          "OpenT2AV_600": {
+            "auroc": 84.18,
+            "fpr": 1.0,
+            "tpr": 35.0
+          },
+          "DFDC_600": {
+            "auroc": 52.17,
+            "fpr": 0.0,
+            "tpr": 0.0
+          }
+        }
+      },
+      {
+        "tag": "Gate: Raw Presence (I_face)",
+        "params": {
+          "gate_mode": "raw_has_face"
+        },
+        "dev_avg": 74.09,
+        "ditto": 81.66,
+        "wan22": 65.28,
+        "suite3_min": 65.28,
+        "suite3_avg": 73.68,
+        "source_max_fpr": 8.5,
+        "source_mean_fpr": 3.2,
+        "group_max_fpr": 8.5,
+        "group_fprs": {
+          "B1_Open_Faceless": 2.15,
+          "B2_Wild_Scene_Face": 4.93,
+          "B3_Studio_Portrait_Med": 2.06,
+          "B4_Portrait_TightCrop": 0.83,
+          "B5_Multilingual_Humo": 8.5,
+          "Worst_Stratum_FPR": 8.5
+        },
+        "heldout_gen4_mean_auroc": 67.09,
+        "heldout_gen4_mean_tpr": 21.83,
+        "heldout_max6_fpr": 12.0,
+        "heldout_pooled_fpr": 4.57,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 65.06,
+            "fpr": 5.0,
+            "tpr": 10.0
+          },
+          "Hallo3_100": {
+            "auroc": 50.04,
+            "fpr": 2.0,
+            "tpr": 2.0
+          },
+          "THB_600": {
+            "auroc": 84.04,
+            "fpr": 6.0,
+            "tpr": 48.33
+          },
+          "NativeAV_300": {
+            "auroc": 58.84,
+            "fpr": 12.0,
+            "tpr": 10.67
+          },
+          "OpenT2AV_600": {
+            "auroc": 60.42,
+            "fpr": 3.67,
+            "tpr": 18.33
+          },
+          "DFDC_600": {
+            "auroc": 51.39,
+            "fpr": 0.67,
+            "tpr": 2.33
+          }
+        }
+      },
+      {
+        "tag": "Gate: Hard Binary (I{g>=0.5})",
+        "params": {
+          "gate_mode": "hard"
+        },
+        "dev_avg": 76.41,
+        "ditto": 84.55,
+        "wan22": 73.47,
+        "suite3_min": 73.47,
+        "suite3_avg": 78.14,
+        "source_max_fpr": 5.0,
+        "source_mean_fpr": 2.36,
+        "group_max_fpr": 5.91,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.01,
+          "B2_Wild_Scene_Face": 5.91,
+          "B3_Studio_Portrait_Med": 1.32,
+          "B4_Portrait_TightCrop": 0.0,
+          "B5_Multilingual_Humo": 5.0,
+          "Worst_Stratum_FPR": 5.91
+        },
+        "heldout_gen4_mean_auroc": 75.25,
+        "heldout_gen4_mean_tpr": 22.75,
+        "heldout_max6_fpr": 3.33,
+        "heldout_pooled_fpr": 2.24,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 68.71,
+            "fpr": 3.33,
+            "tpr": 10.0
+          },
+          "Hallo3_100": {
+            "auroc": 49.76,
+            "fpr": 2.0,
+            "tpr": 0.0
+          },
+          "THB_600": {
+            "auroc": 88.31,
+            "fpr": 2.33,
+            "tpr": 37.0
+          },
+          "NativeAV_300": {
+            "auroc": 74.95,
+            "fpr": 3.33,
+            "tpr": 18.0
+          },
+          "OpenT2AV_600": {
+            "auroc": 69.05,
+            "fpr": 2.67,
+            "tpr": 26.0
+          },
+          "DFDC_600": {
+            "auroc": 50.94,
+            "fpr": 1.0,
+            "tpr": 1.0
+          }
+        }
+      },
+      {
+        "tag": "Gate: Smooth Geometric (Ours)",
+        "params": {
+          "gate_mode": "smooth"
+        },
+        "dev_avg": 76.59,
+        "ditto": 84.52,
+        "wan22": 73.33,
+        "suite3_min": 73.33,
+        "suite3_avg": 78.15,
+        "source_max_fpr": 5.0,
+        "source_mean_fpr": 1.81,
+        "group_max_fpr": 3.5,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.16,
+          "B2_Wild_Scene_Face": 2.96,
+          "B3_Studio_Portrait_Med": 0.74,
+          "B4_Portrait_TightCrop": 0.0,
+          "B5_Multilingual_Humo": 3.5,
+          "Worst_Stratum_FPR": 3.5
+        },
+        "heldout_gen4_mean_auroc": 75.86,
+        "heldout_gen4_mean_tpr": 22.25,
+        "heldout_max6_fpr": 3.33,
+        "heldout_pooled_fpr": 1.64,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 69.69,
+            "fpr": 3.33,
+            "tpr": 10.0
+          },
+          "Hallo3_100": {
+            "auroc": 49.72,
+            "fpr": 2.0,
+            "tpr": 0.0
+          },
+          "THB_600": {
+            "auroc": 88.29,
+            "fpr": 2.0,
+            "tpr": 35.0
+          },
+          "NativeAV_300": {
+            "auroc": 75.43,
+            "fpr": 2.67,
+            "tpr": 18.67
+          },
+          "OpenT2AV_600": {
+            "auroc": 70.03,
+            "fpr": 2.0,
+            "tpr": 25.33
+          },
+          "DFDC_600": {
+            "auroc": 51.93,
+            "fpr": 0.0,
+            "tpr": 0.0
+          }
+        }
+      }
+    ],
+    "aggregation_and_mixing": [
+      {
+        "tag": "Agg: Arithmetic Mean",
+        "params": {
+          "agg_mode": "mean"
+        },
+        "dev_avg": 75.32,
+        "ditto": 86.2,
+        "wan22": 62.08,
+        "suite3_min": 62.08,
+        "suite3_avg": 74.53,
+        "source_max_fpr": 4.5,
+        "source_mean_fpr": 1.88,
+        "group_max_fpr": 4.5,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.01,
+          "B2_Wild_Scene_Face": 2.46,
+          "B3_Studio_Portrait_Med": 0.74,
+          "B4_Portrait_TightCrop": 0.0,
+          "B5_Multilingual_Humo": 4.5,
+          "Worst_Stratum_FPR": 4.5
+        },
+        "heldout_gen4_mean_auroc": 74.78,
+        "heldout_gen4_mean_tpr": 19.83,
+        "heldout_max6_fpr": 3.33,
+        "heldout_pooled_fpr": 1.55,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 69.03,
+            "fpr": 1.67,
+            "tpr": 13.33
+          },
+          "Hallo3_100": {
+            "auroc": 49.2,
+            "fpr": 2.0,
+            "tpr": 2.0
+          },
+          "THB_600": {
+            "auroc": 84.26,
+            "fpr": 1.67,
+            "tpr": 19.67
+          },
+          "NativeAV_300": {
+            "auroc": 76.34,
+            "fpr": 3.33,
+            "tpr": 23.33
+          },
+          "OpenT2AV_600": {
+            "auroc": 69.47,
+            "fpr": 2.0,
+            "tpr": 23.0
+          },
+          "DFDC_600": {
+            "auroc": 51.65,
+            "fpr": 0.0,
+            "tpr": 0.0
+          }
+        }
+      },
+      {
+        "tag": "Agg: Hard Maximum",
+        "params": {
+          "agg_mode": "max"
+        },
+        "dev_avg": 76.14,
+        "ditto": 79.51,
+        "wan22": 73.2,
+        "suite3_min": 73.2,
+        "suite3_avg": 76.28,
+        "source_max_fpr": 4.0,
+        "source_mean_fpr": 1.85,
+        "group_max_fpr": 4.0,
+        "group_fprs": {
+          "B1_Open_Faceless": 2.44,
+          "B2_Wild_Scene_Face": 1.97,
+          "B3_Studio_Portrait_Med": 0.59,
+          "B4_Portrait_TightCrop": 1.67,
+          "B5_Multilingual_Humo": 4.0,
+          "Worst_Stratum_FPR": 4.0
+        },
+        "heldout_gen4_mean_auroc": 75.17,
+        "heldout_gen4_mean_tpr": 24.5,
+        "heldout_max6_fpr": 3.0,
+        "heldout_pooled_fpr": 1.81,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 69.14,
+            "fpr": 1.67,
+            "tpr": 11.67
+          },
+          "Hallo3_100": {
+            "auroc": 51.44,
+            "fpr": 2.0,
+            "tpr": 2.0
+          },
+          "THB_600": {
+            "auroc": 89.1,
+            "fpr": 3.0,
+            "tpr": 48.0
+          },
+          "NativeAV_300": {
+            "auroc": 72.92,
+            "fpr": 2.67,
+            "tpr": 16.0
+          },
+          "OpenT2AV_600": {
+            "auroc": 69.5,
+            "fpr": 2.0,
+            "tpr": 22.33
+          },
+          "DFDC_600": {
+            "auroc": 52.1,
+            "fpr": 0.0,
+            "tpr": 0.0
+          }
+        }
+      },
+      {
+        "tag": "Agg: Log-Sum-Exp (Ours, Eq.9)",
+        "params": {
+          "agg_mode": "lse"
+        },
+        "dev_avg": 76.59,
+        "ditto": 84.52,
+        "wan22": 73.33,
+        "suite3_min": 73.33,
+        "suite3_avg": 78.15,
+        "source_max_fpr": 5.0,
+        "source_mean_fpr": 1.81,
+        "group_max_fpr": 3.5,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.16,
+          "B2_Wild_Scene_Face": 2.96,
+          "B3_Studio_Portrait_Med": 0.74,
+          "B4_Portrait_TightCrop": 0.0,
+          "B5_Multilingual_Humo": 3.5,
+          "Worst_Stratum_FPR": 3.5
+        },
+        "heldout_gen4_mean_auroc": 75.86,
+        "heldout_gen4_mean_tpr": 22.25,
+        "heldout_max6_fpr": 3.33,
+        "heldout_pooled_fpr": 1.64,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 69.69,
+            "fpr": 3.33,
+            "tpr": 10.0
+          },
+          "Hallo3_100": {
+            "auroc": 49.72,
+            "fpr": 2.0,
+            "tpr": 0.0
+          },
+          "THB_600": {
+            "auroc": 88.29,
+            "fpr": 2.0,
+            "tpr": 35.0
+          },
+          "NativeAV_300": {
+            "auroc": 75.43,
+            "fpr": 2.67,
+            "tpr": 18.67
+          },
+          "OpenT2AV_600": {
+            "auroc": 70.03,
+            "fpr": 2.0,
+            "tpr": 25.33
+          },
+          "DFDC_600": {
+            "auroc": 51.93,
+            "fpr": 0.0,
+            "tpr": 0.0
+          }
+        }
+      },
+      {
+        "tag": "Mix: Linear Normal z (No psi)",
+        "params": {
+          "mix_mode": "linear_z"
+        },
+        "dev_avg": 76.6,
+        "ditto": 84.66,
+        "wan22": 73.33,
+        "suite3_min": 73.33,
+        "suite3_avg": 78.2,
+        "source_max_fpr": 4.75,
+        "source_mean_fpr": 1.73,
+        "group_max_fpr": 3.5,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.16,
+          "B2_Wild_Scene_Face": 2.46,
+          "B3_Studio_Portrait_Med": 0.59,
+          "B4_Portrait_TightCrop": 0.0,
+          "B5_Multilingual_Humo": 3.5,
+          "Worst_Stratum_FPR": 3.5
+        },
+        "heldout_gen4_mean_auroc": 75.91,
+        "heldout_gen4_mean_tpr": 22.08,
+        "heldout_max6_fpr": 3.33,
+        "heldout_pooled_fpr": 1.64,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 69.56,
+            "fpr": 3.33,
+            "tpr": 10.0
+          },
+          "Hallo3_100": {
+            "auroc": 49.88,
+            "fpr": 2.0,
+            "tpr": 0.0
+          },
+          "THB_600": {
+            "auroc": 88.32,
+            "fpr": 2.0,
+            "tpr": 34.33
+          },
+          "NativeAV_300": {
+            "auroc": 75.66,
+            "fpr": 2.67,
+            "tpr": 18.67
+          },
+          "OpenT2AV_600": {
+            "auroc": 70.09,
+            "fpr": 2.0,
+            "tpr": 25.33
+          },
+          "DFDC_600": {
+            "auroc": 51.83,
+            "fpr": 0.0,
+            "tpr": 0.0
+          }
+        }
+      }
+    ],
+    "d_ctx_pca": [
+      {
+        "tag": "d_ctx (u_ctx PCA) = 8",
+        "params": {},
+        "dev_avg": 76.06,
+        "ditto": 82.44,
+        "wan22": 68.75,
+        "suite3_min": 68.75,
+        "suite3_avg": 75.75,
+        "source_max_fpr": 4.75,
+        "source_mean_fpr": 1.36,
+        "group_max_fpr": 3.16,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.16,
+          "B2_Wild_Scene_Face": 2.96,
+          "B3_Studio_Portrait_Med": 0.44,
+          "B4_Portrait_TightCrop": 0.0,
+          "B5_Multilingual_Humo": 2.0,
+          "Worst_Stratum_FPR": 3.16
+        },
+        "heldout_gen4_mean_auroc": 77.52,
+        "heldout_gen4_mean_tpr": 19.09,
+        "heldout_max6_fpr": 2.0,
+        "heldout_pooled_fpr": 1.12,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 72.08,
+            "fpr": 0.0,
+            "tpr": 10.0
+          },
+          "Hallo3_100": {
+            "auroc": 48.4,
+            "fpr": 0.0,
+            "tpr": 0.0
+          },
+          "THB_600": {
+            "auroc": 86.74,
+            "fpr": 1.67,
+            "tpr": 23.0
+          },
+          "NativeAV_300": {
+            "auroc": 78.36,
+            "fpr": 1.33,
+            "tpr": 18.67
+          },
+          "OpenT2AV_600": {
+            "auroc": 72.91,
+            "fpr": 2.0,
+            "tpr": 24.67
+          },
+          "DFDC_600": {
+            "auroc": 51.4,
+            "fpr": 0.0,
+            "tpr": 0.33
+          }
+        }
+      },
+      {
+        "tag": "d_ctx (u_ctx PCA) = 16",
+        "params": {},
+        "dev_avg": 76.44,
+        "ditto": 82.52,
+        "wan22": 70.42,
+        "suite3_min": 70.42,
+        "suite3_avg": 76.46,
+        "source_max_fpr": 4.75,
+        "source_mean_fpr": 1.77,
+        "group_max_fpr": 3.01,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.01,
+          "B2_Wild_Scene_Face": 2.46,
+          "B3_Studio_Portrait_Med": 1.03,
+          "B4_Portrait_TightCrop": 0.0,
+          "B5_Multilingual_Humo": 3.0,
+          "Worst_Stratum_FPR": 3.01
+        },
+        "heldout_gen4_mean_auroc": 76.66,
+        "heldout_gen4_mean_tpr": 22.17,
+        "heldout_max6_fpr": 2.0,
+        "heldout_pooled_fpr": 1.12,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 71.19,
+            "fpr": 0.0,
+            "tpr": 10.0
+          },
+          "Hallo3_100": {
+            "auroc": 48.72,
+            "fpr": 2.0,
+            "tpr": 0.0
+          },
+          "THB_600": {
+            "auroc": 88.41,
+            "fpr": 2.0,
+            "tpr": 35.0
+          },
+          "NativeAV_300": {
+            "auroc": 76.17,
+            "fpr": 1.33,
+            "tpr": 18.67
+          },
+          "OpenT2AV_600": {
+            "auroc": 70.89,
+            "fpr": 1.33,
+            "tpr": 25.0
+          },
+          "DFDC_600": {
+            "auroc": 51.97,
+            "fpr": 0.0,
+            "tpr": 0.0
+          }
+        }
+      },
+      {
+        "tag": "d_ctx (u_ctx PCA) = 32",
+        "params": {},
+        "dev_avg": 76.59,
+        "ditto": 84.52,
+        "wan22": 73.33,
+        "suite3_min": 73.33,
+        "suite3_avg": 78.15,
+        "source_max_fpr": 5.0,
+        "source_mean_fpr": 1.81,
+        "group_max_fpr": 3.5,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.16,
+          "B2_Wild_Scene_Face": 2.96,
+          "B3_Studio_Portrait_Med": 0.74,
+          "B4_Portrait_TightCrop": 0.0,
+          "B5_Multilingual_Humo": 3.5,
+          "Worst_Stratum_FPR": 3.5
+        },
+        "heldout_gen4_mean_auroc": 75.86,
+        "heldout_gen4_mean_tpr": 22.25,
+        "heldout_max6_fpr": 3.33,
+        "heldout_pooled_fpr": 1.64,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 69.69,
+            "fpr": 3.33,
+            "tpr": 10.0
+          },
+          "Hallo3_100": {
+            "auroc": 49.72,
+            "fpr": 2.0,
+            "tpr": 0.0
+          },
+          "THB_600": {
+            "auroc": 88.29,
+            "fpr": 2.0,
+            "tpr": 35.0
+          },
+          "NativeAV_300": {
+            "auroc": 75.43,
+            "fpr": 2.67,
+            "tpr": 18.67
+          },
+          "OpenT2AV_600": {
+            "auroc": 70.03,
+            "fpr": 2.0,
+            "tpr": 25.33
+          },
+          "DFDC_600": {
+            "auroc": 51.93,
+            "fpr": 0.0,
+            "tpr": 0.0
+          }
+        }
+      },
+      {
+        "tag": "d_ctx (u_ctx PCA) = 64",
+        "params": {},
+        "dev_avg": 76.84,
+        "ditto": 83.91,
+        "wan22": 71.11,
+        "suite3_min": 71.11,
+        "suite3_avg": 77.29,
+        "source_max_fpr": 4.75,
+        "source_mean_fpr": 1.76,
+        "group_max_fpr": 3.5,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.01,
+          "B2_Wild_Scene_Face": 2.46,
+          "B3_Studio_Portrait_Med": 0.59,
+          "B4_Portrait_TightCrop": 0.42,
+          "B5_Multilingual_Humo": 3.5,
+          "Worst_Stratum_FPR": 3.5
+        },
+        "heldout_gen4_mean_auroc": 76.09,
+        "heldout_gen4_mean_tpr": 22.5,
+        "heldout_max6_fpr": 3.33,
+        "heldout_pooled_fpr": 1.47,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 70.39,
+            "fpr": 3.33,
+            "tpr": 10.0
+          },
+          "Hallo3_100": {
+            "auroc": 50.2,
+            "fpr": 2.0,
+            "tpr": 0.0
+          },
+          "THB_600": {
+            "auroc": 88.18,
+            "fpr": 2.0,
+            "tpr": 35.67
+          },
+          "NativeAV_300": {
+            "auroc": 75.28,
+            "fpr": 3.33,
+            "tpr": 18.67
+          },
+          "OpenT2AV_600": {
+            "auroc": 70.53,
+            "fpr": 1.0,
+            "tpr": 25.67
+          },
+          "DFDC_600": {
+            "auroc": 51.51,
+            "fpr": 0.0,
+            "tpr": 0.0
+          }
+        }
+      },
+      {
+        "tag": "d_ctx (u_ctx PCA) = 128",
+        "params": {},
+        "dev_avg": 76.96,
+        "ditto": 84.0,
+        "wan22": 70.28,
+        "suite3_min": 70.28,
+        "suite3_avg": 77.08,
+        "source_max_fpr": 4.75,
+        "source_mean_fpr": 1.91,
+        "group_max_fpr": 4.0,
+        "group_fprs": {
+          "B1_Open_Faceless": 3.01,
+          "B2_Wild_Scene_Face": 2.96,
+          "B3_Studio_Portrait_Med": 0.74,
+          "B4_Portrait_TightCrop": 0.42,
+          "B5_Multilingual_Humo": 4.0,
+          "Worst_Stratum_FPR": 4.0
+        },
+        "heldout_gen4_mean_auroc": 75.88,
+        "heldout_gen4_mean_tpr": 23.25,
+        "heldout_max6_fpr": 3.33,
+        "heldout_pooled_fpr": 1.81,
+        "heldout_suites": {
+          "LTX2_120": {
+            "auroc": 69.78,
+            "fpr": 3.33,
+            "tpr": 10.0
+          },
+          "Hallo3_100": {
+            "auroc": 49.6,
+            "fpr": 2.0,
+            "tpr": 0.0
+          },
+          "THB_600": {
+            "auroc": 88.14,
+            "fpr": 2.0,
+            "tpr": 38.33
+          },
+          "NativeAV_300": {
+            "auroc": 75.11,
+            "fpr": 3.33,
+            "tpr": 18.67
+          },
+          "OpenT2AV_600": {
+            "auroc": 70.47,
+            "fpr": 2.33,
+            "tpr": 26.0
+          },
+          "DFDC_600": {
+            "auroc": 51.64,
+            "fpr": 0.0,
+            "tpr": 0.0
+          }
+        }
+      }
+    ]
+  },
+  "baseline_locked": {
+    "tag": "Default_Locked (M-CTF Ours)",
+    "params": {},
+    "dev_avg": 76.59,
+    "ditto": 84.52,
+    "wan22": 73.33,
+    "suite3_min": 73.33,
+    "suite3_avg": 78.15,
+    "source_max_fpr": 5.0,
+    "source_mean_fpr": 1.81,
+    "group_max_fpr": 3.5,
+    "group_fprs": {
+      "B1_Open_Faceless": 3.16,
+      "B2_Wild_Scene_Face": 2.96,
+      "B3_Studio_Portrait_Med": 0.74,
+      "B4_Portrait_TightCrop": 0.0,
+      "B5_Multilingual_Humo": 3.5,
+      "Worst_Stratum_FPR": 3.5
+    },
+    "heldout_gen4_mean_auroc": 75.86,
+    "heldout_gen4_mean_tpr": 22.25,
+    "heldout_max6_fpr": 3.33,
+    "heldout_pooled_fpr": 1.64,
+    "heldout_suites": {
+      "LTX2_120": {
+        "auroc": 69.69,
+        "fpr": 3.33,
+        "tpr": 10.0
+      },
+      "Hallo3_100": {
+        "auroc": 49.72,
+        "fpr": 2.0,
+        "tpr": 0.0
+      },
+      "THB_600": {
+        "auroc": 88.29,
+        "fpr": 2.0,
+        "tpr": 35.0
+      },
+      "NativeAV_300": {
+        "auroc": 75.43,
+        "fpr": 2.67,
+        "tpr": 18.67
+      },
+      "OpenT2AV_600": {
+        "auroc": 70.03,
+        "fpr": 2.0,
+        "tpr": 25.33
+      },
+      "DFDC_600": {
+        "auroc": 51.93,
+        "fpr": 0.0,
+        "tpr": 0.0
+      }
+    }
+  },
+  "elapsed_sec": 468.8
+}

@@ -403,8 +403,8 @@ def build_fig1_motivation() -> None:
         s.append(f'<path d="{d_cmd}" fill="none" stroke="#FFFFFF" stroke-width="2.9" stroke-linecap="round" opacity="0.72"/>')
         s.append(f'<path d="{d_cmd}" fill="none" stroke="{C_NAVY}" stroke-width="1.65" stroke-linecap="round" marker-end="url(#mkNavyArc)"/>')
 
-        s.append(tx(192, 30, "Core cap", 8.8, C_CORAL, 700))
-        s.append(tx(192, 40.5, "rejected", 8.8, C_CORAL, 700))
+        s.append(tx(190, 30, "Core", 8.9, C_CORAL, 700))
+        s.append(tx(190, 40.5, "rejected", 8.8, C_CORAL, 400, it=True))
         s.append(f'<path d="M 213,37 Q {sx_r-11:.1f},39 {sx_r-7:.1f},{sy_r-4.5:.1f}" '
                  f'fill="none" stroke="{C_CORAL}" stroke-width="1.05" marker-end="url(#mkCoral)"/>')
 

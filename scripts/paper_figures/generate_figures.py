@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Generate publication-grade vector PDF & PNG figures (Figures 2-5) for M-CTF
+"""Generate publication-grade vector PDF & PNG figures (Figures 3-6) for M-CTF
 directly from locked JSON evaluation reports in `results/unified_mctf_p1/`.
 
 - Double-column (`figure*`): width = 6.75 inches (exact 1.00x scale)
@@ -19,7 +19,7 @@ import matplotlib as mpl
 mpl.use("Agg")
 import matplotlib.gridspec as gridspec
 from matplotlib.lines import Line2D
-from matplotlib.patches import Patch
+from matplotlib.transforms import ScaledTranslation
 import matplotlib.pyplot as plt
 import numpy as np
 from scipy.stats import beta as beta_dist
@@ -63,35 +63,9 @@ def style_pill_legend(leg: mpl.legend.Legend) -> None:
     leg.get_frame().set_boxstyle("round,pad=0.22,rounding_size=0.35")
 
 
-def extract_cluster_se(stepa_cfg: dict, keys: list[str], stepa_key: str) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    vals, lo, hi = [], [], []
-    for k in keys:
-        entry = stepa_cfg[k]["cluster_pooled_auroc"][stepa_key]
-        v = float(entry["auroc"])
-        ci = entry["speaker_cluster_ci95"]
-        se_l = (v - float(ci[0])) / 1.96
-        se_h = (float(ci[1]) - v) / 1.96
-        vals.append(v)
-        lo.append(max(0.0, v - se_l))
-        hi.append(min(100.0, v + se_h))
-    return np.array(vals), np.array(lo), np.array(hi)
-
-
-def legend_handle(col: str, ls: str, mk: str, ms: float, lw: float, shaded: bool = True, hollow: bool = False):
-    mfc = "#FFFFFF" if hollow else col
-    mec = col if hollow else "#FFFFFF"
-    mew = 0.95 if hollow else 0.55
-    ln = Line2D([0], [0], color=col, linestyle=ls, linewidth=lw,
-                marker=mk, markersize=ms, markerfacecolor=mfc, markeredgecolor=mec, markeredgewidth=mew)
-    if not shaded:
-        return ln
-    pa = Patch(facecolor=col, edgecolor=col, alpha=0.18, linewidth=0.45)
-    return (pa, ln)
-
-
-# =============================================================================
-# FIGURE 2: Guidance-Spectrum Verification (6.75 in x 2.08 in)
-# =============================================================================
+# -----------------------------------------------------------------------------
+# FIGURE 3 (fig2_cfg_mechanism.pdf): Multi-Seed Verification of Proposition 3.1
+# -----------------------------------------------------------------------------
 def build_fig2(sa: dict) -> None:
     mpl.rcParams.update({
         "pdf.fonttype": 42, "ps.fonttype": 42,
@@ -100,7 +74,7 @@ def build_fig2(sa: dict) -> None:
         "mathtext.fontset": "stix",
         "axes.labelsize": 8.2, "axes.titlesize": 8.5,
         "xtick.labelsize": 7.3, "ytick.labelsize": 7.3,
-        "legend.fontsize": 6.55,
+        "legend.fontsize": 6.45,
         "axes.linewidth": 0.75, "grid.linewidth": 0.45,
         "xtick.major.width": 0.65, "ytick.major.width": 0.65,
         "xtick.major.size": 2.7, "ytick.major.size": 2.7,
@@ -125,43 +99,65 @@ def build_fig2(sa: dict) -> None:
     w_w_keys = ["1.0", "2.0", "4.0", "7.5", "12.0"]
     w_w_vals = np.array([float(k) for k in w_w_keys])
 
-    style_ax(ax_a)
+    # Panel (a): Energy Decomposition
+    style_ax(ax_a, "both")
     e_real = np.array([dit_sa[c]["decomp_all_48"]["E_real_per_dim"] for c in w_d_keys])
     sig2 = np.array([dit_sa[c]["decomp_all_48"]["sigma_cond_sq"] for c in w_d_keys])
     mu2 = np.array([dit_sa[c]["decomp_all_48"]["mu_drift_sq_per_dim"] for c in w_d_keys])
     e_tot = np.array([dit_sa[c]["decomp_all_48"]["E_tot_per_dim"] for c in w_d_keys])
 
     ax_a.fill_between(w_d_vals, e_tot, e_real, where=(e_tot <= e_real),
-                      color="#DBEAFE", alpha=0.58, edgecolor="none", zorder=1)
-    ax_a.text(0.86, 0.942, r"$\Delta\mathcal{E}(w) < 0$", fontsize=6.1, color="#1E40AF",
-              ha="center", va="center", zorder=6)
+                      color="#DBEAFE", alpha=0.65, edgecolor="none", zorder=1)
 
-    h_auth, = ax_a.plot(w_d_vals, e_real, "--", color="#334155", linewidth=1.1, label="Authentic", zorder=2)
-    h_tot, = ax_a.plot(w_d_vals, e_tot, "-o", color="#0F172A", markersize=3.8,
+    h_auth, = ax_a.plot(w_d_vals, e_real, "--", color="#334155", linewidth=1.1,
+                        label="Authentic", zorder=2)
+    h_tot, = ax_a.plot(w_d_vals, e_tot, "-o", color="#0F172A", markersize=3.7,
                        markeredgecolor="#FFFFFF", markeredgewidth=0.55, linewidth=1.55,
                        label=r"Total $\mathcal{E}_w/d$", zorder=5)
-    h_var, = ax_a.plot(w_d_vals, sig2, "-s", color="#15803D", markersize=3.5,
+    h_var, = ax_a.plot(w_d_vals, sig2, "-s", color="#15803D", markersize=3.4,
                        markeredgecolor="#FFFFFF", markeredgewidth=0.55, linewidth=1.35,
                        label=r"Var. $\sigma_w^2$", zorder=4)
-    h_drf, = ax_a.plot(w_d_vals, mu2, "-^", color="#C2410C", markersize=3.8,
+    h_drf, = ax_a.plot(w_d_vals, mu2, "-^", color="#C2410C", markersize=3.7,
                        markeredgecolor="#FFFFFF", markeredgewidth=0.55, linewidth=1.35,
                        label=r"Drift $\|\mu_w\|^2/d$", zorder=3)
+
+    ax_a.plot([1.36], [0.952], marker="o", markersize=1.8, color="#1E40AF", zorder=6)
+    ax_a.annotate(
+        r"$\Delta\mathcal{E}(w) < 0$",
+        xy=(1.36, 0.952),
+        xytext=(1.56, 0.735),
+        fontsize=6.2,
+        color="#1E40AF",
+        ha="center",
+        va="center",
+        bbox=dict(boxstyle="round,pad=0.12", facecolor="#FFFFFF", edgecolor="none", alpha=0.88),
+        arrowprops=dict(arrowstyle="-", color="#1E40AF", lw=0.72, shrinkA=1.5, shrinkB=0.5),
+        zorder=7,
+    )
 
     ax_a.set_xscale("log", base=2)
     ax_a.minorticks_off()
     ax_a.set_xticks(w_d_vals)
     ax_a.set_xticklabels(w_d_keys)
-    ax_a.set_xlim(0.42, 14.2)
+    ax_a.set_xlim(0.41, 14.5)
     ax_a.set_ylim(0.14, 1.13)
     ax_a.set_yticks([0.2, 0.4, 0.6, 0.8, 1.0])
     ax_a.set_xlabel(r"Guidance Scale $w$ ($\log_2\!$ scale)")
     ax_a.set_ylabel(r"Normalized Energy ($\mathcal{E}_w/d$)")
     ax_a.set_title("(a) Energy Decomposition", fontweight="bold", pad=5.0)
 
+    # Panels (b) & (c): Clean mean trajectories (cluster-bootstrap 95% CIs in Table 11)
+    dodge_map = {
+        "unified_mctf_v2": +1.4,
+        "head1_causal_only": -2.3,
+        "head2_schur_only": -0.8,
+        "one_sided_nll": +1.4,
+    }
     specs = [
-        ("unified_mctf_v2", "M-CTF (Ours)", "#1D4ED8", "-", "o", 4.1, 1.75, True, False, 6),
-        ("head2_schur_only", "Static Schur", "#B45309", "-", "^", 3.8, 1.35, True, False, 4),
-        ("one_sided_nll", "1-Sided NLL", "#DC2626", "--", "v", 3.6, 1.25, True, False, 3),
+        ("unified_mctf_v2", "M-CTF (Ours)", "#1D4ED8", "-", "o", 3.9, 1.70, False, 7),
+        ("head1_causal_only", r"Innov. ($\mathcal{F}_{\mathrm{innov}}$)", "#7C3AED", "-.", "D", 3.05, 1.22, True, 8),
+        ("head2_schur_only", "Static Schur", "#B45309", "-", "^", 3.65, 1.32, False, 5),
+        ("one_sided_nll", "1-Sided NLL", "#DC2626", "--", "v", 3.55, 1.25, False, 4),
     ]
 
     for ax_i, (w_vals, w_keys, cfg_sa, xlab, title_s) in enumerate([
@@ -169,30 +165,41 @@ def build_fig2(sa: dict) -> None:
         (w_w_vals, w_w_keys, wan_sa, r"Guidance Scale $w$ ($\log_2\!$ scale)", "(c) Wan 2.2 (5B DiT) Sweep"),
     ]):
         ax = ax_b if ax_i == 0 else ax_c
-        style_ax(ax)
-        ax.axhline(50.0, color="#64748B", linestyle=":", linewidth=0.9, zorder=1)
-        if ax_i == 0:
-            ax.text(0.47, 46.8, "Chance (50%)", fontsize=6.1, color="#64748B",
-                    ha="left", va="top", style="italic", zorder=2)
+        style_ax(ax, "both")
+        ax.axhline(50.0, color="#64748B", linestyle=":", linewidth=0.88, zorder=1)
 
-        for sa_k, lbl, col, ls, mk, ms, lw, do_shade, hollow, zo in specs:
-            v, lo, hi = extract_cluster_se(cfg_sa, w_keys, sa_k)
-            if do_shade:
-                ax.fill_between(w_vals, lo, hi, color=col, alpha=0.13, edgecolor="none", zorder=zo - 1)
-                ax.plot(w_vals, lo, color=col, alpha=0.25, linewidth=0.45, zorder=zo - 1)
-                ax.plot(w_vals, hi, color=col, alpha=0.25, linewidth=0.45, zorder=zo - 1)
+        if ax_i == 0:
+            ax.text(0.46, 44.5, "Chance (50%)", fontsize=5.9, color="#64748B",
+                    ha="left", va="top", style="italic",
+                    bbox=dict(boxstyle="square,pad=0.06", facecolor="#FFFFFF", edgecolor="none", alpha=0.85),
+                    zorder=2)
+        else:
+            w_div = float(np.sqrt(7.5 * 12.0))
+            ax.axvline(w_div, color="#94A3B8", linestyle="--", linewidth=0.80, zorder=2)
+            ax.text(
+                12.15, 14.5,
+                "Over-sat.\n" + r"($\Delta\mathcal{E}>0$)",
+                fontsize=5.8, color="#64748B", ha="center", va="center",
+                linespacing=1.15, zorder=3,
+            )
+
+        for sa_k, lbl, col, ls, mk, ms, lw, hollow, zo in specs:
+            v = np.array([float(cfg_sa[k]["cluster_pooled_auroc"][sa_k]["auroc"]) for k in w_keys])
+            dx_pt = dodge_map[sa_k]
+            tr = ax.transData + ScaledTranslation(dx_pt / 72.0, 0.0, fig.dpi_scale_trans)
             mfc = "#FFFFFF" if hollow else col
             mec = col if hollow else "#FFFFFF"
             mew = 0.95 if hollow else 0.55
             ax.plot(w_vals, v, linestyle=ls, color=col, marker=mk, markersize=ms,
                     markerfacecolor=mfc, markeredgecolor=mec, markeredgewidth=mew,
-                    linewidth=lw, zorder=zo)
+                    linewidth=lw, transform=tr, zorder=zo)
 
         ax.set_xscale("log", base=2)
         ax.minorticks_off()
         ax.set_xticks(w_vals)
         ax.set_xticklabels(w_keys)
-        ax.set_xlim(w_vals[0] * 0.84, w_vals[-1] * 1.18)
+        right_pad = 1.34 if ax_i == 1 else 1.22
+        ax.set_xlim(w_vals[0] * 0.82, w_vals[-1] * right_pad)
         ax.set_ylim(0, 104)
         ax.set_yticks([0, 25, 50, 75, 100])
         ax.set_xlabel(xlab)
@@ -204,28 +211,34 @@ def build_fig2(sa: dict) -> None:
     leg_y = 0.852
     leg_kw = dict(
         loc="lower center", frameon=True, facecolor="#F8FAFC", edgecolor="#CBD5E1",
-        framealpha=1.0, fontsize=6.55, borderpad=0.30, handlelength=1.60, handletextpad=0.38,
+        framealpha=1.0, fontsize=6.42, borderpad=0.30, handlelength=1.55, handletextpad=0.35,
     )
     leg_a = fig.legend(
         [h_auth, h_tot, h_var, h_drf],
         ["Authentic", r"Total $\mathcal{E}_w/d$", r"Var. $\sigma_w^2$", r"Drift $\|\mu_w\|^2/d$"],
-        bbox_to_anchor=(0.242, leg_y), ncol=4, columnspacing=0.80, **leg_kw,
+        bbox_to_anchor=(0.236, leg_y), ncol=4, columnspacing=0.72, **leg_kw,
     )
     style_pill_legend(leg_a)
 
-    det_handles = [legend_handle(col, ls, mk, ms - 0.3, lw, shaded=do_shade, hollow=hollow)
-                   for _, _, col, ls, mk, ms, lw, do_shade, hollow, _ in specs]
+    det_handles = [
+        Line2D([0], [0], color=col, linestyle=ls, linewidth=lw,
+               marker=mk, markersize=ms - 0.2,
+               markerfacecolor=("#FFFFFF" if hollow else col),
+               markeredgecolor=(col if hollow else "#FFFFFF"),
+               markeredgewidth=(0.95 if hollow else 0.55))
+        for _, _, col, ls, mk, ms, lw, hollow, _ in specs
+    ]
     det_labels = [lbl for _, lbl, *_ in specs]
-    leg_bc = fig.legend(det_handles, det_labels, bbox_to_anchor=(0.728, leg_y),
-                        ncol=len(specs), columnspacing=0.95, **leg_kw)
+    leg_bc = fig.legend(det_handles, det_labels, bbox_to_anchor=(0.735, leg_y),
+                        ncol=len(specs), columnspacing=0.72, **leg_kw)
     style_pill_legend(leg_bc)
 
-    save_both(fig, "fig2_cfg_mechanism")
+    save_both(fig, "fig2_cfg_mechanism", dpi=320)
 
 
-# =============================================================================
-# FIGURE 3 & FIGURE 4: Anytime Streaming, Scaling & Operational Scope
-# =============================================================================
+# -----------------------------------------------------------------------------
+# FIGURE 4 (fig3_streaming_and_scaling.pdf) & FIGURE 5 (fig4_boundary_audit.pdf)
+# -----------------------------------------------------------------------------
 def build_fig3_and_fig4(g1: dict, sa: dict, t22: dict, p3: dict) -> None:
     mpl.rcParams.update({
         "pdf.fonttype": 42, "ps.fonttype": 42,
@@ -248,7 +261,7 @@ def build_fig3_and_fig4(g1: dict, sa: dict, t22: dict, p3: dict) -> None:
     C_AVAD = "#EA580C"
     C_AVH = "#A16207"
 
-    # --- FIGURE 3 ---
+    # --- FIGURE 4 (fig3_streaming_and_scaling.pdf) ---
     fig = plt.figure(figsize=(6.75, 2.08))
     gs = gridspec.GridSpec(
         1, 3, figure=fig, width_ratios=[1.0, 1.04, 1.0],
@@ -271,12 +284,17 @@ def build_fig3_and_fig4(g1: dict, sa: dict, t22: dict, p3: dict) -> None:
     ax_a.text(1.66, 65.0, "Median stop (1.60 s)", fontsize=5.75, color="#475569",
               style="italic", ha="left", va="bottom", zorder=2)
 
+    tr_dit = ax_a.transData + ScaledTranslation(+1.8 / 72.0, 0.0, fig.dpi_scale_trans)
+    tr_mav = ax_a.transData + ScaledTranslation(-1.8 / 72.0, 0.0, fig.dpi_scale_trans)
+
     ha1, = ax_a.plot(xt, c_echo, "-o", color="#1E3A8A", markersize=3.9,
                      markeredgecolor="#FFFFFF", markeredgewidth=0.55, linewidth=1.55, label="EchoMimic", zorder=5)
-    ha2, = ax_a.plot(xt, c_dit, "-s", color="#7E22CE", markersize=3.6,
-                     markeredgecolor="#FFFFFF", markeredgewidth=0.55, linewidth=1.40, label="Ditto", zorder=4)
-    ha3, = ax_a.plot(xt, c_mav, "-^", color="#334155", markersize=3.8,
-                     markeredgecolor="#FFFFFF", markeredgewidth=0.55, linewidth=1.35, label="MAVOS-DD", zorder=3)
+    ha2, = ax_a.plot(xt, c_dit, "-s", color="#7E22CE", markersize=3.5,
+                     markeredgecolor="#FFFFFF", markeredgewidth=0.55, linewidth=1.40,
+                     transform=tr_dit, label="Ditto", zorder=4)
+    ha3, = ax_a.plot(xt, c_mav, "-^", color="#334155", markersize=3.7,
+                     markeredgecolor="#FFFFFF", markeredgewidth=0.55, linewidth=1.35,
+                     transform=tr_mav, label="MAVOS-DD", zorder=3)
 
     ax_a.set_xticks(xt)
     ax_a.set_xticklabels([f"{v:.1f}" for v in xt])
@@ -284,7 +302,7 @@ def build_fig3_and_fig4(g1: dict, sa: dict, t22: dict, p3: dict) -> None:
     ax_a.set_ylabel(r"Running-Max AUROC (%) ($\uparrow$)")
     ax_a.set_ylim(63, 95.5)
     ax_a.set_yticks([65, 75, 85, 95])
-    ax_a.set_xlim(0.58, 4.22)
+    ax_a.set_xlim(0.55, 4.28)
     ax_a.set_title("(a) Sequential AUROC", fontweight="bold", pad=5.0)
 
     style_ax(ax_b, "y")
@@ -309,17 +327,18 @@ def build_fig3_and_fig4(g1: dict, sa: dict, t22: dict, p3: dict) -> None:
     b3 = ax_b.bar(x_dev + bw, r3_dev, bw, color=C_OURS, edgecolor="#0F172A", linewidth=0.48, label="Excess (Ours)", zorder=4)
 
     ax_b.axvline(3.52, color="#94A3B8", linestyle=":", linewidth=0.85, zorder=1)
-    ax_b.text(4.00, 11.15, "Held-Out", fontsize=5.8, color="#475569", style="italic",
+    ax_b.text(4.02, 11.15, "Held-Out", fontsize=5.8, color="#475569", style="italic",
               ha="center", va="top", zorder=2)
-    ax_b.bar([4.0 - bw * 0.55], [r2_ltx], bw, color=C_SLATE, alpha=0.88, edgecolor="#1E293B", linewidth=0.42, zorder=3)
-    ax_b.bar([4.0 + bw * 0.55], [r3_ltx], bw, color=C_OURS, edgecolor="#0F172A", linewidth=0.48, zorder=4)
+    ax_b.text(4.0 - bw, 0.25, "–", fontsize=7.0, color="#64748B", ha="center", va="bottom", zorder=4)
+    ax_b.bar([4.0], [r2_ltx], bw, color=C_SLATE, alpha=0.88, edgecolor="#1E293B", linewidth=0.42, zorder=3)
+    ax_b.bar([4.0 + bw], [r3_ltx], bw, color=C_OURS, edgecolor="#0F172A", linewidth=0.48, zorder=4)
 
     ax_b.axhline(5.0, color=C_NLL, linestyle="--", linewidth=0.90, zorder=5)
     ax_b.text(1.0, 5.35, r"$\alpha = 5\%$", fontsize=5.9, color=C_NLL, fontweight="bold", ha="center", va="bottom", zorder=6)
 
     ax_b.set_xticks(np.arange(len(cohorts)))
     ax_b.set_xticklabels(cohorts)
-    ax_b.set_xlim(-0.52, 4.48)
+    ax_b.set_xlim(-0.52, 4.54)
     ax_b.set_xlabel("Authentic Stream Source")
     ax_b.set_ylabel(r"Anytime FPR (%) ($\downarrow$)")
     ax_b.set_ylim(0, 11.8)
@@ -334,7 +353,7 @@ def build_fig3_and_fig4(g1: dict, sa: dict, t22: dict, p3: dict) -> None:
     v_5k = [uf_5k["dev"]["Avg9_SPv2"], uf_5k["dev"]["MAVOS_All"], uf_5k["dev"]["Ditto_Mean"], uf_5k["wan22"]["Mean"]]
     v_22k = [uf_22["dev"]["Avg9_SPv2"], uf_22["dev"]["MAVOS_All"], uf_22["dev"]["Ditto_Mean"], uf_22["wan22"]["Mean"]]
 
-    ax_c.axhline(50.0, color="#64748B", linestyle=":", linewidth=0.85, zorder=1)
+    ax_c.axhline(50.0, color="#64748B", linestyle=":", linewidth=0.88, zorder=1)
     xs = np.arange(len(metrics_s))
     ws = 0.33
     c1 = ax_c.bar(xs - ws / 2, v_5k, ws, color=C_OURS_5K, edgecolor="#1E3A8A", linewidth=0.45, label=r"$N_{\mathrm{fit}} = 5\mathrm{k}$", zorder=3)
@@ -350,8 +369,8 @@ def build_fig3_and_fig4(g1: dict, sa: dict, t22: dict, p3: dict) -> None:
     ax_c.set_xlim(-0.52, 3.52)
     ax_c.set_xlabel("Evaluation Benchmark")
     ax_c.set_ylabel(r"Detection AUROC (%) ($\uparrow$)")
-    ax_c.set_ylim(40, 92.5)
-    ax_c.set_yticks([40, 55, 70, 85])
+    ax_c.set_ylim(40, 93.0)
+    ax_c.set_yticks([40, 50, 60, 70, 80, 90])
     ax_c.set_title("(c) Authentic Data Scaling", fontweight="bold", pad=5.0)
 
     leg_y = 0.852
@@ -372,7 +391,7 @@ def build_fig3_and_fig4(g1: dict, sa: dict, t22: dict, p3: dict) -> None:
 
     save_both(fig, "fig3_streaming_and_scaling")
 
-    # --- FIGURE 4 ---
+    # --- FIGURE 5 (fig4_boundary_audit.pdf) ---
     fig = plt.figure(figsize=(3.25, 3.10))
     gs = gridspec.GridSpec(
         2, 1, figure=fig, height_ratios=[1.0, 1.04],
@@ -396,12 +415,12 @@ def build_fig3_and_fig4(g1: dict, sa: dict, t22: dict, p3: dict) -> None:
     ax1.axvspan(1.52, 3.50, color="#F1F5F9", alpha=0.92, zorder=0)
     ax1.axhline(50.0, color="#64748B", linestyle=":", linewidth=0.85, zorder=1)
 
-    p1 = ax1.bar(xb - wb, ours_b, wb, color=C_OURS, edgecolor="#0F172A", lw=0.48, label="M-CTF (Ours)", zorder=4)
+    p3_bar = ax1.bar(xb - wb, dem_b, wb, color=C_DEM, edgecolor="#1E293B", lw=0.42, alpha=0.86, label="DeMamba*", zorder=3)
     p2 = ax1.bar(xb, res_b, wb, color=C_SLATE, edgecolor="#1E293B", lw=0.42, alpha=0.90, label="ReStraV-OC21D", zorder=3)
-    p3_bar = ax1.bar(xb + wb, dem_b, wb, color=C_DEM, edgecolor="#1E293B", lw=0.42, alpha=0.86, label="DeMamba*", zorder=3)
+    p1 = ax1.bar(xb + wb, ours_b, wb, color=C_OURS, edgecolor="#0F172A", lw=0.48, label="M-CTF (Ours)", zorder=4)
 
     for idx_h in (0, 1):
-        ax1.text(xb[idx_h] + wb, dem_b[idx_h] + 1.2, r"$\dagger$", fontsize=6.2,
+        ax1.text(xb[idx_h] - wb, dem_b[idx_h] + 1.2, r"$\dagger$", fontsize=6.2,
                  color="#5B21B6", ha="center", va="bottom", zorder=5)
 
     ax1.text(2.50, 96.5, r"$0.8\,\mathrm{s}$ Granularity Scope", ha="center", va="top",
@@ -462,7 +481,7 @@ def build_fig3_and_fig4(g1: dict, sa: dict, t22: dict, p3: dict) -> None:
     cx = 0.5 * (pos1.x0 + pos1.x1)
 
     leg1 = fig.legend(
-        [p1, p2, p3_bar], ["M-CTF (Ours)", "ReStraV-OC21D", "DeMamba*"],
+        [p3_bar, p2, p1], ["DeMamba*", "ReStraV-OC21D", "M-CTF (Ours)"],
         loc="lower center", bbox_to_anchor=(cx, pos1.y1 + 0.062), ncol=3,
         frameon=True, facecolor="#F8FAFC", edgecolor="#CBD5E1", framealpha=1.0,
         fontsize=5.95, borderpad=0.25, columnspacing=0.52, handlelength=1.02, handletextpad=0.28,
@@ -480,9 +499,9 @@ def build_fig3_and_fig4(g1: dict, sa: dict, t22: dict, p3: dict) -> None:
     save_both(fig, "fig4_boundary_audit")
 
 
-# =============================================================================
-# FIGURE 5: Subspace, Framing-Group & Sequential Calibration Diagnostics
-# =============================================================================
+# -----------------------------------------------------------------------------
+# FIGURE 6 (fig5_appendix_diagnostics.pdf): Appendix Diagnostics
+# -----------------------------------------------------------------------------
 def build_fig5(sa: dict, t23: dict) -> None:
     mpl.rcParams.update({
         "pdf.fonttype": 42, "ps.fonttype": 42,
@@ -514,6 +533,7 @@ def build_fig5(sa: dict, t23: dict) -> None:
     ax_b = fig.add_subplot(gs[1])
     ax_c = fig.add_subplot(gs[2])
 
+    # Panel (a)
     style_ax(ax_a, "both")
     dit_sa = sa["stepA1_t21_exact_48_12_36_and_cluster_ci"]["Ditto"]["per_cfg"]
     w_keys = ["0.5", "1.0", "2.0", "4.0", "7.0", "12.0"]
@@ -530,39 +550,45 @@ def build_fig5(sa: dict, t23: dict) -> None:
     ax_a.axhline(1.0, color="#334155", linestyle=":", linewidth=0.95, zorder=1)
     ax_a.fill_between(w_vals, f_var, 1.0, color="#DBEAFE", alpha=0.35, edgecolor="none", zorder=0)
 
+    tr_12 = ax_a.transData + ScaledTranslation(-1.7 / 72.0, 0.0, fig.dpi_scale_trans)
+    tr_36 = ax_a.transData + ScaledTranslation(+1.7 / 72.0, 0.0, fig.dpi_scale_trans)
+
     la1, = ax_a.plot(w_vals, c_tot, "-s", color=C_COARSE, markersize=3.4,
-                     markeredgecolor="#FFFFFF", markeredgewidth=0.5, linewidth=1.35, zorder=4)
-    la2, = ax_a.plot(w_vals, f_tot, "-o", color=C_FINE, markersize=3.7,
-                     markeredgecolor="#FFFFFF", markeredgewidth=0.55, linewidth=1.55, zorder=5)
+                     markeredgecolor="#FFFFFF", markeredgewidth=0.5, linewidth=1.35, transform=tr_12, zorder=4)
+    la2, = ax_a.plot(w_vals, f_tot, "-o", color=C_FINE, markersize=3.6,
+                     markeredgecolor="#FFFFFF", markeredgewidth=0.55, linewidth=1.55, transform=tr_36, zorder=5)
     la3, = ax_a.plot(w_vals, c_var, "--s", color=C_COARSE, markersize=3.1,
                      markerfacecolor="#FFFFFF", markeredgecolor=C_COARSE, markeredgewidth=0.85,
-                     linewidth=1.15, alpha=0.90, zorder=3)
-    la4, = ax_a.plot(w_vals, f_var, "--o", color=C_FINE, markersize=3.3,
+                     linewidth=1.15, alpha=0.90, transform=tr_12, zorder=3)
+    la4, = ax_a.plot(w_vals, f_var, "--o", color=C_FINE, markersize=3.2,
                      markerfacecolor="#FFFFFF", markeredgecolor=C_FINE, markeredgewidth=0.90,
-                     linewidth=1.25, zorder=4)
+                     linewidth=1.25, transform=tr_36, zorder=4)
 
     ax_a.annotate(r"Drift cancels ($\mathcal{E}_w/d \approx 1$)",
-                  xy=(7.0, f_tot[4]), xytext=(1.85, 1.042),
+                  xy=(7.0, f_tot[4]), xycoords=tr_36,
+                  xytext=(1.85, 1.045), textcoords="data",
                   fontsize=5.5, color="#1E3A8A", style="italic", ha="center", va="bottom",
-                  arrowprops=dict(arrowstyle="->", color="#1E3A8A", lw=0.6, shrinkA=0, shrinkB=2.8),
+                  arrowprops=dict(arrowstyle="->", color="#1E3A8A", lw=0.6, shrinkA=0, shrinkB=3.0),
                   zorder=6)
     ax_a.annotate(r"Fine $\sigma_w^2 = 0.48$",
-                  xy=(4.0, f_var[3]), xytext=(1.55, 0.415),
+                  xy=(4.0, f_var[3]), xycoords=tr_36,
+                  xytext=(1.55, 0.415), textcoords="data",
                   fontsize=5.6, color=C_FINE, fontweight="bold", ha="center", va="center",
-                  arrowprops=dict(arrowstyle="->", color=C_FINE, lw=0.6, shrinkA=0, shrinkB=3.0),
+                  arrowprops=dict(arrowstyle="->", color=C_FINE, lw=0.6, shrinkA=0, shrinkB=3.2),
                   zorder=6)
 
     ax_a.set_xscale("log", base=2)
     ax_a.minorticks_off()
     ax_a.set_xticks(w_vals)
     ax_a.set_xticklabels(w_keys)
-    ax_a.set_xlim(0.42, 14.2)
+    ax_a.set_xlim(0.40, 14.8)
     ax_a.set_ylim(0.36, 1.15)
     ax_a.set_yticks([0.4, 0.6, 0.8, 1.0])
     ax_a.set_xlabel(r"Guidance Scale $w$ ($\log_2\!$ scale)")
     ax_a.set_ylabel("Subspace Energy / Variance")
-    ax_a.set_title("(a) Coarse (12-D) vs. Fine (36-D)", fontweight="bold", pad=5.0)
+    ax_a.set_title("(a) Coarse (12D) vs. Fine (36D)", fontweight="bold", pad=5.0)
 
+    # Panel (b)
     style_ax(ax_b, "y")
     g_keys = ["B1_Open_Faceless", "B2_Wild_Scene_Face", "B3_Studio_Portrait_Med",
               "B4_Portrait_TightCrop", "B5_Multilingual_Humo"]
@@ -589,6 +615,14 @@ def build_fig5(sa: dict, t23: dict) -> None:
     ax_b.text(xg[1] + 1.5 * bw + 0.03, c4[1] + 0.45, f"{c4[1]:.2f}", fontsize=4.90, fontweight="bold",
               color=C_OURS, ha="center", va="bottom", zorder=6)
 
+    zero_cols = [C_MOND, "#C2410C", "#475569", C_OURS]
+    offsets = [-1.5 * bw, -0.5 * bw, +0.5 * bw, +1.5 * bw]
+    for g_i in range(len(g_keys)):
+        for m_i, arr in enumerate([c1, c2, c3, c4]):
+            if arr[g_i] == 0.0:
+                ax_b.text(xg[g_i] + offsets[m_i], 0.35, "0", fontsize=4.6, fontweight="bold",
+                          color=zero_cols[m_i], ha="center", va="bottom", zorder=6)
+
     ax_b.axhline(5.0, color=C_RED, linestyle="--", linewidth=0.90, zorder=5)
     ax_b.text(3.02, 5.55, r"$\alpha = 5\%$", fontsize=5.8, color=C_RED, fontweight="bold",
               ha="center", va="bottom", zorder=6)
@@ -602,6 +636,7 @@ def build_fig5(sa: dict, t23: dict) -> None:
     ax_b.set_ylabel(r"Conditional FPR (%) ($\downarrow$)")
     ax_b.set_title("(b) 5-Group Framing Validity", fontweight="bold", pad=5.0)
 
+    # Panel (c)
     style_ax(ax_c, "both")
     xs_f = np.linspace(0.0, 10.0, 500)
     pdf_596 = beta_dist.pdf(xs_f / 100.0, 29, 568) / 100.0
@@ -618,7 +653,7 @@ def build_fig5(sa: dict, t23: dict) -> None:
     y_4s_max = float(beta_dist.pdf(0.0375, 29, 568) / 100.0)
     ax_c.plot([3.75], [y_4s_max], marker="o", markersize=3.8, color=C_OURS,
               markeredgecolor="#FFFFFF", markeredgewidth=0.55, zorder=6)
-    ax_c.annotate("4s Max\n(3.75%)", xy=(3.75, y_4s_max), xytext=(2.05, 0.31),
+    ax_c.annotate("4 s Max\n(3.75%)", xy=(3.75, y_4s_max), xytext=(2.05, 0.31),
                   fontsize=5.2, color=C_OURS, fontweight="bold", ha="center", va="center",
                   linespacing=0.95,
                   arrowprops=dict(arrowstyle="->", color=C_OURS, lw=0.6, shrinkA=0, shrinkB=2.5),
@@ -627,7 +662,7 @@ def build_fig5(sa: dict, t23: dict) -> None:
     y_8s_mean = float(beta_dist.pdf(0.0491, 4, 77) / 100.0)
     ax_c.plot([4.91], [y_8s_mean], marker="s", markersize=3.6, color="#334155",
               markeredgecolor="#FFFFFF", markeredgewidth=0.55, zorder=6)
-    ax_c.annotate("8s Mean\n(4.91%)", xy=(4.91, y_8s_mean), xytext=(7.80, 0.24),
+    ax_c.annotate("8 s Mean\n(4.91%)", xy=(4.91, y_8s_mean), xytext=(7.80, 0.24),
                   fontsize=5.2, color="#334155", fontweight="bold", ha="center", va="center",
                   linespacing=0.95,
                   arrowprops=dict(arrowstyle="->", color="#334155", lw=0.6, shrinkA=0, shrinkB=2.5),
@@ -651,8 +686,8 @@ def build_fig5(sa: dict, t23: dict) -> None:
          [r"12D $\mathcal{E}_w/d$", r"36D $\mathcal{E}_w/d$", r"12D $\sigma_w^2$", r"36D $\sigma_w^2$"],
          4, 0.34, 1.02),
         (ax_b, [b_m, b_p, b_s, b_o],
-         ["Mondrian", "Pooled 1-D", "Source 1-D", "2-D (Ours)"],
-         4, 0.40, 0.90),
+         ["Mondrian", "Pooled 1D", "Source 1D", "2D (Ours)"],
+         4, 0.44, 0.90),
         (ax_c, [lc1, lc2],
          [r"$4\,\mathrm{s}\ \mathrm{Beta}(29,568)$", r"$8\,\mathrm{s}\ \mathrm{Beta}(4,77)$"],
          2, 0.48, 1.15),
