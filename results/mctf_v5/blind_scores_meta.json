@@ -1,0 +1,34 @@
+{
+  "blind_inputs_public_sha256": "b802cabf6ad70d40b3e6e7f904e56f99c318e368d1f911386a49e7519b4ba56c",
+  "blind_scores_npz_sha256": "efe2fbd4202b43c4b8a1dac22220de2d62663d57fce77e8ccdc541150ae4e058",
+  "elapsed_sec": 2727.24,
+  "frozen_cal_state_sha256": "f513f3d17654eec8a62ef2b0d21d770f06af1a43ed4786cc2eb37b5b8a127542",
+  "frozen_cstep_sha256": "4547a5dfdfe1675c745aa6496f17ecd73f8e4d362368dcf5b24104801bca6b06",
+  "frozen_model_sha256": "28f7815c4bdb79eb63455fe0e9486f2538189bbc13b834224e9deb783eba0984",
+  "ieee754_folded_center_hex_parity_verified_count": 4,
+  "ieee754_threshold_hex_parity_verified_count": 26,
+  "n_blind_scored": 1596,
+  "privilege_isolation_proof": {
+    "egid": 65534,
+    "errno": 13,
+    "error_message": "[Errno 13] Permission denied: '/root/autodl-tmp'",
+    "euid": 65534,
+    "groups": [],
+    "rgid": 65534,
+    "root_autodl_tmp_eacces_verified": true,
+    "ruid": 65534
+  },
+  "pure30_primary_tau_float64_hex": "0x1.1c9559d9f8b79p+2",
+  "script_sha256": "7117b9e3b05ceac96fc60ba22f7504c15d0e28613b34c65012b7693547eaffcc",
+  "validity_summary": {
+    "AVAD_strict_av_valid": 1596,
+    "AVH_Align_decode_ok": 1596,
+    "AVH_Align_finite_lme": 1596,
+    "AVH_Align_finite_lse": 1596,
+    "AVH_Align_roi_valid": 1110,
+    "DeMamba_valid": 1596,
+    "OpenAVFF_strict_av_valid": 1596,
+    "internal_Pure30_valid": 1596,
+    "visual_D3_ReStraV_valid": 1596
+  }
+}

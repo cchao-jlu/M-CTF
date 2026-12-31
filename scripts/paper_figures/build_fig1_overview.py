@@ -1,649 +1,406 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Build Vector Architecture Overview Figure (fig1_overview.pdf) for M-CTF.
+"""Build minimalist frameless M-CTF v5 Figure 2 (results/figures/fig1_overview.pdf).
 
-Streamlined ICML high-readability edition:
-- Prefix-Invariant Causal Tokenizer (E_v, E_k, E_a) with running state (Z_{1:m}, Sigma_{<=m})
-- Complementary Conditional Typicality Flows (F_innov, F_cross) trained strictly on authentic clips
-- Typical-Shell & Conformal Scoring with 2D framing kernel, soft gate g_m, and anytime stopping
-- Pure TrueType / vector primitives (0 Type-3 fonts)
+Self-contained vector PDF + 300-DPI PNG preview generator using repository-local
+assets in `scripts/fig1_assets/`:
+  1. Three causal innovation flows -> whitened u_t -> signed lags D_{1,2} & 1/3-step energy
+  2. Closed-form cross-modal Schur residuals -> Principal cosine/gap & Orthogonal Mahalanobis
+  3. Parameter-free tail penalties -> Source-weighted p_O & 2D-localized (p_F, p_T) -> Gated Cauchy -> S_m
 """
 
 from __future__ import annotations
 
-import base64
-import math
+import json
 import shutil
 import subprocess
 from pathlib import Path
 
-from PIL import ImageFont
+import matplotlib as mpl
+mpl.use("Agg")
+from matplotlib import pyplot as plt
+from matplotlib.collections import PolyCollection
+from matplotlib.colors import LinearSegmentedColormap, to_rgb
+from matplotlib.font_manager import fontManager
+from matplotlib.patches import Circle, Ellipse, FancyBboxPatch, PathPatch, Polygon, Rectangle
+from matplotlib.path import Path as MP
+import matplotlib.patheffects as pe
+import numpy as np
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 ASSET_DIR = REPO_ROOT / "scripts" / "fig1_assets"
-FIG_DIR = REPO_ROOT / "results" / "figures"
-PREV_DIR = REPO_ROOT / "assets"
-FIG_DIR.mkdir(parents=True, exist_ok=True)
-PREV_DIR.mkdir(parents=True, exist_ok=True)
-
-SERIF = "'Times New Roman', Times, Georgia, serif"
-BLUE, RED, GREEN, NAVY = "#2563EB", "#DC2626", "#16A34A", "#1E3A8A"
-
-_FONT_CANDIDATES = {
-    "reg": [
-        "/System/Library/Fonts/Supplemental/Times New Roman.ttf",
-        "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf",
-        "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf",
-    ],
-    "bold": [
-        "/System/Library/Fonts/Supplemental/Times New Roman Bold.ttf",
-        "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf",
-        "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf",
-    ],
-    "ital": [
-        "/System/Library/Fonts/Supplemental/Times New Roman Italic.ttf",
-        "/usr/share/fonts/truetype/liberation/LiberationSerif-Italic.ttf",
-        "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf",
-    ],
-}
-
-
-def _resolve_font(kind: str) -> str | None:
-    for p in _FONT_CANDIDATES[kind]:
-        if Path(p).exists():
-            return p
-    return None
-
-
-def text_w(txt: str, fs: float, bold: bool = False, italic: bool = False) -> float:
-    kind = "bold" if bold else ("ital" if italic else "reg")
-    fp = _resolve_font(kind)
-    if fp is not None:
-        f = ImageFont.truetype(fp, int(round(fs * 10)))
-        return f.getlength(txt) / 10.0
-    return len(txt) * fs * 0.52
-
-
-def b64_img(name: str) -> str:
-    with open(ASSET_DIR / name, "rb") as f:
-        return "data:image/png;base64," + base64.b64encode(f.read()).decode("ascii")
-
-
-def load_assets() -> dict[str, str]:
-    return {
-        "s0": b64_img("scene_clean_f0.png"),
-        "s2": b64_img("scene_clean_f2.png"),
-        "p1": b64_img("portrait_f1.png"),
-        "mouth": b64_img("mouth_roi.png"),
-        "mel": b64_img("mel_spec.png"),
-    }
-
-
-DEFS = """
-<defs>
-  <marker id="mInk" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-    <path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="#1E293B"/>
-  </marker>
-  <marker id="mBlue" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-    <path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="#1D4ED8"/>
-  </marker>
-  <marker id="mTeal" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-    <path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="#0F766E"/>
-  </marker>
-  <marker id="mCrim" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-    <path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="#BE123C"/>
-  </marker>
-  <marker id="mAmb" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-    <path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="#B45309"/>
-  </marker>
-  <marker id="mPurp" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-    <path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="#4F46E5"/>
-  </marker>
-  <filter id="sh" x="-5%" y="-5%" width="110%" height="114%">
-    <feDropShadow dx="0" dy="1.5" stdDeviation="2.0" flood-color="#0F172A" flood-opacity="0.06"/>
-  </filter>
-  <linearGradient id="gHero" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#0F172A"/>
-    <stop offset="100%" stop-color="#1E3A8A"/>
-  </linearGradient>
-  <radialGradient id="gMan" cx="50%" cy="50%" r="50%">
-    <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.38"/>
-    <stop offset="56%" stop-color="#93C5FD" stop-opacity="0.22"/>
-    <stop offset="86%" stop-color="#DBEAFE" stop-opacity="0.12"/>
-    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
-  </radialGradient>
-</defs>
-"""
-
-
-def svg_hat(cx: float, top_y: float, col: str = "#0F172A", w: float = 2.9, h: float = 2.2) -> str:
-    return (
-        f'<polyline points="{cx-w:.1f},{top_y+h:.1f} {cx:.1f},{top_y:.1f} {cx+w:.1f},{top_y+h:.1f}" '
-        f'fill="none" stroke="{col}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>'
-    )
-
-
-def svg_flame(cx: float, cy: float, s: float = 1.0) -> str:
-    return (
-        f'<g transform="translate({cx:.1f},{cy:.1f}) scale({s:.2f})">'
-        f'<path d="M 0,-6.2 C 2.4,-3.2 4.6,-0.8 4.4,2.2 C 4.2,4.8 2.3,6.4 0,6.4 C -2.3,6.4 -4.2,4.8 -4.4,2.2 C -4.6,-0.4 -2.8,-2.4 -1.6,-3.6 C -1.4,-1.8 -0.4,-1.2 0,-2.6 Z" fill="#F97316" stroke="#C2410C" stroke-width="0.7"/>'
-        f'<path d="M 0.2,-1.2 C 1.4,0.4 2.1,1.8 1.9,3.3 C 1.7,4.6 0.9,5.3 0,5.3 C -0.9,5.3 -1.8,4.5 -1.8,3.2 C -1.8,1.9 -0.8,0.6 0.2,-1.2 Z" fill="#FDE047"/></g>'
-    )
-
-
-def svg_oplus(cx: float, cy: float, r: float = 7.8, col: str = "#1E293B", bg: str = "#FFFFFF") -> str:
-    d = r * 0.56
-    return (
-        f'<g><circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="{bg}" stroke="{col}" stroke-width="1.35"/>'
-        f'<line x1="{cx-d:.1f}" y1="{cy:.1f}" x2="{cx+d:.1f}" y2="{cy:.1f}" stroke="{col}" stroke-width="1.35"/>'
-        f'<line x1="{cx:.1f}" y1="{cy-d:.1f}" x2="{cx:.1f}" y2="{cy+d:.1f}" stroke="{col}" stroke-width="1.35"/></g>'
-    )
-
-
-def svg_odot(cx: float, cy: float, r: float = 7.4, col: str = "#1E293B", bg: str = "#FFFFFF") -> str:
-    return (
-        f'<g><circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="{bg}" stroke="{col}" stroke-width="1.35"/>'
-        f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="2.1" fill="{col}"/></g>'
-    )
-
-
-def img_box(x: float, y: float, w: float, h: float, href: str, stroke: str, cid: str, rx: float = 4.5) -> str:
-    return (
-        f'<g filter="url(#sh)"><clipPath id="{cid}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}"/></clipPath>'
-        f'<image href="{href}" x="{x}" y="{y}" width="{w}" height="{h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#{cid})"/>'
-        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="none" stroke="{stroke}" stroke-width="1.25"/></g>'
-    )
-
-
-def lower_tri(x: float, y: float, n: int, sz: float, col: str = "#60A5FA") -> str:
-    out = ["<g>"]
-    for r in range(n):
-        for c in range(n):
-            f = col if c <= r else "#FFFFFF"
-            out.append(
-                f'<rect x="{x+c*sz:.1f}" y="{y+r*sz:.1f}" width="{sz-0.8:.1f}" height="{sz-0.8:.1f}" '
-                f'fill="{f}" stroke="#334155" stroke-width="0.7"/>'
-            )
-    out.append("</g>")
-    return "".join(out)
-
-
-def spline_box(x: float, y: float, w: float, h: float, col: str = "#1D4ED8", bg: str = "#F8FAFC") -> str:
-    return (
-        f'<g><rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="4.5" fill="{bg}" stroke="#94A3B8" stroke-width="0.95"/>'
-        f'<line x1="{x+5:.1f}" y1="{y+h-5:.1f}" x2="{x+w-5:.1f}" y2="{y+5:.1f}" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="2,2"/>'
-        f'<path d="M {x+5:.1f},{y+h-5:.1f} C {x+w*0.28:.1f},{y+h-6:.1f} {x+w*0.44:.1f},{y+h*0.36:.1f} {x+w*0.66:.1f},{y+h*0.28:.1f} S {x+w*0.86:.1f},{y+7:.1f} {x+w-5:.1f},{y+5:.1f}" fill="none" stroke="{col}" stroke-width="2.0" stroke-linecap="round"/>'
-        f'<circle cx="{x+w*0.36:.1f}" cy="{y+h*0.64:.1f}" r="2.0" fill="{col}"/>'
-        f'<circle cx="{x+w*0.66:.1f}" cy="{y+h*0.28:.1f}" r="2.0" fill="{col}"/></g>'
-    )
-
-
-def TS(x: float, y: float, s: str, fs: float = 12.0, col: str = "#0F172A",
-       w: int = 400, anchor: str = "middle", italic: bool = False) -> str:
-    it = ' font-style="italic"' if italic else ""
-    return (f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{anchor}" font-family="{SERIF}" '
-            f'font-size="{fs}" font-weight="{w}" fill="{col}"{it}>{s}</text>')
-
-
-def mv(base: str, sub: str = "", fs: float = 12.0, italic_sub: bool = False, italic_base: bool = True) -> str:
-    b_it = ' font-style="italic"' if italic_base else ""
-    out = f'<tspan font-family="{SERIF}"{b_it}>{base}</tspan>'
-    if sub:
-        st = ' font-style="italic"' if italic_sub else ""
-        out += f'<tspan font-family="{SERIF}"{st} baseline-shift="sub" font-size="{fs*0.70:.1f}">{sub}</tspan>'
-    return out
-
-
-def sup(s: str, fs: float = 8.2, italic: bool = False) -> str:
-    it = ' font-style="italic"' if italic else ""
-    return f'<tspan font-family="{SERIF}"{it} baseline-shift="super" font-size="{fs:.1f}">{s}</tspan>'
-
-
-def R(x: float, y: float, w: float, h: float, fill: str = "#FFFFFF", stroke: str = "#334155",
-      sw: float = 1.25, rx: float = 10, sh: bool = True, dash: str = "") -> str:
-    f = ' filter="url(#sh)"' if sh else ""
-    d = f' stroke-dasharray="{dash}"' if dash else ""
-    return (f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{rx}" '
-            f'fill="{fill}" stroke="{stroke}" stroke-width="{sw}"{d}{f}/>')
-
-
-def A(x1: float, y1: float, x2: float, y2: float, col: str = "#1E293B",
-      sw: float = 1.5, mk: str = "mInk", dash: str = "") -> str:
-    d = f' stroke-dasharray="{dash}"' if dash else ""
-    m = f' marker-end="url(#{mk})"' if mk else ""
-    return f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{col}" stroke-width="{sw}"{d}{m}/>'
-
-
-def P(d: str, col: str = "#1E293B", sw: float = 1.5, mk: str = "mInk", dash: str = "") -> str:
-    ds = f' stroke-dasharray="{dash}"' if dash else ""
-    m = f' marker-end="url(#{mk})"' if mk else ""
-    return f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{sw}" stroke-linejoin="round" stroke-linecap="round"{ds}{m}/>'
-
-
-def dot(x: float, y: float, c: str, r: float = 2.6) -> str:
-    return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{c}" stroke="#FFFFFF" stroke-width="0.7"/>'
-
-
-def rot_text(cx: float, cy: float, s: str, fs: float, col: str = "#0F172A", w: int = 700) -> str:
-    return (f'<text x="{cx:.1f}" y="{cy+fs*0.34:.1f}" text-anchor="middle" font-family="{SERIF}" '
-            f'font-size="{fs}" font-weight="{w}" fill="{col}" transform="rotate(-90 {cx:.1f} {cy:.1f})">{s}</text>')
-
-
-def cyl_clean(cx: float, y: float, w: float, h: float, body_fill: str, cap_fill: str, stroke: str) -> str:
-    ry = min(3.8, h * 0.165)
-    x = cx - w / 2.0
-    ymid = y + ry + (h - 2 * ry) * 0.48
-    return (
-        f'<g>'
-        f'<path d="M {x:.1f},{y+ry:.1f} L {x:.1f},{y+h-ry:.1f} '
-        f'A {w/2:.1f},{ry:.1f} 0 0 0 {x+w:.1f},{y+h-ry:.1f} '
-        f'L {x+w:.1f},{y+ry:.1f} A {w/2:.1f},{ry:.1f} 0 0 1 {x:.1f},{y+ry:.1f} Z" '
-        f'fill="{body_fill}" stroke="{stroke}" stroke-width="1.15" stroke-linejoin="round"/>'
-        f'<path d="M {x:.1f},{ymid:.1f} A {w/2:.1f},{ry*0.92:.1f} 0 0 0 {x+w:.1f},{ymid:.1f}" '
-        f'fill="none" stroke="{stroke}" stroke-width="0.8" stroke-opacity="0.38"/>'
-        f'<ellipse cx="{cx:.1f}" cy="{y+ry:.1f}" rx="{w/2:.1f}" ry="{ry:.1f}" '
-        f'fill="{cap_fill}" stroke="{stroke}" stroke-width="1.15"/>'
-        f'</g>'
-    )
-
-
-def frame_stack(x: float, y: float, w: float, h: float, href: str, cid: str, n: int = 3) -> str:
-    return "".join(img_box(x + k * 4.5, y - k * 4.0, w, h, href, "#334155", f"{cid}{k}", 3.0)
-                   for k in range(n - 1, -1, -1))
-
-
-def waveform(x: float, y: float, w: float, h: float, col: str) -> str:
-    o = []
-    n = int(w / 3)
-    for i in range(n):
-        t = i / max(1, n - 1)
-        amp = (0.18 + 0.80 * abs(math.sin(6.5 * t * math.pi) * math.sin(2.1 * t * math.pi + 0.5))) * h / 2
-        cx, cy = x + i * 3 + 1.5, y + h / 2
-        o.append(f'<line x1="{cx:.1f}" y1="{cy-amp:.1f}" x2="{cx:.1f}" y2="{cy+amp:.1f}" '
-                 f'stroke="{col}" stroke-width="1.5" stroke-linecap="round"/>')
-    return "".join(o)
-
-
-def trap(x: float, y: float, w: float, h: float, fill: str, stroke: str, l1: str, l2: str) -> str:
-    pts = f"{x:.1f},{y:.1f} {x+w:.1f},{y+h*0.17:.1f} {x+w:.1f},{y+h*0.83:.1f} {x:.1f},{y+h:.1f}"
-    cx, cy = x + w * 0.46, y + h / 2
-    fs2 = 9.5 if len(l2) >= 10 else 10.5
-    return (f'<polygon points="{pts}" fill="{fill}" stroke="{stroke}" stroke-width="1.2" stroke-linejoin="round" filter="url(#sh)"/>'
-            + TS(cx, cy - 1.8, l1, 14.5, w=700)
-            + TS(cx, cy + 12.2, l2, fs2, "#334155"))
-
-
-def cube3(x: float, y: float, w: float, h: float, d: float, front: str, top: str, side: str) -> str:
-    o = [f'<polygon points="{x:.1f},{y:.1f} {x+d:.1f},{y-d:.1f} {x+w+d:.1f},{y-d:.1f} {x+w:.1f},{y:.1f}" fill="{top}" stroke="#1E293B" stroke-width="0.9"/>',
-         f'<polygon points="{x+w:.1f},{y:.1f} {x+w+d:.1f},{y-d:.1f} {x+w+d:.1f},{y+h-d:.1f} {x+w:.1f},{y+h:.1f}" fill="{side}" stroke="#1E293B" stroke-width="0.9"/>',
-         f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" fill="{front}" stroke="#1E293B" stroke-width="0.9"/>']
-    for i in (1, 2):
-        o.append(f'<line x1="{x+w*i/3:.1f}" y1="{y:.1f}" x2="{x+w*i/3:.1f}" y2="{y+h:.1f}" stroke="#1E293B" stroke-width="0.5" stroke-opacity="0.5"/>')
-        o.append(f'<line x1="{x:.1f}" y1="{y+h*i/3:.1f}" x2="{x+w:.1f}" y2="{y+h*i/3:.1f}" stroke="#1E293B" stroke-width="0.5" stroke-opacity="0.5"/>')
-    return "".join(o)
-
-
-def sq_tok(x: float, y: float, s: float, col: str, label: str) -> str:
-    return (f'<rect x="{x:.1f}" y="{y:.1f}" width="{s:.1f}" height="{s:.1f}" rx="3.2" fill="{col}" stroke="#1E293B" stroke-width="0.95" filter="url(#sh)"/>'
-            + TS(x + s / 2, y + s / 2 + 4.5, label, 13.4, "#FFFFFF", 700, italic=True))
-
-
-def ico_blob_clean(cx: float, cy: float, s: float = 0.52) -> str:
-    d = (f"M {cx-40*s:.1f},{cy+2*s:.1f} C {cx-46*s:.1f},{cy-26*s:.1f} {cx-14*s:.1f},{cy-40*s:.1f} {cx+10*s:.1f},{cy-30*s:.1f} "
-         f"C {cx+34*s:.1f},{cy-22*s:.1f} {cx+46*s:.1f},{cy+4*s:.1f} {cx+30*s:.1f},{cy+24*s:.1f} "
-         f"C {cx+14*s:.1f},{cy+42*s:.1f} {cx-24*s:.1f},{cy+38*s:.1f} {cx-36*s:.1f},{cy+20*s:.1f} Z")
-    o = [f'<path d="{d}" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.15"/>']
-    for dx, dy in ((-20, -6), (-9, -18), (6, -13), (17, -2), (-4, 5), (11, 14), (-16, 15)):
-        o.append(dot(cx + dx * s, cy + dy * s, BLUE, 2.2))
-    for dx, dy in ((0, 23), (23, -11)):
-        o.append(dot(cx + dx * s, cy + dy * s, RED, 2.2))
-    return "".join(o)
-
-
-def big_manifold(cx: float, cy: float, Rr: float) -> str:
-    o = [f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{Rr:.1f}" fill="url(#gMan)" stroke="#334155" stroke-width="1.15"/>',
-         f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{Rr*0.54:.1f}" fill="none" stroke="#86EFAC" stroke-width="{Rr*0.26:.1f}" stroke-opacity="0.60"/>',
-         f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{Rr*0.41:.1f}" fill="none" stroke="{GREEN}" stroke-width="1.1" stroke-dasharray="3,2"/>',
-         f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{Rr*0.67:.1f}" fill="none" stroke="{GREEN}" stroke-width="1.1" stroke-dasharray="3,2"/>',
-         f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{Rr*0.84:.1f}" fill="none" stroke="#94A3B8" stroke-width="0.85" stroke-dasharray="2,2.5"/>']
-    pr = 2.7
-    for a in (15, 60, 105, 150, 195, 240, 285, 330):
-        t = math.radians(a)
-        o.append(dot(cx + Rr * 0.54 * math.cos(t), cy + Rr * 0.54 * math.sin(t), BLUE, pr))
-    for rr, a in ((0.11, 35), (0.14, 210), (0.09, 125),
-                  (0.84, 38), (0.84, 112), (0.84, 168), (0.84, 232), (0.84, 308)):
-        t = math.radians(a)
-        o.append(dot(cx + Rr * rr * math.cos(t), cy + Rr * rr * math.sin(t), RED, pr))
-    return "".join(o)
-
-
-def ico_kernel_mini(cx: float, cy: float, r: float) -> str:
-    return (f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="url(#gMan)" stroke="#3B82F6" stroke-width="1.05"/>'
-            f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r*0.58:.1f}" fill="none" stroke="#2563EB" stroke-width="0.95" stroke-dasharray="2.5,1.8"/>'
-            + dot(cx + r * 0.14, cy - r * 0.14, "#BE123C", 1.9)
-            + dot(cx - r * 0.42, cy + r * 0.30, "#0F766E", 1.6)
-            + dot(cx + r * 0.44, cy + r * 0.26, "#D97706", 1.6))
-
-
-def decision_traj_card(x: float, y: float, w: float, h: float) -> str:
-    hdr_y = y + 16.0
-    div_y = y + 22.0
-
-    ax_x0, ax_x1 = x + 15.0, x + w - 13.0
-    ax_y0, ax_y1 = div_y + 7.5, y + h - 17.5
-    yth = ax_y0 + (ax_y1 - ax_y0) * 0.48
-
-    xs = [ax_x0 + (ax_x1 - ax_x0) * (i / 4.0) for i in range(5)]
-    yb = [ax_y1 - 6.0, ax_y1 - 8.0, ax_y1 - 9.2, ax_y1 - 10.0, ax_y1 - 10.5]
-    yr = [ax_y1 - 6.0, yth + 11.5, yth - 2.0, ax_y0 + 8.5, ax_y0 + 3.5]
-
-    def smooth_path(pts: list[tuple[float, float]]) -> str:
-        d = [f"M {pts[0][0]:.1f},{pts[0][1]:.1f}"]
-        for i in range(len(pts) - 1):
-            p0 = pts[max(0, i - 1)]
-            p1 = pts[i]
-            p2 = pts[i + 1]
-            p3 = pts[min(len(pts) - 1, i + 2)]
-            c1x = p1[0] + (p2[0] - p0[0]) / 6.0
-            c1y = p1[1] + (p2[1] - p0[1]) / 6.0
-            c2x = p2[0] - (p3[0] - p1[0]) / 6.0
-            c2y = p2[1] - (p3[1] - p1[1]) / 6.0
-            d.append(f"C {c1x:.1f},{c1y:.1f} {c2x:.1f},{c2y:.1f} {p2[0]:.1f},{p2[1]:.1f}")
-        return " ".join(d)
-
-    red_pts = list(zip(xs, yr))
-    blu_pts = list(zip(xs, yb))
-    x_stop, y_stop = xs[2], yr[2]
-
-    stop_txt = "stop "
-    w_stop = text_w(stop_txt, 10.2, bold=True)
-    w_m = text_w("m", 10.8, bold=True, italic=True)
-    lbl_x0 = x_stop - (w_stop + w_m) + 4.5
-    lbl_y = yth - 8.2
-
-    w_tprefix = (text_w("τ", 10.0, bold=True, italic=True)
-                 + text_w("base", 7.2, bold=True)
-                 + text_w("+", 10.0, bold=True) + 1.2)
-    w_delta = text_w("δ", 10.0, bold=True, italic=True)
-    tau_lbl = (
-        f'<text x="{ax_x0+1.5:.1f}" y="{yth-6.6:.1f}" text-anchor="start" font-family="{SERIF}" '
-        f'font-size="10.0" font-weight="700" fill="#BE123C">'
-        f'<tspan font-style="italic">τ</tspan><tspan baseline-shift="sub" font-size="7.2">base</tspan>+&#8202;'
-        f'<tspan font-style="italic">δ</tspan><tspan font-style="italic" baseline-shift="sub" font-size="7.2">M</tspan>'
-        f'</text>'
-        + svg_hat(ax_x0 + 1.5 + w_tprefix + w_delta * 0.56, yth - 16.8, "#BE123C", 2.4, 1.8)
-    )
-
-    out = [
-        R(x, y, w, h, "#FFFFFF", "#86EFAC", 1.15, 8.0, True),
-        TS(x + w / 2.0, hdr_y, "Anytime &amp; Offline Test", 11.4, "#166534", w=700),
-        f'<line x1="{x+8:.1f}" y1="{div_y:.1f}" x2="{x+w-8:.1f}" y2="{div_y:.1f}" stroke="#E2E8F0" stroke-width="0.9"/>',
-        f'<rect x="{ax_x0:.1f}" y="{ax_y0-2:.1f}" width="{ax_x1-ax_x0+3:.1f}" height="{yth-(ax_y0-2):.1f}" rx="2.5" fill="#FFF1F2"/>',
-        f'<line x1="{x_stop:.1f}" y1="{y_stop:.1f}" x2="{x_stop:.1f}" y2="{ax_y1:.1f}" stroke="#BE123C" stroke-width="1.0" stroke-dasharray="2.2,1.8"/>',
-        A(ax_x0, yth, ax_x1 + 3, yth, "#BE123C", 1.15, "", "3.5,2.2"),
-        tau_lbl,
-        f'<polyline points="{ax_x0:.1f},{ax_y0-2:.1f} {ax_x0:.1f},{ax_y1:.1f} {ax_x1+3:.1f},{ax_y1:.1f}" fill="none" stroke="#94A3B8" stroke-width="1.0"/>',
-    ]
-    for xi in xs:
-        out.append(f'<line x1="{xi:.1f}" y1="{ax_y1:.1f}" x2="{xi:.1f}" y2="{ax_y1+2.5:.1f}" stroke="#94A3B8" stroke-width="0.95"/>')
-
-    out.append(P(smooth_path(blu_pts), BLUE, 1.85, ""))
-    out.append(P(smooth_path(red_pts), "#BE123C", 2.05, ""))
-
-    for xb_i, yb_i in blu_pts:
-        out.append(dot(xb_i, yb_i, BLUE, 2.0))
-    for i, (xr_i, yr_i) in enumerate(red_pts):
-        if i not in (2, 4):
-            out.append(dot(xr_i, yr_i, "#BE123C", 2.1))
-
-    out.append(f'<circle cx="{x_stop:.1f}" cy="{y_stop:.1f}" r="5.0" fill="#FFFFFF" fill-opacity="0.6" stroke="#BE123C" stroke-width="1.15"/>')
-    out.append(dot(x_stop, y_stop, "#BE123C", 2.9))
-    out.append(TS(lbl_x0, lbl_y, stop_txt, 10.2, "#9F1239", 700, "start"))
-    out.append(TS(lbl_x0 + w_stop, lbl_y, "m", 10.8, "#9F1239", 700, "start", italic=True))
-    out.append(svg_hat(lbl_x0 + w_stop + w_m * 0.52, lbl_y - 9.0, "#9F1239", 2.5, 1.9))
-
-    out.append(f'<circle cx="{xs[4]:.1f}" cy="{yr[4]:.1f}" r="4.6" fill="#FFFFFF" fill-opacity="0.6" stroke="{NAVY}" stroke-width="1.1"/>')
-    out.append(dot(xs[4], yr[4], NAVY, 2.8))
-    out.append(TS(xs[4] - 1.5, yth - 8.2, mv("S", "M", 10.6, italic_sub=True), 10.6, NAVY, 700, "end"))
-
-    out.append(TS(xs[0], y + h - 4.0, "0.8 s", 10.0, "#64748B", 400, "middle"))
-    out.append(TS(xs[2], y + h - 4.0, "2.4 s", 10.0, "#64748B", 400, "middle"))
-    out.append(TS(xs[4] - 1.0, y + h - 4.0, "4.0 s", 10.0, NAVY, 700, "end"))
-    return "".join(out)
-
-
-def build_centered_legend(W: int, cy: float) -> str:
-    fs = 12.0
-    items = [
-        ("flame", 15.0, "trainable (authentic only)", 0.0),
-        ("bdot", 11.5, "authentic", 0.0),
-        ("rdot", 11.5, "synthetic", 0.0),
-        ("shell", 21.5, "typical shell ", text_w("ϕ", fs, italic=True) + text_w("κ", fs * 0.70, italic=True)),
-    ]
-    gap = 34.0
-    widths = [ico_w + text_w(txt, fs) + extra_w for _, ico_w, txt, extra_w in items]
-    total_w = sum(widths) + gap * (len(items) - 1)
-    x = (W - total_w) / 2.0
-    ty = cy + 4.2
-
-    pad_x = 22.0
-    out = [R(x - pad_x, cy - 12.0, total_w + 2 * pad_x, 24.0, "#F8FAFC", "#CBD5E1", 1.0, 12.0, False)]
-
-    for (kind, ico_w, txt, _), w_i in zip(items, widths):
-        if kind == "flame":
-            out.append(svg_flame(x + 4.5, cy - 0.5, 0.85))
-            out.append(TS(x + ico_w, ty, txt, fs, "#334155", anchor="start"))
-        elif kind == "bdot":
-            out.append(dot(x + 4.0, cy - 0.5, BLUE, 3.6))
-            out.append(TS(x + ico_w, ty, txt, fs, "#334155", anchor="start"))
-        elif kind == "rdot":
-            out.append(dot(x + 4.0, cy - 0.5, RED, 3.6))
-            out.append(TS(x + ico_w, ty, txt, fs, "#334155", anchor="start"))
-        elif kind == "shell":
-            out.append(R(x, cy - 6.0, 16.0, 11.5, "#DCFCE7", GREEN, 1.05, 2.2, False, "2.8,1.8"))
-            out.append(TS(x + ico_w, ty, "typical shell " + mv("ϕ", "κ", fs, italic_sub=True), fs, "#334155", anchor="start"))
-        x += w_i + gap
-    return "".join(out)
-
-
-def build_fig1() -> None:
-    a = load_assets()
-    W, H = 1060, 318
-    py, ph = 38, 272
-
-    s = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">',
-        f'<rect width="{W}" height="{H}" fill="#FFFFFF"/>',
-        DEFS,
-        build_centered_legend(W, 17.5),
-    ]
-
-    r1, r2, r3 = py + 52, py + 132, py + 210
-    s.append(frame_stack(18, r1 - 18, 58, 38, a["s2"], "vh4_s"))
-    s.append(TS(51, r1 + 34, "scene", 11.4, "#334155"))
-
-    s.append(frame_stack(18, r2 - 18, 58, 38, a["mouth"], "vh4_m"))
-    for lx, ly in ((41, r2 + 3), (55, r2 + 3), (48, r2 - 3), (48, r2 + 9)):
-        s.append(f'<circle cx="{lx:.1f}" cy="{ly:.1f}" r="1.6" fill="#FACC15" stroke="#B91C1C" stroke-width="0.55"/>')
-    s.append(TS(51, r2 + 34, "mouth ROI", 11.4, "#334155"))
-
-    s.append(R(18, r3 - 19, 67, 38, "#FFFFFF", "#94A3B8", 1.0, 4, False))
-    s.append(waveform(21, r3 - 15, 61, 30, BLUE))
-    s.append(TS(51, r3 + 33, "audio", 11.4, "#334155"))
-    s.append(TS(51, py + 262, "chunk " + mv("x", "m", 12.2, italic_sub=True), 12.2, w=700))
-
-    # Panel 1: Prefix-Invariant Causal Tokenizer
-    s.append(R(102, py, 280, ph, "#F8FAFC", "#94A3B8", 1.3, 12, False, "5,4"))
-    s.append(TS(242, py + 20, "Prefix-Invariant Causal Tokenizer", 13.2, "#0F172A", w=700))
-
-    rows = (
-        (r1, "v", "DINOv2", "#DBEAFE", "#3B82F6", "#93C5FD"),
-        (r2, "k", "Sim(2) lips", "#EDE9FE", "#8B5CF6", "#C4B5FD"),
-        (r3, "a", "WavLM/CLAP", "#FEF3C7", "#F59E0B", "#FDE68A"),
-    )
-    for cy_r, sub, cap, fill, col, light in rows:
-        s.append(A(86, cy_r, 113, cy_r, sw=1.45))
-        s.append(trap(115, cy_r - 21, 74, 42, fill, "#334155", mv("E", sub, 14.5, italic_sub=True), cap))
-        s.append(A(189, cy_r, 201, cy_r, sw=1.35))
-        s.append(cube3(203, cy_r - 11, 28, 25, 8, light, "#FFFFFF", col))
-        s.append(A(241, cy_r, 253, cy_r, sw=1.35))
-        s.append(sq_tok(255, cy_r - 11, 22, col, sub))
-
-    s.append(R(294, r2 - 38, 28, 76, "#FFFFFF", "#334155", 1.1, 4.5, False, "3,2"))
-    for ty_off, col in ((-32, "#3B82F6"), (-9, "#8B5CF6"), (14, "#F59E0B")):
-        s.append(f'<rect x="299" y="{r2+ty_off:.1f}" width="18" height="18" rx="2.5" fill="{col}" stroke="#1E293B" stroke-width="0.8"/>')
-    s.append(P(f"M 276,{r1:.1f} L 285,{r1:.1f} L 285,{r2-23:.1f} L 298,{r2-23:.1f}", sw=1.25))
-    s.append(A(276, r2, 298, r2, sw=1.25))
-    s.append(P(f"M 276,{r3:.1f} L 285,{r3:.1f} L 285,{r2+23:.1f} L 298,{r2+23:.1f}", sw=1.25))
-    s.append(A(322, r2, 336, r2, sw=1.45))
-
-    s.append(R(338, py + 34, 32, 220, "#E2E8F0", "#334155", 1.2, 6.5))
-    rot_lbl = (
-        "prefix state  "
-        + f'<tspan font-family="{SERIF}" font-style="italic">Z</tspan>'
-        + f'<tspan font-family="{SERIF}" baseline-shift="sub" font-size="9.0">1:</tspan>'
-        + f'<tspan font-family="{SERIF}" font-style="italic" baseline-shift="sub" font-size="9.0">m</tspan>'
-        + ", Σ"
-        + f'<tspan font-family="{SERIF}" baseline-shift="sub" font-size="9.0">≤</tspan>'
-        + f'<tspan font-family="{SERIF}" font-style="italic" baseline-shift="sub" font-size="9.0">m</tspan>'
-    )
-    s.append(rot_text(354, py + 144, rot_lbl, 12.8, "#0F172A"))
-
-    # Panel 2: Complementary Typicality Flows (F_innov, F_cross)
-    s.append(R(414, py, 268, ph, "#F5F3FF", "#8B5CF6", 1.3, 12, False, "5,4"))
-    p2_hdr = "Complementary Flows (" + mv("F", "innov", 12.8) + ", " + mv("F", "cross", 12.8) + ")"
-    s.append(TS(548, py + 20, p2_hdr, 12.8, "#5B21B6", w=700))
-
-    y_cond = py + 53
-    y_flow = py + 140
-    s.append(A(370, y_cond, 426, y_cond, "#7C3AED", 1.45, "mPurp"))
-    h_sub = (
-        f'<tspan font-family="{SERIF}" font-style="italic">H</tspan>'
-        f'<tspan font-family="{SERIF}" baseline-shift="sub" font-size="8.5">&lt;</tspan>'
-        f'<tspan font-family="{SERIF}" font-style="italic" baseline-shift="sub" font-size="8.5">m</tspan>'
-    )
-    s.append(TS(398, y_cond - 7, h_sub, 12.4, "#5B21B6", w=700))
-    s.append(A(370, y_flow, 424, y_flow, "#1E293B", 1.55, "mInk"))
-    s.append(TS(398, y_flow - 7, mv("Y", "m", 12.4, italic_sub=True), 12.4, "#0F172A", w=700))
-
-    s.append(R(428, py + 34, 240, 38, "#FFFFFF", "#7C3AED", 1.2, 7.5))
-    s.append(svg_flame(446, py + 53, 0.85))
-    s.append(TS(554, py + 57, "Causal Conditioner (" + mv("F", "innov", 12.2) + ")", 12.2, "#5B21B6", w=700))
-
-    s.append(ico_blob_clean(451, y_flow, 0.52))
-    s.append(A(476, y_flow, 490, y_flow, sw=1.4))
-
-    s.append(R(492, py + 98, 80, 84, "#FFFFFF", "#1D4ED8", 1.2, 7.5))
-    s.append(lower_tri(520, py + 107, 3, 8.2))
-    s.append(TS(532, py + 153, "Whiten", 12.4, "#1D4ED8", w=700))
-    s.append(TS(532, py + 172, mv("L", "θ", 11.4, italic_sub=True) + sup("−1", 8.0) + " | Schur", 11.0, "#0F172A"))
-
-    s.append(A(572, y_flow, 586, y_flow, "#1D4ED8", 1.45, "mBlue"))
-
-    s.append(R(588, py + 98, 80, 84, "#FFFFFF", "#2563EB", 1.2, 7.5))
-    s.append(svg_flame(656, py + 110, 0.72))
-    s.append(spline_box(602, py + 107, 44, 29, "#2563EB", "#FFFFFF"))
-    s.append(TS(628, py + 153, "8-Bin RQS", 12.4, "#2563EB", w=700))
-    s.append(TS(628, py + 172, "spline " + mv("g", "θ", 11.4, italic_sub=True), 11.0, "#475569"))
-
-    s.append(A(532, py + 72, 532, py + 96, "#7C3AED", 1.25, "mPurp", "3,2"))
-    s.append(A(628, py + 72, 628, py + 96, "#7C3AED", 1.25, "mPurp", "3,2"))
-    s.append(TS(524, py + 88, mv("μ", "θ", 10.8, italic_sub=True) + ", " + mv("L", "θ", 10.8, italic_sub=True), 10.8, "#5B21B6", anchor="end"))
-
-    s.append(R(428, py + 200, 240, 56, "#FFFFFF", "#CBD5E1", 1.1, 7.5, False))
-    s.append(cyl_clean(455, py + 212, 23, 32, "#FDE68A", "#FFFBEB", "#B45309"))
-    s.append(TS(562, py + 224, "Real-Only MLE on " + mv("D", "fit", 12.4), 12.2, "#0F172A", w=700))
-    s.append(TS(562, py + 243, "zero synthetic supervision", 10.8, "#475569", italic=True))
-
-    # Panel 3: Typical-Shell & Conformal Scoring
-    s.append(R(714, py, 330, ph, "#F0FDF4", "#16A34A", 1.3, 12, False, "5,4"))
-    s.append(TS(879, py + 20, "Typical-Shell &amp; Conformal Scoring", 13.2, "#166534", w=700))
-
-    s.append(A(668, y_flow, 724, y_flow, "#1E293B", 1.55, "mInk"))
-    s.append(TS(687.0, y_flow - 6.5, "u", 12.4, "#0F172A", w=700, anchor="start", italic=True))
-    s.append(TS(694.5, y_flow - 3.0, "m", 8.5, "#0F172A", w=700, anchor="start", italic=True))
-    s.append(TS(694.5, y_flow - 12.2, "(1,2)", 7.8, "#0F172A", w=700, anchor="start"))
-
-    s.append(big_manifold(778, y_flow, 52))
-    s.append(R(724, py + 200, 114, 56, "#FFFFFF", "#86EFAC", 1.05, 7.5, False))
-    for k, (col, txt) in enumerate(((BLUE, "in typical shell"),
-                                    (RED, "over-typical core"),
-                                    (RED, "atypical tail"))):
-        yy = py + 215.5 + k * 15.8
-        s.append(dot(733, yy - 3.5, col, 2.8))
-        s.append(TS(742, yy, txt, 10.5, "#334155", anchor="start"))
-
-    s.append(R(848, py + 34, 186, 100, "#FFFFFF", "#86EFAC", 1.15, 8.0, True))
-    s.append(ico_kernel_mini(867, py + 48.0, 8.8))
-    s.append(TS(882, py + 52.0, "2D Framing &amp; Gate", 11.6, "#0F766E", w=700, anchor="start"))
-    s.append(f'<line x1="856" y1="{py+59.0:.1f}" x2="1026" y2="{py+59.0:.1f}" stroke="#E2E8F0" stroke-width="0.9"/>')
-
-    y_open = py + 77.5
-    y_face = py + 111.5
-    y_sum = (y_open + y_face) / 2.0
-    s.append(P(f"M 830,{y_flow:.1f} L 839,{y_flow:.1f} L 839,{y_open:.1f} L 854,{y_open:.1f}", "#1D4ED8", 1.35, "mBlue"))
-    s.append(P(f"M 839,{y_flow:.1f} L 839,{y_face:.1f} L 854,{y_face:.1f}", "#B45309", 1.35, "mAmb"))
-
-    s.append(R(856, y_open - 10.5, 52, 21, "#EFF6FF", "#1D4ED8", 1.15, 5.0, False))
-    s.append(TS(882.0, y_open + 3.8, "ψ(" + mv("z", "open", 10.6) + ")", 10.6, "#1E3A8A", w=700))
-    s.append(R(856, y_face - 10.5, 52, 21, "#FEF3C7", "#B45309", 1.15, 5.0, False))
-    s.append(TS(882.0, y_face + 3.8, "ψ(" + mv("z", "face", 10.6) + ")", 10.6, "#92400E", w=700))
-
-    s.append(A(908, y_open, 922, y_open, "#1D4ED8", 1.3, ""))
-    s.append(A(908, y_face, 922, y_face, "#B45309", 1.3, ""))
-    s.append(svg_odot(929, y_open, 5.8, "#1D4ED8"))
-    s.append(svg_odot(929, y_face, 5.8, "#B45309"))
-    s.append(TS(929, y_open - 10.2, "1−" + mv("g", "m", 10.0, italic_sub=True), 10.0, "#1E40AF", w=700))
-    s.append(TS(929, y_face + 16.0, mv("g", "m", 10.2, italic_sub=True), 10.2, "#92400E", w=700))
-
-    s.append(P(f"M 935,{y_open:.1f} L 957,{y_open:.1f} L 957,{y_sum-7:.1f}", "#1E293B", 1.3, ""))
-    s.append(P(f"M 935,{y_face:.1f} L 957,{y_face:.1f} L 957,{y_sum+7:.1f}", "#1E293B", 1.3, ""))
-    s.append(svg_oplus(957, y_sum, 6.8, "#1E293B"))
-
-    s.append(A(964, y_sum, 979, y_sum, "#1E293B", 1.35, "mInk"))
-    s.append(R(981, y_sum - 11.5, 45, 23, "url(#gHero)", "#0F172A", 0.8, 11.5, True))
-    s.append(TS(1003.5, y_sum + 4.3, mv("S", "m", 12.6, italic_sub=True), 12.6, "#FFFFFF", w=700))
-
-    s.append(A(941, py + 134, 941, py + 144, "#1E293B", 1.4, "mInk"))
-    s.append(decision_traj_card(848, py + 146, 186, 110))
-
-    s.append("</svg>")
-    svg_str = "\n".join(s)
-
-    html_path = FIG_DIR / "fig1_overview.html"
-    pdf_path = FIG_DIR / "fig1_overview.pdf"
-    html = f"""<!DOCTYPE html>
-<html><head><meta charset="utf-8"><title>M-CTF Architecture</title>
-<style>
-  @page {{ size: {W}px {H}px; margin: 0; }}
-  html, body {{ margin: 0; padding: 0; width: {W}px; height: {H}px; overflow: hidden; background: #ffffff; }}
-  svg {{ display: block; width: {W}px; height: {H}px; }}
-</style></head>
-<body>{svg_str}</body></html>"""
-    html_path.write_text(html, encoding="utf-8")
-
-    chrome = (
-        shutil.which("google-chrome")
-        or shutil.which("chromium")
-        or "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-    )
-    if Path(chrome).exists():
-        subprocess.run(
-            [chrome, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
-             f"--print-to-pdf={pdf_path}", f"file://{html_path}"],
-            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+OUT_PDF = REPO_ROOT / "results" / "figures" / "fig1_overview.pdf"
+OUT_PNG = REPO_ROOT / "assets" / "fig1_overview.png"
+
+for fp in sorted(ASSET_DIR.glob("Lato-*.ttf")):
+    fontManager.addfont(str(fp))
+
+sans = "Lato" if any(ASSET_DIR.glob("Lato-*.ttf")) else "DejaVu Sans"
+sans_semi = "Lato Semibold" if (ASSET_DIR / "Lato-Semibold.ttf").exists() else sans
+ser = "STIXGeneral"
+
+mpl.rcParams.update({
+    "font.family": sans,
+    "font.size": 8,
+    "mathtext.fontset": "stix",
+    "pdf.fonttype": 42,
+    "ps.fonttype": 42,
+    "lines.solid_capstyle": "round",
+    "lines.dash_capstyle": "round",
+    "lines.solid_joinstyle": "round",
+    "axes.unicode_minus": True,
+})
+
+ink = "#101114"
+slate = "#404247"
+time_color, schur_color = "#334E70", "#9A6045"
+
+
+def mix(c: str, x: float, b: str = "white") -> np.ndarray:
+    return np.array(to_rgb(c)) * x + np.array(to_rgb(b)) * (1.0 - x)
+
+
+def build_minimal_v5_overview() -> None:
+    clip = json.loads((ASSET_DIR / "speaker.json").read_text(encoding="utf-8"))
+    W, H = 486, 145
+    f = plt.figure(figsize=(W / 72, H / 72))
+    a = f.add_axes((0, 0, 1, 1), xlim=(0, W), ylim=(H, 0))
+    a.set_axis_off()
+
+    def t(x, y, s, sz=7.5, c=ink, b=False, ha="center", family=None, rot=0, z=12, style="normal", halo=0):
+        obj = a.text(
+            x, y, s, ha=ha, va="center", fontsize=sz, fontfamily=family or sans,
+            fontweight="bold" if b else "normal", fontstyle=style, rotation=rot,
+            color=c, zorder=z, linespacing=1.04,
         )
-        pdffonts = shutil.which("pdffonts")
-        if pdffonts:
-            fonts = subprocess.check_output([pdffonts, str(pdf_path)], text=True)
-            assert "Type 3" not in fonts, f"Type-3 font detected in {pdf_path}!\n{fonts}"
-        pdftoppm = shutil.which("pdftoppm")
-        if pdftoppm:
-            subprocess.run([pdftoppm, "-png", "-r", "300", "-singlefile", str(pdf_path), str(PREV_DIR / "fig1_overview")], check=True)
-        print(f"Saved {pdf_path}")
-    else:
-        print(f"Wrote {html_path} (install Chrome/Chromium to export vector PDF)")
+        if halo:
+            obj.set_path_effects([pe.withStroke(linewidth=halo, foreground="white")])
+        return obj
+
+    def line(x, y, x2, y2, c=ink, lw=0.65, ls="-", z=2, alpha=1):
+        a.plot([x, x2], [y, y2], c=c, lw=lw, ls=ls, zorder=z, alpha=alpha)
+
+    def seg(xy, c=ink, lw=0.65, ls="-", z=2):
+        a.plot(*np.array(xy).T, lw=lw, color=c, ls=ls, zorder=z)
+
+    def rect(x, y, w, h, c, edge="none", lw=0.4, z=1, alpha=1):
+        a.add_patch(Rectangle((x, y), w, h, fc=c, ec=edge, lw=lw, zorder=z, alpha=alpha))
+
+    def poly(xy, c, edge="none", lw=0.55, z=1, alpha=1):
+        a.add_patch(Polygon(xy, fc=c, ec=edge, lw=lw, joinstyle="round", zorder=z, alpha=alpha))
+
+    def dot(x, y, c, r=1.5, ec="none", lw=0.5, z=7):
+        a.add_patch(Circle((x, y), r, fc=c, ec=ec, lw=lw, zorder=z))
+
+    def path(pts, c=ink, lw=0.65, fc="none", z=3, alpha=1, ls="-"):
+        pat = MP(pts, [MP.MOVETO] + [MP.CURVE4] * (len(pts) - 1))
+        a.add_patch(PathPatch(pat, edgecolor=c, facecolor=fc, lw=lw, capstyle="round", zorder=z, alpha=alpha, ls=ls))
+
+    def arrow(x, y, X, Y, c=slate, lw=0.75, head=3.4, z=5, ls="-"):
+        dx, dy = X - x, Y - y
+        L = np.hypot(dx, dy)
+        u, v = dx / L, dy / L
+        tx, ty = X - head * u, Y - head * v
+        line(x, y, tx + u * 0.6, ty + v * 0.6, c, lw, ls, z)
+        poly([(X, Y), (tx + v * head * 0.5, ty - u * head * 0.5), (tx - v * head * 0.5, ty + u * head * 0.5)], c, z=z + 0.1)
+
+    def cells(x, y, w, h, arr, cmap, lo=0, hi=1, gap=0, z=3):
+        arr = np.asarray(arr)
+        nr, nc = arr.shape
+        gy, gx = np.mgrid[0:nr, 0:nc]
+        dx = w / nc
+        dy = h / nr
+        origin = np.stack((x + gx * dx, y + gy * dy), axis=-1).reshape((-1, 1, 2))
+        bounds = origin + np.array([[gap, gap], [dx - gap, gap], [dx - gap, dy - gap], [gap, dy - gap]])
+        col = cmap(np.clip((arr - lo) / (hi - lo), 0, 1)).reshape((-1, 4))
+        a.add_collection(PolyCollection(
+            bounds, facecolors=col, edgecolors="face" if gap <= 0 else "none",
+            linewidth=0.14, antialiaseds=False, zorder=z,
+        ))
+
+    def colormap(*cols):
+        return LinearSegmentedColormap.from_list("series", cols)
+
+    panel = plt.imread(ASSET_DIR / "speaker_waveform_panel.png")
+    width = 429.82 / 5.94
+    height = width * panel.shape[0] / panel.shape[1]
+    target = f.add_axes(((6.09 / 5.94) / W, (H - 123.07 / 5.94 - height) / H, width / W, height / H))
+    target.imshow(panel, interpolation="none", aspect="auto")
+    target.set_axis_off()
+
+    B, G, K, S = time_color, schur_color, ink, slate
+    control = "#636B74"
+    mid = 75.6
+
+    def title(x, y, s):
+        a.text(x, y, s, fontsize=10.73, color="#0B0C0E", fontfamily=ser, fontweight="bold", va="baseline", ha="center", zorder=12)
+
+    def txt(x, y, word, sz=8.05, c=K, b=False):
+        return t(x, y, word, sz, c, b)
+
+    def flow(x, xx, y):
+        arrow(x, y, xx, y, S, 0.732, 3.13)
+
+    def ctrl(x, y, end):
+        arrow(x, y, x, end, control, 0.605, 2.77, ls=(0, (1.95, 1.55)))
+
+    def minus(x, y, col):
+        dot(x, y, "white", 5.9, col, 0.92)
+        line(x - 2.6, y, x + 2.6, y, col, 1.0, z=9)
+
+    def branch(x, y, yy, to, r=2.6):
+        line(x, y, x, yy + r, S, 0.73)
+        path([(x, yy + r), (x, yy + 0.4477 * r), (x + 0.4477 * r, yy), (x + r, yy)], S, 0.73)
+        flow(x + r, to, yy)
+
+    def rqs(x, y, w, h, c, axes):
+        X = np.array([0, 0.395, 0.723, 1.0])
+        Y = np.array([0, 0.28, 0.87, 1.0])
+        D = np.array([0.19, 2.11, 0.98, 0.27])
+        left = x - w / 2
+        bot = y + h / 2
+        if axes:
+            seg([(left, bot - h - 0.37), (left, bot), (left + w + 0.4, bot)], "#999EA5", 0.5)
+        line(left, bot, left + w, bot - h, mix(c, 0.4), 0.58, (0, (1.4, 1.51)))
+        for i in range(3):
+            dx = X[i + 1] - X[i]
+            dy = Y[i + 1] - Y[i]
+            s = dy / dx
+            z = np.linspace(0, 1, 70)
+            m = z * (1 - z)
+            v = Y[i] + dy * (s * z * z + D[i] * m) / (s + (D[i] + D[i + 1] - 2 * s) * m)
+            seg(np.c_[left + w * (X[i] + z * dx), bot - h * v], c, 1.07)
+        for i in (range(4) if axes else (1, 2)):
+            dot(left + w * X[i], bot - h * Y[i], c, 1.06 if axes else 0.94, "white", 0.34)
+
+    title(37.0, 9.55, "Causal input")
+    title(192.6, 9.55, "Temporal innovation flows")
+    title(387.05, 9.55, "Scene calibration")
+    title(192.6, 83.02, "Cross-modal Schur residuals")
+
+    arrow(37, 83.28, 37, 90.96, S, 0.76, 3.13)
+    a.add_patch(FancyBboxPatch((1.82, 92.05), 70.35, 17.26, boxstyle="round,pad=0,rounding_size=1.8", fc="white", ec="#A5A9AD", linewidth=0.65, zorder=3))
+    txt(37.0, 100.77, "Frozen encoders", 8.23)
+    for x, k, tag in [(18.34, "g", "Face gate"), (55.93, "c", "Framing")]:
+        arrow(x, 109.69, x, 117.65, S, 0.72, 3.09)
+        txt(x, 124.23, tag, 7.66)
+        txt(x, 135.16, "$" + k + "_m$", 10.44)
+
+    y = 46.35
+    hi = 100.77
+    lo = 124.38
+    seg([(72.25, hi), (81.18, hi), (81.18, y)], S, 0.735)
+    dot(81.18, hi, S, 1.0)
+    cx, wh, spx = 147.37, 192.28, 232.46
+    txt(101.9, 20.85, r"$Y_t$", 10.5)
+    txt((cx + spx) / 2, 20.83, r"Context $H_t$", 8.15)
+    for xx, sign, yy in [(cx, -1, 38.77), (spx, 1, 34.17)]:
+        seg([(xx, 23.6), (xx, 20.83), ((cx + spx) / 2 + sign * 23.76, 20.83)], control, 0.573)
+        ctrl(xx, 23.6, yy)
+    ctrl(wh, 26.01, 34.71)
+    txt(cx + 8.4, 32.55, r"$\mu_\theta$", 9.31, S)
+    flow(81.18, 92.63, y)
+    for j in range(3):
+        x = 94.62 + 2.93 * j
+        yy = y - 8.32 - 0.99 * j
+        w_p, dy_p, h_p = 7.64, 2.59, 19.0
+        poly([(x, yy), (x + w_p, yy - dy_p), (x + w_p, yy + h_p - dy_p), (x, yy + h_p)], mix(B, 0.085), B, 0.504, 3 + j)
+        if j == 2:
+            for k, v in enumerate([0.49, 0.28, 0.68, 0.42, 0.56]):
+                top = yy + k * h_p / 5
+                poly([(x + 0.2, top + 0.27), (x + w_p - 0.2, top - dy_p + 0.42), (x + w_p - 0.2, top - dy_p + 3.53), (x + 0.2, top + 3.4)], mix(B, v), z=6)
+    flow(110.12, cx - 6.8, y)
+    minus(cx, y, B)
+    flow(cx + 6.83, wh - 11.84, y)
+    for i in range(6):
+        for j in range(i + 1):
+            strength = 0.96 if i == j else 0.165 + 0.074 * ((i + 2 * j) % 6)
+            rect(wh - 9.51 + j * 3.214, y - 9.5 + i * 3.214, 2.94, 2.94, mix(B, strength))
+    flow(wh + 11.87, spx - 12.93, y)
+    rqs(spx, y, 21.0, 18.9, B, True)
+    for x, s_lbl in [(101.9, "Increment"), (cx, "Center"), (wh, "Whiten"), (spx, "Spline")]:
+        txt(x, 65.06, s_lbl, 8.01)
+
+    hx, right = 260.66, 303.25
+    flow(spx + 13.0, hx - 1.93, y)
+    txt(251.61, 38.95, r"$u_t$", 10.0)
+    U = np.asarray(clip["U"])
+    D = U[24:40, :12].T
+    cmap = colormap("#455F80", "#9BAFC5", "#EEEFEF", "#CBBDB5", "#91694E")
+    hh = 17.12
+    dx = (right - hx) / D.shape[1]
+    cells(hx, y - hh / 2, right - hx, hh, D, cmap, -2.45, 2.45, gap=0.061)
+    for length, d, lbl_txt in [(2, -1, r"Signed lags $D_{1,2}$"), (3, 1, "1/3-step energy")]:
+        left = right - length * dx
+        near = y + d * (hh * 0.5 + 1.04)
+        far = near + d * 2.47
+        label_y = y + d * 19.25
+        center = (left + right) * 0.5
+        seg([(left + 0.04, near), (left + 0.04, far), (right - 0.04, far), (right - 0.04, near)], B, 0.69)
+        seg([(center, far), (center, label_y), (296.5, label_y)], B, 0.53)
+        t(295.0, label_y, lbl_txt, 7.0, K, ha="right")
+
+    line(81.18, hi, 81.18, lo, S, 0.735)
+    flow(81.18, 86.2, hi)
+    txt(103.0, hi - 8.6, r"$a_m$", 9.4)
+    txt(103.0, hi + 0.4, "Predictor", 7.85)
+    flow(81.18, 87.65, lo)
+    txt(103.0, lo - 0.4, "Target", 7.85)
+    txt(103.0, lo + 9.2, r"$b_m$", 9.4)
+
+    mat, sub, res = 130.89, 147.37, 163.46
+    flow(118.2, mat - 9.56, hi)
+    M_mat = np.array([
+        [0.24, 0.37, 0.68, 0.39, 0.45, 0.16],
+        [0.39, 0.59, 0.25, 0.45, 0.26, 0.76],
+        [0.38, 0.35, 0.82, 0.23, 0.53, 0.71],
+        [0.19, 0.67, 0.29, 0.75, 0.49, 0.37],
+        [0.61, 0.29, 0.42, 0.58, 0.21, 0.53],
+        [0.39, 0.44, 0.64, 0.28, 0.82, 0.47],
+    ])
+    cells(mat - 7.82, hi - 7.82, 15.64, 15.64, M_mat, colormap("#FBF8F5", G), gap=0.114)
+    txt(mat, 114.77, "Ridge", 7.76)
+    r = 1.97
+    line(mat + 9.44, hi, sub - r, hi, S, 0.703)
+    path([(sub - r, hi), (sub - 0.4477 * r, hi), (sub, hi + 0.4477 * r), (sub, hi + r)], S, 0.703)
+    arrow(sub, hi + r, sub, lo - 6.76, S, 0.703, 3.0)
+    txt(sub + 8.24, 110.01, r"$\hat b_m$", 9.46, S)
+    flow(116.66, sub - 6.79, lo)
+    minus(sub, lo, mix(G, 0.77, "#212226"))
+    flow(sub + 6.75, res - 4.92, lo)
+    for j, v in enumerate([0.37, 0.54, 0.3, 0.83, 0.46, 0.68]):
+        rect(res - 3.28, lo - 7.03 + j * 2.414, 6.56, 2.125, mix(G, v))
+    txt(res, 137.23, r"$r_m$", 9.92)
+    split_s = 170.37
+    line(res + 4.60, lo, split_s, lo, S, 0.73)
+    dot(split_s, lo, S, 0.94)
+
+    def projection(x, y, orthogonal):
+        slope = np.deg2rad(12)
+        u_vec = np.array([np.cos(slope), -np.sin(slope)])
+        n_vec = np.array([u_vec[1], -u_vec[0]])
+        center = np.array([x, y + (2.58 if orthogonal else 0.0)])
+        v_vec = np.array([1.18, -3.78])
+        points = [center + 7.58 * i * u_vec + j * v_vec for i, j in [(-1, -1), (1, -1), (1, 1), (-1, 1)]]
+        poly(points, mix(G, 0.041), mix(G, 0.648), 0.502, z=4)
+        color = "#73432E"
+        if orthogonal:
+            side = 2.57
+            seg([center + side * n_vec, center + side * (u_vec + n_vec), center + side * u_vec, center], mix(color, 0.86), 0.52, z=5)
+            origin, end = center, center + 10.87 * n_vec
+        else:
+            origin, end = center - 5.94 * u_vec, center + 6.35 * u_vec
+        arrow(*origin, *end, color, 0.985, 2.95, z=7)
+
+    def cosine_icon(cx_i, cy_i):
+        o = np.array([cx_i - 5.8, cy_i + 4.0])
+        arrow(o[0], o[1], cx_i + 6.2, cy_i + 2.2, mix(G, 0.85), 0.92, 2.7, z=6)
+        arrow(o[0], o[1], cx_i + 3.4, cy_i - 5.0, "#73432E", 0.92, 2.7, z=6)
+        ang = np.linspace(-0.15, -0.78, 24)
+        arc = np.c_[o[0] + 5.6 * np.cos(ang), o[1] + 5.6 * np.sin(ang)]
+        seg(arc, mix(G, 0.7), 0.65, z=5)
+
+    branch(split_s, lo, hi, 178.40)
+    flow(split_s, 178.40, lo)
+    for j, (yy, word) in enumerate([(hi, "Principal"), (lo, "Orthogonal")]):
+        projection(189.36, yy, j)
+        txt(220.88, yy, word, 7.8)
+        flow(243.13, 250.05, yy)
+        if not j:
+            cosine_icon(259.19, yy)
+        else:
+            for k, clr in zip((1, 0.648, 0.31), (0.61, 0.81, 1.0)):
+                a.add_patch(Ellipse((259.19, yy), 14.87 * k, 9.18 * k, angle=-30, facecolor=mix(G, (1.04 - k) * 0.159), edgecolor=mix(G, clr), linewidth=0.644, zorder=5 + clr))
+    for yy, label in [(hi, "Cosine & gap"), (lo, "Mahalanobis")]:
+        t(268.54, yy, label, 7.81, ha="left")
+
+    tail = 329.49
+    split = 357.72
+
+    def elbow(x0, x1, y0, y1):
+        d = np.sign(y1 - y0)
+        r_e = 2.73
+        line(x0, y0, x1 - r_e, y0, S, 0.73)
+        path([(x1 - r_e, y0), (x1 - 0.4477 * r_e, y0), (x1, y0 + d * 0.4477 * r_e), (x1, y0 + d * r_e)], S, 0.73)
+        arrow(x1, y0 + d * r_e, x1, y1, S, 0.73, 3.0)
+
+    elbow(right + 2.32, tail, y, 59.35)
+    elbow(311.5, tail - 9.77, hi, 85.10)
+    elbow(313.79, tail + 9.77, lo, 85.10)
+    txt(tail, 65.18, "Tail penalties", 7.39, K, True)
+    txt(tail, 77.06, r"$h_q(v_q)$", 10.15, K)
+    line(tail + 19.55, mid, split, mid, S, 0.738)
+    dot(split, mid, S, 1.03)
+
+    def field(x, y_f, local):
+        blue = "#3A526C"
+        height_f = 14.32
+        width_f = 1.0 / np.sqrt(2 * 4.35)
+
+        def kernel(u, v):
+            return np.exp(-0.5 * (u * u + v * v) / width_f ** 2) if local else 1.0
+
+        def project(u, v):
+            base_y = y_f + (3.09 if local else height_f - 0.2)
+            return x + 0.886 * (14.50 * u - 10.25 * v), base_y + 0.777 * (4.80 * u + 6.79 * v) - height_f * kernel(u, v)
+
+        n = 8
+        grid = np.linspace(-1, 1, n + 1)
+        d_g = 2 / n
+        for i, u in enumerate(grid[:-1]):
+            for j, v in enumerate(grid[:-1]):
+                z = 5 + 2 * (i + j)
+                coords = [(u, v), (u + d_g, v), (u + d_g, v + d_g), (u, v + d_g), (u, v)]
+                pts = [project((1 - q) * a0 + q * c0, (1 - q) * b0 + q * e0) for ((a0, b0), (c0, e0)) in zip(coords, coords[1:]) for q in np.arange(10) / 10]
+                shade = 0.056 + 0.41 * kernel(u + d_g / 2, v + d_g / 2) if local else 0.112
+                fill = mix(blue, shade)
+                poly(pts, fill, fill, 0.19, z)
+                seg(pts + [pts[0]], mix(blue, 0.602), 0.305, z=z + 0.5)
+        curve = [project(u, -4.8 * u / 6.79) for u in np.linspace(-1, 1, 151)]
+        seg(curve, "white", 1.60, z=69)
+        seg(curve, "#915C43", 0.89, z=70)
+        if local:
+            dot(*project(0, 0), "#915C43", 1.33, "white", 0.4, 72)
+
+    rx = 387.58
+    gx = 450.55
+    rank_labels = [r"$p_O$", r"$p_F,\,p_T$"]
+    for j, regime in enumerate(["Open", "Face"]):
+        sy = [40.32, 110.88][j]
+        d = 2 * j - 1
+        r_b = 3.32
+        line(split, mid, split, sy - d * r_b, S, 0.72)
+        path([(split, sy - d * r_b), (split, sy - d * r_b * 0.4477), (split + r_b * 0.4477, sy), (split + r_b, sy)], S, 0.72)
+        flow(split + r_b, rx - 23.7, sy)
+        txt(rx, sy - (18.59 if not j else 19.98), regime, 8.78, K, True)
+        field(rx, sy, j)
+        txt(rx, sy + (16.68 if not j else 17.67), ("Source-weighted" if not j else r"Local weights at $c_m$"), 7.55)
+        x = rx + 24.19
+        txt(x + (5.8 if not j else 8.8), sy + d * 8.4, rank_labels[j], 9.4)
+        e = gx - 14.18
+        yy = mid + d * 4.35
+        line(x, sy, x + 3.63, sy, S, 0.73)
+        path([(x + 3.63, sy), (x + 14.75, sy), (e - 14.78, yy), (e - 4.14, yy)], S, 0.743)
+        flow(e - 4.14, e, yy)
+
+    txt(gx, mid - 25.18, r"$g_m$", 10.49)
+    ctrl(gx, mid - 19.56, mid - 10.56)
+    t(gx, mid - 0.22, "Gated\nCauchy", 8.05, K, family=sans_semi)
+    arrow(gx + 14.0, mid, 470.52, mid, S, 0.751, 3.11)
+    txt(478.53, mid + 0.34, r"$S_m$", 10.99)
+
+    OUT_PDF.parent.mkdir(parents=True, exist_ok=True)
+    OUT_PNG.parent.mkdir(parents=True, exist_ok=True)
+    f.savefig(OUT_PDF, metadata={"CreationDate": None, "Creator": "Matplotlib"})
+    f.savefig(OUT_PNG, dpi=300)
+    plt.close(f)
+
+    pdffonts = shutil.which("pdffonts")
+    if pdffonts:
+        fonts = subprocess.check_output([pdffonts, str(OUT_PDF)], text=True)
+        assert "Type 3" not in fonts, f"Type-3 font detected!\n{fonts}"
+    print(f"Saved {OUT_PDF} and {OUT_PNG}")
 
 
 if __name__ == "__main__":
-    build_fig1()
+    build_minimal_v5_overview()

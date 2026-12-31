@@ -10,64 +10,52 @@
 [![PDF](https://img.shields.io/badge/Paper-PDF-D97706?logo=adobeacrobatreader&logoColor=white)](https://arxiv.org/pdf/2612.09929)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch 2.2+](https://img.shields.io/badge/PyTorch-2.2%2B-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
-[![Training Protocol](https://img.shields.io/badge/Training-100%25%20Authentic%20(0%20Fakes)-0D9488)](#overview)
-[![Streaming Latency](https://img.shields.io/badge/Streaming-t%3D0%20Causal%20(RTF%20%3D%200.46x)-1D4ED8)](#anytime-streaming--operational-scope)
+[![Fit & Calibration](https://img.shields.io/badge/Fit%20%26%20Calibration-100%25%20Authentic-0D9488)](#overview)
+[![Streaming Throughput](https://img.shields.io/badge/Streaming-2.05x--10.25x%20Real--Time-1D4ED8)](#finite-horizon-causal-streaming)
 [![License: MIT](https://img.shields.io/badge/License-MIT-475569)](LICENSE)
 
-[**Paper (arXiv)**](https://arxiv.org/abs/2612.09929) · [**News**](#news--release-status) · [**Overview**](#overview) · [**Quick Start**](#quick-start) · [**Main Results**](#main-results) · [**Full Pipeline**](#dataset-preparation--full-pipeline) · [**Citation**](#citation)
+[**Paper (arXiv)**](https://arxiv.org/abs/2612.09929) · [**Highlights**](#highlights) · [**Overview**](#overview) · [**Quick Start**](#quick-start) · [**Main Results**](#main-results) · [**Pipeline & Structure**](#pipeline--repository-structure) · [**Citation**](#citation)
 
 </div>
 
 ---
 
 > [!NOTE]
-> **TL;DR:** **M-CTF** is a **100% authentic-only** (`0` synthetic training, validation, or calibration clips) and **strictly causal** (`t = 0`, `RTF = 0.46x`, over twice real-time speed) audio-visual forensics framework. By pairing a causal *temporal innovation flow* with a two-sided *cross-modal Schur residual flow* under motion-free 2D framing calibration and excess order-statistic stopping, M-CTF resolves **bi-directional typicality inversion** (weak-CFG variance contraction & joint-AV over-coupling), reaching **75.43% Avg. AUROC** across 7 multimodal benchmarks while bounding held-out authentic FPR to **<= 3.33%**.
+> **TL;DR:** **M-CTF** is a **causal one-class audio-visual forgery detector** fitted and calibrated exclusively on authentic video splits. When weak classifier-free guidance contracts seed variance or joint audio-video generation exaggerates coarse synchrony, standard one-sided likelihoods and synchrony detectors invert below chance. **M-CTF** couples **three causal autoregressive innovation flows**—scored via **trajectory-permutation-centered signed short-lag statistics**—with **closed-form ridge-whitened cross-modal Schur residuals** (eliminating neural Schur splines and cutting trainable parameters by **42%**), **2D framing localization**, and **parent-disjoint outer split-conformal calibration**. Across four generative benchmarks under a shared outer calibration pool, M-CTF reaches **76.36% mean AUROC** and **38.92% recall at 5% FPR** (**>2.5x** the strongest one-class baseline) while holding worst-suite false alarms across six suites to **2.00%**, transfers out of sample to timestamp-locked unseen **FantasyTalking (14B)** and **JavisDiT**, and screens causal streams at **2.05x** real-time speed (**10.25x** at batch 16).
 
 <p align="center">
-  <img src="assets/fig1_motivation.png" width="58%" alt="Conditional Density Landscape vs. Prefix Typicality (M-CTF)">
+  <img src="assets/fig1_motivation.png" width="58%" alt="High likelihood can mask atypical lip motion">
 </p>
 <p align="center">
-  <em><strong>Figure 1.</strong> Conditional density landscape vs. prefix typicality. Across temporal variance (CFG) and audio-visual coupling, <strong>(a)</strong> weak guidance and joint audio-visual attention contract synthetic streams onto the high-density core accepted by one-sided likelihoods; <strong>(b)</strong> M-CTF rejects the over-typical core and exposes prefix innovation drift outside the authentic typicality shell.</em>
+  <em><strong>Figure 1.</strong> High likelihood can mask atypical lip motion. <strong>(a)</strong> Typical authentic trajectories concentrate in a shell away from the density peak. <strong>(b)</strong> Under weak guidance (<code>Ditto</code>, <code>w = 0.5</code>), synthetic lip motion exhibits lower flow NLL and lower single-step innovation energy than genuine speech while failing to close naturally at bilabial stops.</em>
 </p>
 
 ---
 
-## News & Release Status
+## Highlights
 
-- **[2026-12-11]** Synchronized finalized publication figures (`Figs. 1–6`, including clean 4-curve `Figure 3`) and added sub-component ablations & 5-hyperparameter calibration sensitivity sweeps (`scripts/phase3_stepD_sensitivity_and_ablations.py`, `results/unified_mctf_p1/e3_e4_sensitivity_and_ablations_report.json`).
-- **[2026-12-08]** Added 3D conditional density motivation figure (`Figure 1`), synchronized 2-decimal precision figures (`Figs. 1–6`), and updated arXiv citation metadata (`arXiv:2612.09929`).
-- **[2026-12-06]** Preprint released on arXiv: [arXiv:2612.09929](https://arxiv.org/abs/2612.09929).
-- **[2026-11-30]** Cryptographically locked evaluation artifacts and source lineage via FreeTSA RFC-3161 timestamps (`0x0AD3CCC7`, `0x0ADAB3D7`).
-
-**Release Checklist:**
-- [x] Core causal front-end (`causal_av_jepa/`), unit causality tests (`tests/`), and full multi-phase experiment scripts (`scripts/`)
-- [x] Standalone `< 5 s` cryptographic lineage, theoretical identity & causality verifier (`verify_reproducibility.py`)
-- [x] Locked JSON evaluation reports, RFC-3161 `.tsr` timestamp tokens (`results/unified_mctf_p1/`), and vector paper figure generators (`scripts/paper_figures/`)
-- [ ] Pretrained flow checkpoints and single-video CLI inference demo
+- **[2026-12-30] De-Engineered M-CTF (`Pure-30`) & Timestamp-Locked Unseen Evaluation:**
+  - Replaced all 20 neural spline Schur heads with **closed-form ridge-whitened cross-modal Schur residuals** (`42%` fewer trainable parameters, `+10.67` points in four-suite `4-E@5` and `+7.08` AUROC points on `540`-source low-guidance `StableAvatar` under identical outer calibration).
+  - Derived **trajectory-conditional permutation-centered signed lag statistics** $`D_1, D_2`$ (`Eq. 3`), lifting fixed lip-flow AUROC on low-guidance `StableAvatar` from `48.03%` (two-sided energy) and `49.44%` (two-sided `Ljung-Box`) to **`67.97%`** in $`O(dT)`$ closed form without Monte Carlo shuffling.
+  - Added **RFC-3161 timestamp-locked single-pass evaluation** (`0x0B2629D1`, `0x0B335A8D`) on unseen **FantasyTalking (14B)** ($`w = 3, 5`$) and **JavisDiT** (`240p` joint `T2AV` + `AVE`), plus out-of-sample `20`-seed synchronous mouth-innovation permutation tests (`+23.69` AUROC drop under token shuffle vs. `+0.24` under `7`-step block shuffle on the standalone lip flow; `+9.85` vs. `+0.43` in full `M-CTF`).
+- **[2026-12-06]** Preprint available on arXiv: [arXiv:2612.09929](https://arxiv.org/abs/2612.09929).
 
 ---
 
 ## Overview
 
-Existing one-class audio-visual detectors rely on one-sided density or synchronization scores that **invert across the generative guidance spectrum**:
+Modern conditional generators challenge one-class forensics through two distinct mechanisms:
 
-1. **Weak-CFG Variance Contraction:** Under weak classifier-free guidance (`CFG`), seed-level conditional dispersion contracts deep inside the authentic high-density core ($`\sigma_w^2 < 1`$, $`\Delta\mathcal{E}(w) < 0`$), inverting one-sided likelihoods below chance (`Proposition 3.1`).
-2. **Joint Audio-Visual Over-Coupling:** Dual-stream transformers (`LTX-2`) couple visual and acoustic latents via shared cross-attention without natural room reverberation, causing alignment detectors to score synthetic clips as cleaner than real speech.
-3. **Causal Streaming & Framing Shift:** Whole-clip face tracks prevent live $`t = 0`$ inference, repeated single-window tests inflate family-wise false alarms, and 1D face-scale pooling conflates studio portraits with handheld wild scenes.
-
-**Multimodal Conditional Typicality Flows (`M-CTF`)** test prefix conditional typicality at every `0.80 s` causal step using **three frozen foundation encoders** (`DINOv2-B/14`, buffered `WavLM-Base+`, and sliding-window `CLAP`), trained exclusively on $`N_{\mathrm{fit}} = 22{,}480`$ authentic clips:
+1. **Variance Contraction & Radial Inversion (`Proposition 3.1`):** Under weak guidance, per-coordinate seed variance $`\sigma_w^2`$ contracts faster than squared mean drift $`B_w`$ grows ($`\Delta\mathcal{E}(w) = \sigma_w^2 + B_w - 1 < 0`$), driving both radial innovation energy (`9.38%` AUROC on `Ditto` at $`w = 0.5`$) and flow NLL (`7.03%`) well below chance.
+2. **Signed Short-Range Temporal Order (`Proposition 3.2` & `Eq. 3`):** When contraction and drift cancel in single-step energy ($`\Delta\mathcal{E}(w) \approx 0`$), two-sided radial scores and quadratic portmanteau tests (`Ljung-Box`) drop near chance because squaring lag correlations discards directional sign. Centering lag-$`k`$ inner products against each trajectory's exact uniform-permutation expectation $`c_\pi`$ isolates directional error persistence in closed form.
+3. **Closed-Form Cross-Modal Predictability & Disjoint Conformal Control (`Proposition 4.1` & `Theorem 4.2`):** Clips with plausible lip timing can still violate cross-modal predictability across facial, scene, and acoustic representations. Scoring ridge-whitened Schur residuals in closed form and calibrating 2D-localized gated Cauchy scores on a parent-disjoint outer reference pool $`\mathcal{D}_{\mathrm{out}}`$ guarantees exact finite-sample marginal validity offline and over finite streaming horizons.
 
 <p align="center">
-  <img src="assets/fig1_overview.png" width="99%" alt="M-CTF Prefix Conditional Typicality Architecture">
+  <img src="assets/fig1_overview.png" width="99%" alt="M-CTF Causal Scoring and Scene-Localized Calibration">
 </p>
 <p align="center">
-  <em><strong>Figure 2.</strong> Prefix conditional typicality testing with M-CTF. Strictly causal operators maintain running prefix state forward in time, feeding complementary temporal innovation and prefix-Schur flows calibrated via a motion-free 2D framing kernel and anytime excess order-statistic stopping (RTF = 0.46x).</em>
+  <em><strong>Figure 2.</strong> <strong>M-CTF</strong> causal scoring and scene-localized calibration at checkpoint <code>m</code>. Frozen encoders extract causal visual, mouth, and audio features with face gate <code>g_m</code> and static 2D framing <code>c_m</code>. Three autoregressive innovation flows track short-range temporal dynamics (<code>u_t</code>, yielding signed lags <code>D_{1,2}</code> and 1-/3-step energies), while closed-form ridge regression extracts cross-modal Schur residuals <code>r_m</code> without neural Schur splines. Parameter-free tail penalties pool into source-weighted open rank <code>p_O</code> and 2D-localized face ranks <code>(p_F, p_T)</code>, combined via gated positive-part Cauchy fusion into <code>S_m</code>.</em>
 </p>
-
-- **Temporal Innovation Flow ($`\mathcal{F}_{\mathrm{innov}}`$):** Autoregressive Cholesky rational-quadratic spline (`Cholesky-RQS`) flows over coarse ($`d_{\mathrm{coarse}} = 12`$) and fine ($`d_{\mathrm{fine}} = 36`$) authentic PCA subspaces condition on causal prefix state $`H_{<m}`$ to isolate transition drift, 3-step variance ratios $`\mathrm{VR}_3`$, and predictive likelihood gain under variance contraction (`Proposition 3.1`).
-- **Cross-Modal Schur Residual Flow ($`\mathcal{F}_{\mathrm{cross}}`$):** Twenty prefix-Schur subspace flows and orthogonal Mahalanobis complements pair folded two-sided tails $`\psi(|u| - c_0)`$ (penalizing both decoupling and over-coupling) with dead-zone shells $`\phi_\kappa(u) = \psi(u) + \psi(-u - \kappa)`$ ($`\kappa = 1.5`$), suppressing quiet-speech pause variance by $`> 9\times`$ on $`[-\kappa, 0]`$.
-- **Motion-Free 2D Framing Localization:** Adaptive $`k`$-NN Gaussian kernel calibration over $`c_{\mathrm{loc}} = (\log\mathrm{FAR},\, \lambda_{\mathrm{ctx}} u_{\mathrm{ctx}})`$ separates handheld wild scenes from studio portraits using static `DINOv2` layout tokens with `0.00%` camera-pan threshold drift (`Proposition 3.3`).
-- **Anytime Streaming via Trajectory-Excess Stopping:** Calibrating trajectory excess $`E(X) = \max_{1 \le m \le M}(S_m(X_{1:m}) - \tau_{\mathrm{base}}(g_m))`$ via order statistic $`\hat{\delta}_M`$ guarantees finite-sample family-wise Type-I control from $`t = 0`$ (`Theorem 3.2`) at `367.16 ms` per `0.80 s` chunk (`RTF = 0.46x`), recovering one-sided likelihoods ($`\psi(u)`$ on all channels, with $`\phi_\kappa \to \psi`$ as $`\kappa \to \infty`$), static alignment ($`H_{<m} \equiv \varnothing`$), 1D scale-localized CP ($`\lambda_{\mathrm{ctx}} = 0`$), and unadjusted sequential rules ($`\tau_{\mathrm{base}} \equiv 0`$) as special cases.
 
 ---
 
@@ -81,217 +69,129 @@ cd M-CTF
 pip install -r requirements.txt
 ```
 
-### 2. Zero-Data Verification & Causality Audit (`< 5 seconds`)
+### 2. Standalone Cryptographic, Mathematical & Prefix-Causality Verification
 
-Runs immediately after cloning with **no external video datasets or backbone downloads** required:
+Runs in `< 5 s` on CPU without external video datasets, backbone downloads, or trained checkpoints. Verifies archival and `v5` RFC-3161 pre-lock tokens (`0x0AD3CCC7`, `0x0ADAB3D7`, `0x0B2629D1`, `0x0B335A8D`), blind-scorer SHA-256 parity, exact $`T!`$ permutation identity of `Eq. (3)`, closed-form Schur / 2D localization / gated Cauchy / `Theorem 4.2` streaming FWER, locked evaluation invariants, and `0.00 s` lookahead prefix causality:
 
 ```bash
-# Verify 22 SHA-256 digests, both FreeTSA RFC-3161 tokens, dead-zone cosh identity,
-# Theorem 3.2 finite-sample anytime FWER, and six-suite locked FPR bounds
 python3 verify_reproducibility.py
-
-# Run end-to-end prefix-truncation & suffix-swap causality unit test (0.00 s lookahead)
-python3 tests/test_prefix_consistency.py
 ```
 
-<details>
-<summary>Expected output of <code>python3 verify_reproducibility.py</code></summary>
+### 3. Regenerate Vector Paper Figures
 
-```text
-========================================================================
-M-CTF Reproducibility, Cryptographic Lineage & Causality Verification
-========================================================================
-[PASS] Gate-2 Pre-Lock (0x0AD3CCC7): 13 tracked repository files match locked SHA-256 digests.
-[PASS] Phase-3 Addendum (0x0ADAB3D7): 9 tracked repository files match locked SHA-256 digests.
-[PASS] Cryptographic chain intact (22 total digest checks passed).
-[PASS] RFC-3161 token unified_mctf_v2_gate2_prelock_manifest.tsr: Serial number: 0x0AD3CCC7
-[PASS] RFC-3161 token unified_mctf_v2_phase3_preblind_addendum.tsr: Serial number: 0x0ADAB3D7
-[PASS] Dead-zone shell phi_kappa(u): cosh identity max_err=8.88e-16, damping=129.64x (>9x).
-[PASS] Theorem 3.2: Monte-Carlo anytime FWER=4.38% (nominal alpha=5.00%).
-[PASS] Proposition 3.3 & Six-Suite FPR Audit: pan_shift=0.0%, max_6suite_FPR=3.33% (<=5.00%).
-========================================================================
-ALL M-CTF VERIFICATION CHECKS PASSED.
-```
-
-</details>
-
-### 3. Regenerate Paper Figures (Figs. 1–6)
-
-All six publication figures can be regenerated directly from the locked JSON reports in `results/unified_mctf_p1/`:
+All publication vector figures (`results/figures/*.pdf`) and `300 DPI` previews (`assets/*.png`) can be regenerated directly from the repository-local assets and locked JSON reports:
 
 ```bash
-python3 -u scripts/paper_figures/build_fig1_motivation.py   # Figure 1 (3D density landscape)
-python3 -u scripts/paper_figures/build_fig1_overview.py     # Figure 2 (M-CTF architecture)
-python3 -u scripts/paper_figures/generate_figures.py        # Figures 3-6 (data & diagnostics)
+python3 -u scripts/paper_figures/build_fig1_motivation.py   # Figure 1 (density shell & lip trace)
+python3 -u scripts/paper_figures/build_fig1_overview.py     # Figure 2 (minimalist M-CTF architecture)
+python3 -u scripts/paper_figures/generate_figures.py        # Figure 3 & Appendix Figures 4-5
 ```
 
 ---
 
 ## Main Results
 
-### Cross-Benchmark Detection & False-Alarm Control
+### 1. Shared-Pool Cross-Benchmark Evaluation ($\mathcal{D}_{\mathrm{out}}$, $n = 596$, $\alpha = 0.05$)
 
-All flow weights, authentic PCA subspaces, 2D reference pools, and sequential cutoffs are frozen once on authentic splits prior to single-pass held-out evaluation (`FreeTSA` RFC-3161 serials `0x0AD3CCC7` and `0x0ADAB3D7`). Across seven public and held-out multimodal benchmarks (`5,196` clips; `THB`: TalkingHeadBench `THB-600`) at nominal level $`\alpha = 5\%`$:
+Every model is fitted or calibrated exclusively on five-way parent-video-disjoint authentic splits ($\mathcal{D}_{\mathrm{fit}} = 22{,}480$, $\mathcal{D}_{\mathrm{val}} = 1{,}461$, $\mathcal{D}_{\mathrm{std}} = 1{,}472$, $\mathcal{D}_{\mathrm{in}} = 798$, $\mathcal{D}_{\mathrm{out}} = 596$; `ReStraV-OC21D` fitted on all `22,480` $\mathcal{D}_{\mathrm{fit}}$ clips):
 
-| Method | Protocol | `FakeAVCeleb` | `MAVOS-DD` | `MVAD` | `THB` | `LTX-2` | `NativeAV` | `OpenT2AV` | **Avg. AUC** | **Dev FPR** | **Held FPR** |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `DeMamba*` (Def.) | Sup. | 50.96 | 71.43 | 70.82 | 67.58 | 63.39 | 79.19 | 75.83 | 68.46 | 98.75% | 97.00% |
-| `DeMamba*` (Cal.) | Sup. | 50.93 | 71.44 | 70.82 | 67.44 | 63.47 | 79.16 | 75.84 | 68.44 | 41.25% | 37.67% |
-| `Open-AVFF*` (Cal.) | Sup. | 67.10 | 64.88 | 55.80 | 48.65 | 55.38 | 55.38 | 42.13 | 55.62 | 9.50% | 20.00% |
-| `AVAD` | Real-Only | **80.60** | 68.73 | 50.73 | 42.85 | 33.17 | 23.41 | 31.09 | 47.23 | 43.33% | 28.00% |
-| `AVH-Align` | Real-Only | 71.81 | 49.59 | 56.44 | 50.01 | 26.36 | 49.88 | 50.28 | 50.62 | 12.00% | 9.33% |
-| `Mondrian-CLIP+CLAP` | Real-Only | 74.12 | 77.01 | 60.87 | 87.73 | 46.42 | 58.48 | 64.99 | 67.09 | 18.00% | 30.33% |
-| `D3` (`CLIP-B/16`) | Real-Only | 40.32 | 54.57 | 60.66 | 46.59 | 67.22 | 61.33 | 54.68 | 55.05 | 8.25% | 6.00% |
-| `D3` (`DINOv2-L`) | Real-Only | 49.30 | 52.66 | 61.95 | 57.25 | 61.97 | 61.85 | 55.65 | 57.23 | 8.50% | 4.00% |
-| `ReStraV-OC21D` | Real-Only | 49.62 | 52.67 | 46.97 | 62.29 | 45.75 | 48.75 | 53.81 | 51.41 | **4.80%** | **2.00%** |
-| `ReStraV-TFCurv` | Real-Only | 62.89 | 54.90 | 48.14 | 76.94 | 61.08 | 66.42 | 54.35 | 60.67 | 9.00% | 4.67% |
-| **`M-CTF` (Ours)** | **Real-Only** | 74.68 | **78.12** | **71.80** | **88.29** | **69.69** | **75.43** | **70.03** | **75.43** | 5.00% | 3.33% |
+| Method (Shared $\mathcal{D}_{\mathrm{out}}$ Calibration) | `THB` | `LTX-2` | `NativeAV` | `OpenT2AV` | **Avg.-4 AUC** ($\uparrow$) | **4-E@5** ($\uparrow$) | **4-TPR** ($\uparrow$) | **Max-6 FPR** ($\downarrow$) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `DeMamba*` (Def. `0.5`) | 67.64 | 63.39 | 79.16 | 75.89 | 71.52 | 18.42 | 82.42 | 97.00% |
+| `DeMamba*` (Cal. $\mathcal{D}_{\mathrm{out}}$) | 67.64 | 63.39 | 79.16 | 75.89 | 71.52 | 18.42 | 22.50 | 25.67% |
+| `Open-AVFF*` (Cal. $\mathcal{D}_{\mathrm{out}}$) | 48.62 | 55.36 | 55.38 | 42.13 | 50.37 | 4.92 | 5.42 | 14.33% |
+| `AVAD` (1-Sided Strict) | 42.85 | 33.14 | 23.40 | 31.09 | 32.62 | 2.00 | 6.33 | 24.00% |
+| `AVAD` (2-Sided Folded) | 42.76 | 34.61 | 30.38 | 26.20 | 33.49 | 2.00 | 6.33 | 24.00% |
+| `D3` (`CLIP-B/16`) | 46.60 | 67.19 | 61.36 | 54.34 | 57.37 | 11.58 | 9.75 | 9.33% |
+| `D3` (`DINOv2-L`) | 57.24 | 62.00 | 61.84 | 55.32 | 59.10 | 13.00 | 5.75 | 12.00% |
+| `ReStraV-OC21D` | 62.87 | 42.92 | 48.86 | 56.35 | 52.75 | 9.00 | 1.58 | 3.00% |
+| `ReStraV-TFCurv` | 76.94 | 61.06 | 66.38 | 54.34 | 64.68 | 15.33 | 5.58 | 23.67% |
+| **`M-CTF` (Ours)** | **87.15** | **67.86** | **78.55** | **71.87** | **76.36** | **38.92** | **19.08** | **2.00%** |
 
-Over the four generative held-out benchmarks (`LTX-2-120`, `THB-600`, `NativeAV-300`, `OpenT2AV-600`), `M-CTF` reaches **75.86%** mean AUROC and more than doubles deployed $`\alpha = 5\%`$ recall (`22.25%` vs. `9.08%` for `D3 (DINOv2-L)`) among detectors maintaining held-out `FPR <= 5%`, transferring zero-shot to `Hallo` (`92.89%`), `LivePortrait` (`91.88%`), `AniPortrait` (`91.36%`), Google `Veo 3` (`85.90%`), `Wan 2.6` (`85.57%`), and `Sora 2` (`77.84%`).
-
-### Guidance-Spectrum Mechanism
-
-Multi-seed controlled sweeps across portrait diffusion (`Ditto`, $`8 \text{ speakers} \times 6 \text{ scales} \times 4 \text{ seeds}`$) and 5B-DiT open-scene `Wan 2.2` ($`6 \text{ scene clusters} \times 5 \text{ scales} \times 4 \text{ seeds}`$) directly verify the variance-drift decomposition (`Proposition 3.1`):
+### 2. Variance Contraction & Signed Lag Persistence
 
 <p align="center">
-  <img src="assets/fig2_cfg_mechanism.png" width="99%" alt="Multi-Seed Guidance-Spectrum Verification">
+  <img src="assets/fig2_cfg_mechanism.png" width="99%" alt="Variance contraction and multi-step temporal identifiability">
 </p>
 <p align="center">
-  <em><strong>Figure 3.</strong> Multi-seed verification of Proposition 3.1. Under weak guidance, residual energy contracts below authentic unity, inverting one-sided NLL near 0% AUROC while temporal innovation (F_innov) and M-CTF restore sensitivity across guidance scales on both Ditto and 5B-DiT Wan 2.2 (1-Sided NLL recovers only under w=12.0 over-saturation at 100% worst-source FPR).</em>
+  <em><strong>Figure 3.</strong> <strong>(a)</strong> On <code>Ditto</code> (<code>d = 48</code> lip flow), seed-variance contraction exceeds mean drift through <code>w = 7</code> (<code>ΔE(w) &lt; 0</code>) and reverses at <code>w = 12</code>. <strong>(b)</strong> One-sided energy and NLL invert under weak guidance; two-sided 1-step energy recovers contraction yet drops to chance at <code>w = 12</code>, whereas multi-step temporal scoring holds across scales. <strong>(c)</strong> On <code>Wan 2.2</code> (<code>ΔE ≈ 0</code> for <code>w &lt;= 7.5</code>), two-sided 1-step energy stays below chance while multi-step temporal scoring exceeds <code>86%</code> AUROC.</em>
 </p>
+
+On `540`-source low-guidance `StableAvatar` ($`w = 2`$, `1,080` synthetic clips) with the fixed `d = 48` lip innovation flow:
+- Two-sided folded NLL (`46.06%`), two-sided 1-step energy (`48.03%`), and two-sided `Ljung-Box(2)` (`49.44%`) remain near chance.
+- Retaining signed short-lag inner products and centering against each trajectory's exact permutation mean (`Eq. 3`) lifts fixed-head AUROC to **`67.97%`** (`+0.65` points over uncentered signed lags), while removing 2D scene context ($`\lambda_{\mathrm{ctx}} = 0`$) inflates wild-scene face false alarms nearly ninefold (`0.99%` to `8.87%`, `Proposition 4.1`).
+
+### 3. Timestamp-Locked Single-Pass Evaluation on Unseen Generators
+
+All weights, reference pools, thresholds ($\hat{\tau}_{0.05} = 4.44662$), source quotas, and scoring scripts were locked via FreeTSA RFC-3161 timestamps (`protocol_L0.tsr` `0x0B2629D1`, `lock_L1.tsr` `0x0B335A8D`) prior to generating and scoring `1,596` clips in a single kernel-isolated pass (`results/mctf_v5/step5d_unblind_report.json`, full bootstrap CIs in `results/mctf_v5/replay_report.md`):
+
+| Method (Shared $\mathcal{D}_{\mathrm{out}}$) | `FantasyTalking` ($w{=}3$) AUC / E@5 | `FantasyTalking` ($w{=}5$) AUC / E@5 | `JavisDiT` (`240p T2AV`) AUC / E@5 |
+| :--- | :---: | :---: | :---: |
+| `DeMamba*` (Cal.) | 59.29 / 9.00 | 60.37 / 10.00 | 87.56 / 43.00 |
+| `Open-AVFF*` (Cal.) | 51.67 / 6.50 | 53.24 / 6.50 | 57.44 / 13.00 |
+| `AVAD` (1-Sided) | 43.63 / 1.00 | 42.24 / 0.00 | 53.09 / 8.50 |
+| `AVH-Align` (1-Sided, `259` ROI $\mathcal{D}_{\mathrm{out}}$) | 64.78 / 9.00 | 66.89 / 10.00 | *mouth-ROI only* |
+| `D3` (`CLIP-B/16`) | 65.56 / 14.00 | **70.92** / **21.00** | 50.90 / 0.50 |
+| `D3` (`DINOv2-L`) | 62.96 / **16.00** | 63.45 / 17.00 | 40.39 / 0.00 |
+| `ReStraV-OC21D` | 56.45 / 4.50 | 53.95 / 3.50 | 47.22 / 0.00 |
+| `ReStraV-TFCurv` | 27.21 / 2.00 | 39.64 / 5.00 | **73.80** / 7.50 |
+| `Spatial Specialist` (Ours) | 59.76 / 10.50 | 60.91 / 9.00 | 63.09 / 7.00 |
+| `Temporal Specialist` (Ours) | **69.33** / 9.50 | 68.84 / 7.50 | 59.98 / 7.00 |
+| **`M-CTF` (Ours)** | 66.34 / **14.00** | 66.23 / **9.50** | 62.78 / **9.00** |
+
+- **Matched-FPR Branch Complementarity:** At `5%` panel FPR (`10` false alarms) on `FantasyTalking` ($`w = 3`$), `M-CTF` retains `17/19` detections of the temporal specialist and adds `11` new hits (`28` vs. `19` detections).
+- **Out-of-Sample Temporal Permutation:** Synchronous `20`-seed token shuffling of mouth innovations drops AUROC by **`+23.69` points** (`[+19.50, +27.79]`) on the standalone lip flow, **`+18.38`** (`[+15.03, +21.81]`) on the temporal specialist, and **`+9.85`** (`[+7.23, +12.50]`) in full `M-CTF`, whereas `7`-step block shuffling preserves all three (`+0.24`, `+0.78`, `+0.43`).
+
+### 4. Finite-Horizon Causal Streaming
+
+<p align="center">
+  <img src="assets/fig3_streaming_and_scaling.png" width="94%" alt="Finite-horizon causal streaming with Excess Order">
+</p>
+<p align="center">
+  <em><strong>Figure 4.</strong> Finite-horizon causal streaming within <code>4.0 s</code> (<code>M = 5</code> checkpoints at <code>0.8 s</code>, <code>α = 0.05</code>). Calibrating trajectory maximum excess via <strong>Excess Order</strong> (<code>Theorem 4.2</code>) bounds family-wise false alarms to <code>3.80%</code> on <code>500</code> independent authentic streams (<code>S3-500</code>) while preserving early portrait and dubbing recall lost by uncentered <strong>Global Order</strong>.</em>
+</p>
+
+- **Zero Future Leakage & Throughput:** End-to-end raw media (`RGB + PCM`) suffix overwriting produces exact `0.00` prefix score drift across causal checkpoints, running at **`2.05x` real time** (`1.95 s` per `4.0 s` stream) for single streams and **`10.25x` real time** (`0.39 s`/clip) at batch `16` on one NVIDIA RTX PRO 6000 GPU.
 
 <details>
-<summary><strong>Full multi-seed guidance sweep table (Ditto &amp; 5B-DiT Wan 2.2)</strong></summary>
-
-<br>
-
-| Model | Guidance $`w`$ | Energy Gap $`\Delta\mathcal{E}(w)`$ | `1-Sided` AUC | `Schur` ($`\mathcal{F}_{\mathrm{cross}}`$) AUC | `Innov.` ($`\mathcal{F}_{\mathrm{innov}}`$) AUC | **`M-CTF` AUC** |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `Ditto` | `0.5` | `-0.126` | 5.08 | 60.16 | 94.92 | **96.88** |
-| `Ditto` | `1.0` | `-0.114` | 8.98 | 58.20 | 89.45 | **93.36** |
-| `Ditto` | `2.0` | `-0.086` | 10.94 | 49.22 | **83.98** | 82.03 |
-| `Ditto` | `4.0` | `-0.069` | 11.72 | 47.66 | **79.30** | 75.39 |
-| `Ditto` | `7.0` | `-0.030` | 18.75 | 48.44 | **85.94** | 78.52 |
-| `Ditto` | `12.0` | `-0.004` | 37.11 | 57.81 | **92.19** | 87.50 |
-| `Wan 2.2` (5B DiT) | `1.0` | `+0.007` | 58.33 | 51.39 | **86.81** | 77.08 |
-| `Wan 2.2` (5B DiT) | `2.0` | `-0.040` | 54.86 | 51.39 | **88.89** | 79.17 |
-| `Wan 2.2` (5B DiT) | `4.0` | `-0.010` | 58.33 | 47.22 | **90.97** | 84.72 |
-| `Wan 2.2` (5B DiT) | `7.5` | `+0.014` | 62.50 | 40.28 | **86.81** | 76.39 |
-| `Wan 2.2` (5B DiT) | `12.0` | `+0.068` | 87.50 | 44.44 | **92.36** | 74.31 |
-
-</details>
-
-### Anytime Streaming & Operational Scope
-
-<p align="center">
-  <img src="assets/fig3_streaming_and_scaling.png" width="99%" alt="Anytime t=0 Streaming and Authentic Data Scaling">
-</p>
-<p align="center">
-  <em><strong>Figure 4.</strong> Anytime t=0 streaming and authentic data scaling. Excess order-statistic stopping keeps family-wise anytime FPR within 5.00% across all sources at a 1.60 s median alarm delay (367.16 ms per 0.80 s chunk, RTF = 0.46x), while scaling authentic data from 5k to 22.5k clips consistently improves AUROC.</em>
-</p>
-
-- **Real-Time Sequential Control (`Theorem 3.2`):** Trajectory-excess order-statistic stopping maintains `Anytime FPR <= 5.00%` across all five authentic stream sources (`3.75%` worst dev source; `5.00%` on post-freeze `LTX-2-120`) while detecting `EchoMimic` (`92.09%` running-max AUROC, `45.00%` within-4s TPR) and weak-guidance `Ditto` (`20.83%` TPR) at a `1.60 s` median delay.
-- **Operational Scope (`<= 3.33%` Held-Out FPR):** Across all six held-out benchmarks (`1,160` authentic clips), `M-CTF` maintains per-benchmark `FPR <= 3.33%` (`1.64%` pooled FPR) and abstains cleanly without false-alarm inflation on late-annealed `Hallo3-100` ($`w(t) \to 1`$) and localized spatial face swaps (`DFDC-600`).
-
-<details>
-<summary><strong>Operational Scope &amp; Six-Suite Type-I Audit (Figure 5)</strong></summary>
+<summary><strong>Supplementary Diagnostics: Coarse/Fine Subspaces, 2D Framing Validity &amp; Split-CP Concentration</strong></summary>
 
 <br>
 <p align="center">
-  <img src="assets/fig4_boundary_audit.png" width="56%" alt="Operational Scope and Held-Out Authentic FPR Analysis">
+  <img src="assets/fig5_appendix_diagnostics.png" width="99%" alt="Subspace, Framing-Stratum, and Split-Conformal Diagnostics">
 </p>
 <p align="center">
-  <em><strong>Figure 5.</strong> Operational scope on constant-guidance Hallo/Hallo2 vs. late-annealed Hallo3 and spatial face-swap DFDC-600 (top), and held-out authentic FPR across all six blind suites (bottom).</em>
+  <em><strong>Figure 5.</strong> <strong>(a)</strong> Coarse (<code>12D</code>) vs. fine (<code>36D</code>) subspace energy and variance contraction on the lip innovation flow; <strong>(b)</strong> 2D framing localization keeps conditional FPR within <code>5%</code> across all five framing strata (cutting wild-scene face FPR from <code>8.87%</code> under 1D scale matching to <code>0.99%</code>); <strong>(c)</strong> exact <code>Beta(29, 568)</code> and <code>Beta(25, 475)</code> split-conformal false-alarm concentration.</em>
 </p>
-
-</details>
-
-<details>
-<summary><strong>Appendix Diagnostics: Coarse/Fine Subspaces, 2D Framing Groups &amp; Beta Concentration (Figure 6)</strong></summary>
-
-<br>
-<p align="center">
-  <img src="assets/fig5_appendix_diagnostics.png" width="99%" alt="Subspace, Framing-Group, and Sequential Calibration Diagnostics">
-</p>
-<p align="center">
-  <em><strong>Figure 6.</strong> (a) Fine-band (36D) variance contraction vs. coarse-band (12D) head-pose energy on Ditto; (b) 2D static framing localization keeps conditional FPR &lt;= 3.50% across all five framing groups (vs. 11.82%-16.75% under 1D pooling); (c) empirical anytime FPR matches the exact Beta(29, 568) and Beta(4, 77) calibration-conditional laws.</em>
-</p>
-
-</details>
-
-<details>
-<summary><strong>Sub-Component Ablations &amp; Calibration Hyperparameter Sensitivity (Appendix Table 10)</strong></summary>
-
-<br>
-
-Reusing the frozen flows and recalibrating strictly on authentic splits (`results/unified_mctf_p1/e3_e4_sensitivity_and_ablations_report.json`):
-- **Geometric gate ($`g_{\mathrm{face}}`$):** Removing the face branch ($`g \equiv 0`$) gives the highest 4-suite held-out AUROC (`79.90%`) but collapses portrait sensitivity (`Ditto` `54.91%`, `THB-600` recall `0.00%`); unguarded mixing ($`g \equiv 0.5`$ or raw face presence) violates Type-I control (`13.00%` / `8.50%` max source FPR), while hard thresholding raises wild-scene face FPR to `5.91%`.
-- **Subgroup aggregation & dead-zone tail:** Arithmetic mean dilutes single-subgroup drift (`Wan 2.2` `62.08%`), hard max amplifies noisy channels (`Ditto` `79.51%`), and outer $`\psi`$ clipping is empirically neutral relative to linear fusion. One-sided kinematic tails ($`\kappa \to \infty`$) drop `Ditto`/`Wan 2.2` by `5.26`/`4.02 pp`, whereas removing the dead zone ($`\kappa = 0`$) lowers held-out AUROC by `1.00 pp`.
-- **Wide-plateau calibration stability:** Across $`\kappa \in [0.5, 2]`$, $`k \in [10, 60]`$, bandwidth floor $`h_{\min} \in [0.15, 0.5]`$, $`\lambda_{\mathrm{ctx}} \in [0.25, 2]`$, and scene-PCA dimension $`d_{\mathrm{ctx}} \in [16, 128]`$, development AUROC varies by at most `0.58 pp` per hyperparameter while all source, framing-group, and held-out FPRs stay within `5%`.
 
 </details>
 
 ---
 
-## Dataset Preparation & Full Pipeline
+## Pipeline & Repository Structure
 
-> [!IMPORTANT]
-> To preserve exact SHA-256 parity with our RFC-3161 pre-lock manifests (`verify_reproducibility.py`), the archival experiment scripts in `scripts/phase*.py` are retained verbatim with their original cluster workspace root (`ROOT = Path("/root/autodl-tmp/causal_av_jepa")`). When re-running full feature extraction and training on your own machine, point `ROOT` (or symlink your dataset workspace) to your local copy containing the public corpora below.
-
-- **Authentic Training Pool ($`N_{\mathrm{fit}} = 22{,}480`$):** `VGGSound`, `HarmonySet`, `TalkVid`, `CelebV-HQ`, and authentic `LAV-DF` (`0` synthetic clips).
-- **Evaluation Benchmarks:** Tier-1 public suites (`FakeAVCeleb`, `MAVOS-DD`, `MVAD`) and Tier-2 held-out benchmarks (`LTX-2-120`, `Hallo3-100`, `THB-600`, `NativeAV-300`, `OpenT2AV-600`, `DFDC-600`).
+- **Five-Way Disjoint Authentic Reference Splits ($0$ synthetic clips):** `VGGSound`, `HarmonySet`, `TalkVid`, `CelebV-HQ`, authentic `LAV-DF`, and `Greatest Hits` ($\mathcal{D}_{\mathrm{fit}} = 22{,}480$, $\mathcal{D}_{\mathrm{val}} = 1{,}461$, $\mathcal{D}_{\mathrm{std}} = 1{,}472$, $\mathcal{D}_{\mathrm{in}} = 798$, $\mathcal{D}_{\mathrm{out}} = 596$; `10/10` pairwise parent-ID overlaps `= 0`).
 - **Frozen Backbones:** `facebook/dinov2-base`, `microsoft/wavlm-base-plus`, `laion/larger_clap_general`, and `YuNet` (`face_detection_yunet_2023mar.onnx`).
 
-```bash
-# 1. Extract strictly causal 3-backbone features on unlabeled authentic clips
-python3 -u scripts/phase1c_extract_causal_real.py
-
-# 2. Fit Temporal Innovation Flow (F_innov), Cross-Modal Schur Flow (F_cross) & 2D calibration
-python3 -u scripts/phase1c_train_and_verify_gate1.py
-python3 -u scripts/phase1_5b_schur_kinematics_and_tailcal.py
-python3 -u scripts/phase1_5_final_lock_and_verify.py
-
-# 3. Run CFG sweeps, anytime t=0 streaming, held-out eval & calibration sensitivity sweeps
-python3 -u scripts/phase2_t21_cfg_multiseed_eval.py
-python3 -u scripts/phase2_t22_prefix_max_streaming.py
-python3 -u scripts/phase3_stepC2_singlepass_blind_eval.py
-python3 -u scripts/phase3_stepD_sensitivity_and_ablations.py
-```
-
-<details>
-<summary><strong>Repository Structure</strong></summary>
-
 ```text
-├── assets/                                         # High-resolution paper figures (Figs. 1-6)
-├── causal_av_jepa/                                 # Core causal front-end & complementary typicality flow modules
-│   ├── unified_mctf_causal.py                      # 0.00 s lookahead 3-stream extractor & F_innov Cholesky-RQS flow
+├── assets/                                         # 300-DPI PNG previews of paper figures
+├── causal_av_jepa/                                 # Causal front-end, autoregressive flows & v5 primitives
+│   ├── m_ctf_v5.py                                 # Eq. (3) signed lags, Eq. (5) closed-form Schur & 2D Cauchy CP
+│   ├── unified_mctf_causal.py                      # 0.00 s lookahead 3-stream extractor & Cholesky-RQS flow
 │   ├── ego_stabilizer.py                           # Causal Lucas-Kanade RANSAC interior frame stabilization
-│   ├── rq_spline_ctf.py                            # Monotone rational-quadratic spline primitives
-│   ├── m_ctf_v3.py                                 # Multi-band (d = 12 + 36) Cholesky-RQS primitives
-│   └── m_ctf_final.py                              # Dead-zone shell phi_kappa(u), face gate & conformal p-values
-├── scripts/                                        # End-to-end extraction, fitting, calibration & evaluation pipeline
-│   ├── phase1c_extract_causal_real.py              # Causal 3-backbone feature extraction (authentic corpus)
-│   ├── phase1c_extract_causal_eval.py              # Causal 3-backbone feature extraction (evaluation benchmarks)
-│   ├── phase1c_train_and_verify_gate1.py           # F_innov causal flow training & subspace projection
-│   ├── phase1_5b_schur_kinematics_and_tailcal.py   # F_cross 20-channel Prefix-Schur & lip-jaw kinematic flows
-│   ├── phase1_5_final_lock_and_verify.py           # Motion-free 2D framing-kernel conformal calibration
-│   ├── phase2_t21_cfg_multiseed_eval.py            # Proposition 3.1 variance-drift decomposition & CFG sweeps
-│   ├── phase2_t22_prefix_max_streaming.py          # Theorem 3.2 t=0 anytime excess order-statistic streaming
-│   ├── phase2_t23_calibration_and_highrecall_pan.py # Proposition 3.3 2D calibration & camera-motion robustness
-│   ├── phase2_t24_gate2_prelock.py                 # RFC-3161 cryptographic pre-lock (Serial 0x0AD3CCC7)
-│   ├── phase2_stepA_postlock_diagnostics_and_5k.py # Exact 12+36 split, cluster bootstrap & 5k scaling control
-│   ├── phase3_stepB_preblind_addendum_lock.py      # Pre-evaluation addendum RFC-3161 lock (Serial 0x0ADAB3D7)
-│   ├── phase3_stepC1_generate_hallo3_and_ltx2_blinds.py # Post-freeze LTX-2-120 & Hallo3-100 synthesis
-│   ├── phase3_stepC2_singlepass_blind_eval.py      # Single-pass evaluation across all six held-out benchmarks
-│   ├── phase3_stepD_sensitivity_and_ablations.py   # Sub-component ablations & 5-hyperparameter calibration sweeps
-│   └── paper_figures/                              # Self-contained vector figure reproduction scripts (Figs. 1-6)
+│   └── rq_spline_ctf.py                            # Monotone rational-quadratic spline primitives
+├── scripts/
+│   ├── v5/run_blind_scorer_v5.py                   # Locked single-pass M-CTF (Pure-30) & baseline blind scorer
+│   ├── paper_figures/                              # Self-contained vector PDF & PNG figure builders
+│   └── phase*.py                                   # Archival extraction, flow fitting & RFC-3161 pre-lock scripts
+├── results/
+│   ├── mctf_v5/                                    # Locked v5 JSON reports, replay_report.md & RFC-3161 (.tsr) tokens
+│   ├── unified_mctf_p1/                            # Archival Phase 1-3 reports & RFC-3161 (.tsr) tokens
+│   └── figures/                                    # Publication vector PDFs
 ├── tests/
-│   └── test_prefix_consistency.py                  # End-to-end prefix-truncation & suffix-swap causality test
-├── results/unified_mctf_p1/                        # Locked JSON evaluation reports & FreeTSA RFC-3161 (.tsr) tokens
-└── verify_reproducibility.py                       # Fast standalone SHA-256, RFC-3161, theory & causality verifier
+│   └── test_prefix_consistency.py                  # Prefix-truncation & suffix-swap causality unit test
+└── verify_reproducibility.py                       # Standalone SHA-256, RFC-3161, mathematical & causality verifier
 ```
-
-</details>
 
 ---
 
@@ -312,11 +212,9 @@ If you find **M-CTF** useful in your research, please consider citing our [arXiv
 }
 ```
 
----
-
 ## Acknowledgements
 
-We thank the authors of the frozen foundation models (`DINOv2`, `WavLM`, `LAION-CLAP`, `YuNet`) and the public audio-visual benchmarks (`VGGSound`, `TalkVid`, `CelebV-HQ`, `LAV-DF`, `FakeAVCeleb`, `MAVOS-DD`, `MVAD`, `TalkingHeadBench`, `DFDC`) that made this open-world evaluation possible.
+We thank the authors of the frozen foundation models (`DINOv2`, `WavLM`, `LAION-CLAP`, `YuNet`), generative pipelines (`FantasyTalking`, `JavisDiT`, `StableAvatar`, `Ditto`, `Wan 2.2`, `LTX-2`, `Hallo3`), and public audio-visual benchmarks (`VGGSound`, `TalkVid`, `CelebV-HQ`, `LAV-DF`, `TalkingHeadBench`, `MAVOS-DD`, `MVAD`, `DFDC`, `AVE`, `VoxCeleb2`, `OpenHumanVid`, `First Impressions V2`).
 
 ## License
 
