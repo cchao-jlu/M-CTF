@@ -1,11 +1,6 @@
 <div align="center">
 
 # Beyond One-Sided Likelihoods: Multimodal Conditional Typicality Flows<br>for Causal One-Class Audio-Visual Forensics
-
-**Chao Chen**, **Yiqi Tong**, **Fuzhen Zhuang**  
-*Beihang University, Beijing, China*  
-`cchao@buaa.edu.cn` · `zhuangfuzhen@buaa.edu.cn`
-
 [![arXiv](https://img.shields.io/badge/arXiv-2612.09929-B31B1B?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.09929)
 [![PDF](https://img.shields.io/badge/Paper-PDF-D97706?logo=adobeacrobatreader&logoColor=white)](https://arxiv.org/pdf/2612.09929)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
