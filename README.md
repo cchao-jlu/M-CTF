@@ -9,7 +9,7 @@
 [![Streaming Throughput](https://img.shields.io/badge/Streaming-2.05x--10.25x%20Real--Time-1D4ED8)](#finite-horizon-causal-streaming)
 [![License: MIT](https://img.shields.io/badge/License-MIT-475569)](LICENSE)
 
-[**Paper (arXiv)**](https://arxiv.org/abs/2612.09929) · [**Highlights**](#highlights) · [**Overview**](#overview) · [**Quick Start**](#quick-start) · [**Main Results**](#main-results) · [**Pipeline & Structure**](#pipeline--repository-structure) · [**Citation**](#citation)
+[**Paper (arXiv)**](https://arxiv.org/abs/2612.09929) · [**Highlights**](#highlights) · [**Overview**](#overview) · [**Quick Start**](#quick-start) · [**Main Results**](#main-results) · [**Pipeline & Structure**](#pipeline--repository-structure) 
 
 </div>
 
