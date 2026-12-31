@@ -188,24 +188,7 @@ All weights, reference pools, thresholds ($\hat{\tau}_{0.05} = 4.44662$), source
 └── verify_reproducibility.py                       # Standalone SHA-256, RFC-3161, mathematical & causality verifier
 ```
 
----
 
-## Citation
-
-If you find **M-CTF** useful in your research, please consider citing our [arXiv preprint](https://arxiv.org/abs/2612.09929):
-
-```bibtex
-@article{chen2026mctf,
-  title         = {Beyond One-Sided Likelihoods: Multimodal Conditional Typicality Flows for Causal One-Class Audio-Visual Forensics},
-  author        = {Chen, Chao and Tong, Yiqi and Zhuang, Fuzhen},
-  journal       = {arXiv preprint arXiv:2612.09929},
-  year          = {2026},
-  eprint        = {2612.09929},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.LG},
-  url           = {https://arxiv.org/abs/2612.09929}
-}
-```
 
 ## Acknowledgements
 
